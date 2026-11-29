@@ -1,0 +1,57 @@
+{
+  "theme": "game",
+  "banner": "리니지M **기사 리부트!**",
+  "title": [
+    "리니지M",
+    "12월",
+    "업데이트"
+  ],
+  "note": [
+    "업데이트 핵심",
+    "문장 효과",
+    "TJ 쿠폰",
+    "연성 시스템"
+  ],
+  "hero": {
+    "type": "phone",
+    "paper": "리니지M",
+    "header": "UNBREAKABLE",
+    "sub": "보도 기준",
+    "rows": [
+      [
+        "적용",
+        "12월 2일"
+      ],
+      [
+        "클래스",
+        "기사 리부트"
+      ],
+      [
+        "성장",
+        "연성 추가"
+      ]
+    ]
+  },
+  "tiles": [
+    {
+      "icon": "shield",
+      "top": "수호자 문장",
+      "bottom": "피해 감소+2"
+    },
+    {
+      "icon": "trophy",
+      "top": "TJ 쿠폰",
+      "bottom": "함께 제공"
+    },
+    {
+      "icon": "calendar",
+      "top": "사전등록",
+      "bottom": "11월 18일~"
+    },
+    {
+      "icon": "warning",
+      "top": "보상 수령",
+      "bottom": "기간 확인"
+    }
+  ]
+}

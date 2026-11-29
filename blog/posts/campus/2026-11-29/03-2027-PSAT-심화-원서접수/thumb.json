@@ -1,0 +1,57 @@
+{
+  "theme": "activity",
+  "banner": "PSAT 심화 **언제 접수?**",
+  "title": [
+    "PSAT",
+    "심화",
+    "접수"
+  ],
+  "note": [
+    "전체 일정",
+    "달라진 점",
+    "7급 준비생",
+    "미리 챙길 것"
+  ],
+  "hero": {
+    "type": "phone",
+    "paper": "PSAT",
+    "header": "심화 일정",
+    "sub": "인사처 공고 기준",
+    "rows": [
+      [
+        "접수",
+        "1/18~22"
+      ],
+      [
+        "시험",
+        "2월 27일"
+      ],
+      [
+        "수수료",
+        "없음"
+      ]
+    ]
+  },
+  "tiles": [
+    {
+      "icon": "calendar",
+      "top": "5급 원서",
+      "bottom": "3/4~8"
+    },
+    {
+      "icon": "trophy",
+      "top": "1차 발표",
+      "bottom": "4월 16일"
+    },
+    {
+      "icon": "warning",
+      "top": "원서",
+      "bottom": "두 번 접수"
+    },
+    {
+      "icon": "chart",
+      "top": "배점",
+      "bottom": "난이도별 차등"
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "theme": "game",
+  "banner": "TGA 2026 **몇 시에 봐?**",
+  "title": [
+    "TGA",
+    "2026",
+    "생중계"
+  ],
+  "note": [
+    "방송 시간",
+    "디즈니+",
+    "GOTY 후보",
+    "신작 발표"
+  ],
+  "hero": {
+    "type": "phone",
+    "paper": "TGA",
+    "header": "시청 정보",
+    "sub": "보도 기준",
+    "rows": [
+      [
+        "한국",
+        "12/11 9:30"
+      ],
+      [
+        "장소",
+        "LA 피콕"
+      ],
+      [
+        "후보",
+        "6종"
+      ]
+    ]
+  },
+  "tiles": [
+    {
+      "icon": "trophy",
+      "top": "GOTY",
+      "bottom": "후반 발표"
+    },
+    {
+      "icon": "globe",
+      "top": "생중계",
+      "bottom": "유튜브·트위치"
+    },
+    {
+      "icon": "question",
+      "top": "디즈니+",
+      "bottom": "한국 미정"
+    },
+    {
+      "icon": "gamepad",
+      "top": "후보",
+      "bottom": "GTA6 포함"
+    }
+  ]
+}
