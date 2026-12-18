@@ -86,13 +86,7 @@ def wrap(text: str, font: str, size: float, width_pt: float) -> list[str | None]
             else:
                 out.append(cur)
                 cur = w
-            # 한 어절이 너무 길면 글자 단위로 자른다
-            while pdfmetrics.stringWidth(cur, font, size) > width_pt and len(cur) > 1:
-                cut = len(cur)
-                while cut > 1 and pdfmetrics.stringWidth(cur[:cut], font, size) > width_pt:
-                    cut -= 1
-                out.append(cur[:cut])
-                cur = cur[cut:]
+            # 어절 중간은 절대 자르지 않는다 (keep-all). 한 어절이 상자보다 길면 layout() 이 글자를 줄인다.
         out.append(cur)
         # 마지막 줄에 한 어절만 남으면(과부) 앞 줄에서 한 어절 내려 보낸다
         if len(out) >= 2 and out[-1] and out[-2] and " " not in out[-1] and out[-2].count(" ") >= 2:
@@ -201,8 +195,9 @@ def layout(text: str, *, font: str, size: float, box, W: float, H: float, side, 
         n_gap = sum(1 for s in lines if s is None)
         height = ((top_em - bot_em) * sz + max(n_text - 1, 0) * lead + n_gap * lead * 0.55) / PT
         over_h = bh is not None and height > bh + 0.01
+        over_w = max((pdfmetrics.stringWidth(s, font, sz) for s in lines if s), default=0) > bw * PT - 0.5
         rewrapped = n_text > n_manual
-        if over_h and sz > min_sz:
+        if (over_h or over_w) and sz > min_sz:
             sz = round(sz - 0.5, 2)
             continue
         if rewrapped and not over_h and sz > max(min_sz, size0 * 0.88):
@@ -212,6 +207,8 @@ def layout(text: str, *, font: str, size: float, box, W: float, H: float, side, 
     warnings = []
     if over_h:
         warnings.append(f"글이 상자 높이를 넘음 ({height:.1f}mm > {bh}mm)")
+    if over_w:
+        warnings.append("한 어절이 상자 폭보다 김 (어절 안에서는 줄을 바꾸지 않음) → 상자를 넓히거나 글을 고치기")
     if rewrapped:
         warnings.append("직접 넣은 줄바꿈이 상자 폭에서 다시 쪼개짐 → 줄을 짧게 하거나 상자를 넓히기")
     if sz < size0:

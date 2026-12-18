@@ -45,6 +45,8 @@ storybook/tools/bin/
 storybook/tools/fonts/
 storybook/tools/assets/out/
 storybook/books/*/out/
+storybook/books/*/output/
+storybook/books/*/_backup/
 storybook/books/**/art/*.png
 storybook/books/**/art/*.jpg
 storybook/books/**/art/*.jpeg

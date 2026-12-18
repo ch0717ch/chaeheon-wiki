@@ -23,7 +23,14 @@ def today() -> str:
 
 
 def load_config() -> dict:
-    return json.loads((SB / "config.json").read_text(encoding="utf-8"))
+    """config.json(일반 설정) + config/print_spec.json(인쇄 규격)을 합쳐 읽는다. 인쇄 수치는 print_spec 이 우선."""
+    cfg = json.loads((SB / "config.json").read_text(encoding="utf-8"))
+    ps = SB / "config" / "print_spec.json"
+    if ps.exists():
+        for k, v in json.loads(ps.read_text(encoding="utf-8")).items():
+            if not k.startswith("_"):
+                cfg[k] = v
+    return cfg
 
 
 def fonts_dir(cfg: dict) -> Path:
@@ -41,8 +48,22 @@ class Book:
             raise SystemExit(f"book.json 이 없습니다: {self.dir}")
         self.data = json.loads((self.dir / "book.json").read_text(encoding="utf-8"))
         self.cfg = load_config()
-        self.out = self.dir / "out"
-        self.art = self.dir / "art"
+        self.out = self.dir / "out"                       # 작업용 (렌더 캐시·검수 이미지)
+        self.art = self.dir / "art"                       # = assets/images
+        self.preview_dir = self.dir / "output" / "preview"  # 검수 대기 PDF (빌드 결과는 여기에만)
+        self.final_dir = self.dir / "output" / "final"      # 사용자 승인 후 수동 이동 (자동 이동 금지)
+        self.reports = self.dir / "reports"
+        self.archive = self.dir / "archive"
+        self.bible = self.dir / "bible"
+        self.manuscript = self.dir / "manuscript"
+        self.version = str(self.data.get("version", "v1"))
+        from .manuscript import apply_manuscript
+        self.text_source = apply_manuscript(self)
+
+    def output_pdf(self, label: str) -> Path:
+        """검수용 출력 파일 경로: output/preview/<제목>_<버전>_<label>.pdf"""
+        safe = re.sub(r'[\\/:*?"<>|]', "", self.data["title"]).strip()
+        return self.preview_dir / f"{safe}_{self.version}_{label}.pdf"
 
     # 기본 치수 (mm)
     @property
@@ -95,7 +116,8 @@ class Book:
         block = self.page_count() / 2 * paper["caliper_mm"] + cfg["endpaper"]["leaves"] * cfg["endpaper"]["caliper_mm"]
         hc = cfg["hardcover"]
         s = block + 2 * hc["board_mm"] + hc["spine_extra_mm"]
-        return math.ceil(s * 2) / 2, block
+        step = float(cfg.get("spine_formula", {}).get("round_to_mm", 0.5))
+        return math.ceil(s / step) * step, block
 
     def cover_geom(self) -> dict:
         hc = self.cfg["hardcover"]

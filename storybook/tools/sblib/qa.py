@@ -148,10 +148,11 @@ def check_book(book: Book) -> tuple[list[str], list[str]]:
             want = expect_spread if e.get("kind") == "spread" else expect_single
             if p.suffix.lower() in RASTER_EXT:
                 info = raster_info(p, float(want), book.H + 2 * book.B)
-                if info["dpi"] < 150:
-                    errors.append(f"art/{art}: 해상도 {info['dpi']:.0f}dpi — 너무 낮음 (4K 로 다시 생성)")
-                elif info["dpi"] < 240:
-                    warns.append(f"art/{art}: 실제 해상도 {info['dpi']:.0f}dpi (300dpi 로 확대됨, 인쇄 시 조금 부드러울 수 있음)")
+                ps = book.cfg["print"]
+                if info["dpi"] < ps.get("error_image_dpi", 150):
+                    errors.append(f"art/{art}: 해상도 {info['dpi']:.0f}dpi — 너무 낮음, 중단 (4K 로 다시 생성)")
+                elif info["dpi"] < ps.get("min_image_dpi", 300):
+                    warns.append(f"art/{art}: 실제 해상도 {info['dpi']:.0f}dpi < {ps.get('min_image_dpi', 300)}dpi (확대됨, 인쇄 시 부드러울 수 있음)")
                 if info["crop"] > 0.12:
                     warns.append(f"art/{art}: 비율이 달라 {info['crop'] * 100:.0f}% 잘림 (focus 로 남길 위치 조정)")
                 continue
@@ -167,11 +168,11 @@ def check_book(book: Book) -> tuple[list[str], list[str]]:
     if not book.data.get("isbn"):
         warns.append("ISBN 미입력 → 뒤표지 바코드 없음 (발급 후 book.json isbn 입력하고 build 다시)")
     if not book.cfg.get("kc", {}).get("manufacturer"):
-        warns.append("KC(어린이제품 안전특별법) 표시사항 미입력 → config.json kc.manufacturer 등 채우기")
+        warns.append("KC(어린이제품 안전특별법) 표시사항 미입력 → storybook/config.json kc.manufacturer 등 채우기")
     return errors, warns
 
 
-def check_pdf(path: Path, min_dpi: int = 280) -> list[str]:
+def check_pdf(path: Path, min_dpi: int = 299) -> list[str]:
     out = []
     r = subprocess.run(["pdffonts", str(path)], capture_output=True, text=True)
     for line in r.stdout.splitlines()[2:]:
@@ -234,7 +235,7 @@ def spec_sheet(book: Book, files: dict, warnings: list[str], dest: Path) -> Path
             L.append(f"  {label}: {Path(files[k]).name}")
     L.append("")
     L.append("■ 인쇄소에 꼭 확인할 것")
-    L.append("  1) 책등·홈·싸바리 수치 — 인쇄소 양장 전개도와 다르면 storybook/config.json hardcover 값을 고치고 build 다시 (표지 그림은 토큰 좌표라 자동 반영)")
+    L.append("  1) 책등·홈·싸바리 수치 — 인쇄소 양장 전개도와 다르면 storybook/config/print_spec.json hardcover 값을 고치고 build 다시 (표지 그림은 토큰 좌표라 자동 반영)")
     L.append("  2) 본문 용지 두께 — 실제 종이 두께로 책등이 바뀜")
     L.append("  3) 면지를 인쇄 면지로 할지 색지로 할지")
     if warnings:

@@ -26,6 +26,10 @@
     <path d="M-4 172 C50 166 110 170 170 164 C210 160 250 162 280 160 L280 210 L-4 210 Z" fill="#ead39e"/>
   </g>
   <use href="#ch-seaweed" x="252" y="128" width="12" height="44" color="#3f9b6e"/>
+  <!-- 모래에 닿는 그림자 (v2) -->
+  <g fill="#1b2a4a" opacity="0.16" filter="url(#f-blur)">
+    <ellipse cx="128" cy="171" rx="44" ry="4.2"/><ellipse cx="47" cy="181" rx="27" ry="3.6"/><ellipse cx="209" cy="178" rx="11" ry="2.2"/>
+  </g>
   <!-- 빨대 다발 -->
   <use href="#ch-straw-bundle" x="68" y="152" width="70" height="31.1"/>
   <use href="#ch-straw-bundle" x="122" y="160" width="62" height="27.6" transform="rotate(-6 153 174)"/>

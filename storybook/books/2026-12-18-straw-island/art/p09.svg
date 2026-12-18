@@ -18,6 +18,10 @@
   </g>
   <use href="#ch-seaweed" x="250" y="132" width="14" height="52" color="#2f8a64"/>
   <use href="#ch-coral" x="226" y="160" width="26" height="26" color="#f28f79"/>
+  <!-- 모래에 닿는 그림자 (v2) -->
+  <g fill="#1b2a4a" opacity="0.18" filter="url(#f-blur)">
+    <ellipse cx="66" cy="185" rx="46" ry="4.6"/><ellipse cx="140" cy="183" rx="28" ry="3.6"/><ellipse cx="216" cy="182" rx="12" ry="2.4"/>
+  </g>
   <!-- 토리 · 포포 (깜짝) -->
   <g filter="url(#f-shadow)"><use href="#ch-tori-front-wonder" x="14" y="80" width="104" height="104"/></g>
   <g filter="url(#f-shadow)"><use href="#ch-popo-wonder" x="104" y="96" width="72" height="79.2"/></g>

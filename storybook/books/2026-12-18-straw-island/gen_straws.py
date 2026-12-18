@@ -27,6 +27,8 @@ def heap(sym_id, vw, vh, bumps, count, smin, smax, base_fill, seed, glints=0):
         w, hh = 14 * s, 60 * s
         out.append(f'  <use href="#ch-straw" x="{x - w/2:.1f}" y="{y - hh/2:.1f}" width="{w:.1f}" height="{hh:.1f}" '
                    f'color="{c}" transform="rotate({a:.0f} {x:.1f} {y:.1f})"/>')
+    # 입체감: 더미 모양 그대로 위는 밝게, 아래는 그늘 (v2)
+    out.append(f'  <path d="{d}" fill="url(#g-heap-shade)"/>')
     for _ in range(glints):
         x = rnd.uniform(vw * 0.08, vw * 0.92); top = vh - h(x)
         if h(x) < 6: continue
@@ -39,7 +41,7 @@ def heap(sym_id, vw, vh, bumps, count, smin, smax, base_fill, seed, glints=0):
 parts = [
     # 먼 섬 (수평선 위) 240×90
     heap("ch-strawpile", 240, 90, [(60, 50, 52), (128, 46, 78), (190, 40, 58), (230, 24, 20), (16, 20, 18)],
-         520, 0.28, 0.42, "#c48fb4", 7, glints=14),
+         380, 0.32, 0.48, "#b98aae", 7, glints=12),
     # 가까운 더미 (화면 아래를 채움) 320×120
     heap("ch-strawheap-near", 320, 120, [(40, 60, 70), (150, 70, 96), (260, 60, 80), (320, 30, 40)],
          260, 0.75, 1.15, "#a8739c", 11, glints=6),

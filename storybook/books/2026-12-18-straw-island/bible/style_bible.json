@@ -1,0 +1,27 @@
+{
+  "_comment": "그림 바이블 (RULES 2). 책 한 권 내내 고정. 사용자 승인 전에는 시범컷(캐릭터 기준컷·표지)만 만든다.",
+  "approval": {"status": "pending", "by": "", "date": "", "note": "v2 시범 PDF 와 함께 검토 요청"},
+  "medium": "SVG 벡터 일러스트 + 과슈풍 종이 질감 (단일 매체 고정)",
+  "medium_en": "clean vector illustration with a soft gouache paper texture, flat colour shapes with gentle volume gradients",
+  "line": "캐릭터만 진남색(#2b3a55) 일정한 외곽선 1.0~1.2, 배경은 선 없음",
+  "lighting": "왼쪽 위에서 오는 부드러운 햇빛 — 밝은 쪽 흰빛, 그늘은 남색 계열(검정 그늘 금지). 쪽마다 가장자리 비네팅과 위 따뜻·아래 푸른 색 보정",
+  "lighting_en": "soft daylight from the upper left, highlights warm white, shadows in navy blue (never black), gentle vignette at page edges",
+  "palette": ["#4fb3bf", "#1f6f8b", "#f7c948", "#f28f79", "#2b3a55"],
+  "palette_roles": {"#4fb3bf": "바다·하늘 주조색", "#1f6f8b": "깊은 바다·제목", "#f7c948": "햇빛·강조", "#f28f79": "산호·볼·따뜻한 강조", "#2b3a55": "외곽선·글자 그늘"},
+  "forbidden": [
+    "실존 브랜드·로고·상표가 보이는 빨대·컵",
+    "그림 속 글자·알파벳·숫자 (간판·라벨 포함)",
+    "다친 동물·피·죽음 묘사, 무서운 표정",
+    "형광색·네온 (인쇄 색역 밖)",
+    "실사풍·3D 렌더풍 (매체 혼용 금지)",
+    "기존 그림책·애니메이션 캐릭터와 닮은 디자인"
+  ],
+  "forbidden_en": ["brand logos or trademarks", "any letters, numbers or text inside the picture", "injured animals, blood, scary faces",
+                   "neon or fluorescent colours", "photorealistic or 3D-render look", "resemblance to existing famous characters"],
+  "text_safe_area": {
+    "safe_mm": 12, "gutter_mm": 8,
+    "rule": "글 자리(대부분 위쪽 띠 0~45mm)는 하늘·물처럼 단순하게 비워 둔다. 펼침면 가운데 15mm 에는 얼굴을 두지 않는다. 글 대비 4.5:1 이상(미만이면 halo/panel)."
+  },
+  "text_safe_area_en": "Keep the top band (upper 22% of the page) calm and simple, like plain sky or water, for text. Never put a face within 15 mm of the centre fold of a spread.",
+  "body_font": "Jua-Regular 22pt (유아 프리셋)"
+}

@@ -41,6 +41,42 @@ def common_defs() -> str:
     return _defs_inner(p.read_text(encoding="utf-8")) if p.exists() else ""
 
 
+VOL_FILL = {"1": "url(#g-vol)", "down": "url(#g-vol-down)", "side": "url(#g-vol-side)"}
+_VOL_RE = re.compile(r'<(path|ellipse|circle|rect|polygon)\b([^>]*?)\s+data-vol="([^"]*)"([^>]*?)/>', re.S)
+_STRIP_RE = re.compile(r'\s+(fill|fill-opacity|stroke|stroke-width|stroke-linejoin|stroke-linecap|stroke-opacity|opacity|filter|style)="[^"]*"')
+
+
+def auto_volume(svg_text: str) -> str:
+    """data-vol="1|down|side" 이 붙은 도형 바로 뒤에 같은 모양 복사본을 입체 그라데이션으로 덧칠한다 (빛은 왼쪽 위)."""
+    def rep(m):
+        tag, a, kind, b = m.group(1), m.group(2), m.group(3), m.group(4)
+        orig = f"<{tag}{a}{b}/>"
+        clone_attrs = _STRIP_RE.sub("", a + b)
+        return orig + f'<{tag}{clone_attrs} fill="{VOL_FILL.get(kind, VOL_FILL["1"])}" stroke="none"/>'
+    return _VOL_RE.sub(rep, svg_text)
+
+
+def finish_layer(book: Book, art_name: str, root: str) -> str:
+    """book.json finish: 쪽 전체 마감 (가장자리 비네팅 + 색 보정). 면지·덤 쪽 등은 finish.skip 로 뺀다."""
+    fin = book.data.get("finish")
+    if not fin or art_name in fin.get("skip", []):
+        return ""
+    vb = re.search(r'viewBox="\s*([-\d.]+)\s+([-\d.]+)\s+([\d.]+)\s+([\d.]+)"', root)
+    if not vb:
+        return ""
+    x, y, w, h = (float(v) for v in vb.groups())
+    rect = f'x="{x:g}" y="{y:g}" width="{w:g}" height="{h:g}"'
+    out = ['<g id="finish" pointer-events="none">']
+    if fin.get("grade"):
+        out.append(f'<rect {rect} fill="url(#g-grade)" opacity="{float(fin["grade"]):g}" style="mix-blend-mode:soft-light"/>')
+    if fin.get("warm_light"):
+        out.append(f'<rect {rect} fill="url(#g-warm-light)" opacity="{float(fin["warm_light"]):g}" style="mix-blend-mode:screen"/>')
+    if fin.get("vignette"):
+        out.append(f'<rect {rect} fill="url(#g-vignette)" opacity="{float(fin["vignette"]):g}" style="mix-blend-mode:multiply"/>')
+    out.append("</g>")
+    return "\n".join(out) + "\n"
+
+
 def prepare_svg(book: Book, art_name: str, tokens: dict) -> str:
     path = book.art / art_name
     if not path.exists():
@@ -55,7 +91,12 @@ def prepare_svg(book: Book, art_name: str, tokens: dict) -> str:
     if "xmlns:xlink" not in root:
         root = root[:-1] + ' xmlns:xlink="http://www.w3.org/1999/xlink">'
     inject = "\n<defs>\n" + common_defs() + "\n" + book_defs(book) + "\n</defs>\n"
-    return src[: m.start()] + root + inject + src[m.end():]
+    body = src[m.end():]
+    fin = finish_layer(book, art_name, root)
+    if fin:
+        k = body.rfind("</svg>")
+        body = body[:k] + fin + body[k:]
+    return auto_volume(src[: m.start()] + root + inject + body)
 
 
 # ---------------------------------------------------------------- 렌더
@@ -151,8 +192,13 @@ def render_art(book: Book, art_name: str, tokens: dict, w_mm: float, h_mm: float
         img = fit_cover(Image.open(src).convert("RGB"), px_w, px_h, focus)
     else:
         raw = book.out / "cache" / f"{stem}.raw.png"
-        run_resvg(body, raw, px_w, px_h, book.cfg, book.out / "cache", resources_dir=book.art)
-        img = Image.open(raw).convert("RGBA")
+        try:
+            run_resvg(body, raw, px_w, px_h, book.cfg, book.out / "cache", resources_dir=book.art)
+            with Image.open(raw) as im:
+                img = im.convert("RGBA")
+        finally:  # 임시 파일 정리 (RULES 7) — 재개 지점은 out/png/<이름>.png + .key
+            for t in (raw, raw.with_suffix(".svg")):
+                t.unlink(missing_ok=True)
         bg = Image.new("RGBA", img.size, (255, 255, 255, 255))
         img = Image.alpha_composite(bg, img).convert("RGB")
     img = apply_texture(img, float(tex.get("grain", 0)), float(tex.get("mottle", 0)),
@@ -162,8 +208,11 @@ def render_art(book: Book, art_name: str, tokens: dict, w_mm: float, h_mm: float
     return final
 
 
-def render_many(jobs: list[tuple], workers: int = 4) -> list[Path]:
-    """jobs: [(book, art_name, tokens, w_mm, h_mm), ...]"""
+def render_many(jobs: list[tuple], workers: int | None = None) -> list[Path]:
+    """jobs: [(book, art_name, tokens, w_mm, h_mm), ...]. 동시 작업 수는 config runtime.max_workers (기본 2, RULES 7)."""
+    if workers is None:
+        workers = int(jobs[0][0].cfg.get("runtime", {}).get("max_workers", 2)) if jobs else 1
+    workers = max(1, min(workers, 2))
     with ThreadPoolExecutor(max_workers=workers) as ex:
         futs = [ex.submit(render_art, *j) for j in jobs]
         return [f.result() for f in futs]

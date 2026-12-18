@@ -206,6 +206,19 @@ def text_area(entry: dict, half: int | None = None) -> str:
     return ", ".join(dict.fromkeys(names))
 
 
+def load_bible(book: Book) -> dict:
+    """bible/style_bible.json · bible/characters.json (RULES 2). 사용자 승인 전이면 경고만 한다."""
+    out = {}
+    for key, name in (("style", "style_bible.json"), ("characters", "characters.json")):
+        p = book.dir / "bible" / name
+        if p.exists():
+            data = json.loads(p.read_text(encoding="utf-8"))
+            if data.get("approval", {}).get("status") != "approved":
+                print(f"[bible] {name} 아직 사용자 승인 전 (approval.status) — 시범컷만 만들고 멈출 것", file=sys.stderr)
+            out[key] = data.get("characters", []) if key == "characters" else data
+    return out
+
+
 def compose(book: Book, scene: str, cast: list[str], *, kind: str, text_hint: str = "", extra_rules: str = "") -> tuple[str, list[Path]]:
     style_prompt, style_refs = style_of(book)
     chars = char_map(book)
@@ -215,8 +228,17 @@ def compose(book: Book, scene: str, cast: list[str], *, kind: str, text_hint: st
         lines.append("ART STYLE: " + (style_prompt or "") +
                      (" Match the medium, brushwork, line quality, texture, colour palette and character proportions "
                       "of the attached STYLE REFERENCE images exactly." if style_refs else ""))
-    if book.data.get("palette"):
+    bible = load_bible(book)
+    sb = bible.get("style", {})
+    if sb:
+        lines.append("STYLE BIBLE (fixed for the whole book): medium = " + sb.get("medium_en", sb.get("medium", ""))
+                     + "; lighting = " + sb.get("lighting_en", sb.get("lighting", ""))
+                     + ("; palette = " + ", ".join(sb["palette"]) if sb.get("palette") else ""))
+        if sb.get("forbidden_en") or sb.get("forbidden"):
+            lines.append("NEVER include: " + "; ".join(sb.get("forbidden_en") or sb.get("forbidden")))
+    elif book.data.get("palette"):
         lines.append("PALETTE: " + ", ".join(book.data["palette"]))
+    traits = {c["id"]: c for c in bible.get("characters", [])}
     cast_lines = []
     for cid in cast:
         c = chars.get(cid)
@@ -225,12 +247,16 @@ def compose(book: Book, scene: str, cast: list[str], *, kind: str, text_hint: st
         sheet = book.art / c["sheet"] if c.get("sheet") else None
         if sheet and sheet.exists():
             refs.append(sheet)
+        imm = traits.get(cid, {}).get("immutable_traits_en") or traits.get(cid, {}).get("immutable_traits")
         cast_lines.append(f"- {c.get('name', cid)} ({cid}): {c.get('look') or c.get('desc', '')}"
+                          + (f" IMMUTABLE: {'; '.join(imm)}." if imm else "")
                           + (" — must look exactly like its CHARACTER SHEET reference." if sheet and sheet.exists() else ""))
     if cast_lines:
         lines.append("CHARACTERS (identical design, colours, outfit and proportions in every picture):\n" + "\n".join(cast_lines))
     lines.append("SCENE: " + scene)
     comp = ["Keep faces and important details at least 8% away from every edge (the page will be trimmed)."]
+    if sb.get("text_safe_area_en"):
+        comp.append(sb["text_safe_area_en"])
     if text_hint:
         comp.append(f"Leave a calm, simple, uncluttered space in the {text_hint} for the story text — no characters or busy details there.")
     if extra_rules:

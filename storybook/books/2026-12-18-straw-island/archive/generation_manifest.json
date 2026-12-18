@@ -1,0 +1,203 @@
+{
+  "title": "빨대섬의 비밀",
+  "version": "v2",
+  "generated_at": "2026-12-18T12:24:35+09:00",
+  "text": {
+    "tool": "Claude Code (Anthropic Claude)",
+    "source": "manuscript/story_final.json",
+    "prompt_version": "story-v2-toddler"
+  },
+  "art": {
+    "mode": "svg",
+    "tool": "Claude Code (Anthropic Claude) — SVG 코드 직접 작성 + resvg 렌더",
+    "image_model": null,
+    "prompt_version": "art-v2-shading",
+    "style": "bright-gouache",
+    "bible": [
+      "bible/characters.json",
+      "bible/style_bible.json"
+    ]
+  },
+  "pipeline": {
+    "builder": "storybook/tools/sb.py",
+    "icc": "FOGRA39 (ISO Coated v2 계열, 오프셋 코팅지)",
+    "dpi": 300
+  },
+  "files": [
+    {
+      "path": "output/preview/빨대섬의 비밀_v2_면지.pdf",
+      "bytes": 3587264,
+      "sha256": "8ed7f9ccafddd7b38c6415f7a9d01895930ffc8152949b85023b45e60a5ff5df"
+    },
+    {
+      "path": "output/preview/빨대섬의 비밀_v2_미리보기.pdf",
+      "bytes": 3316916,
+      "sha256": "214a0ff83fc4b7f7cb8cab8cb10c2aae7ee1c0b1db4c981c24eaa6b74bf5dea2"
+    },
+    {
+      "path": "output/preview/빨대섬의 비밀_v2_본문.pdf",
+      "bytes": 53530263,
+      "sha256": "cd92807e22e0e32c33a541e31d290312a43d34746b7c3a894a69dbaf9f9f13fb"
+    },
+    {
+      "path": "output/preview/빨대섬의 비밀_v2_제작사양서.txt",
+      "bytes": 1937,
+      "sha256": "c6f83fde6428fbdbbcac743b74a274ae25fea962e2830ecd179019ca06e01b3f"
+    },
+    {
+      "path": "output/preview/빨대섬의 비밀_v2_표지_양장.pdf",
+      "bytes": 4889383,
+      "sha256": "b8b2feac511f49e4f2f50543e4a1423dede341b46e10e00e1e2041ae983a924b"
+    },
+    {
+      "path": "output/preview/빨대섬의 비밀_v2_표지전개도_검수.png",
+      "bytes": 299150,
+      "sha256": "0272681917d22860db3aca12aa8d0588f66fbbc333bfbc3bbca333c3bd978365"
+    },
+    {
+      "path": "art/characters.svg",
+      "bytes": 38106,
+      "sha256": "28b7e6ff67f95083cf1e8fbd0a1b6562796eb10d086357625d8b6445c199aa5e"
+    },
+    {
+      "path": "art/cover.svg",
+      "bytes": 3734,
+      "sha256": "c72029bb08714157895cfb7d50dc38a2d4f471ae73c072a5cd97450fc5157020"
+    },
+    {
+      "path": "art/defs-straws.svg",
+      "bytes": 101043,
+      "sha256": "e06c1e40101d5ff79bfcdbc4f75e13e1d02978fb3a18b3a47e8a84ee04825372"
+    },
+    {
+      "path": "art/end.svg",
+      "bytes": 2163,
+      "sha256": "647750eddfe6b0ba97b5c2a408e511dd08e37245cc392f825248ef4c7f38175b"
+    },
+    {
+      "path": "art/endpaper.svg",
+      "bytes": 1048,
+      "sha256": "f31bc2493a6d9f05772632dda36a1554a01f4cef571a7fff5a79461e1fa7cf19"
+    },
+    {
+      "path": "art/note.svg",
+      "bytes": 976,
+      "sha256": "0f0cbdf30e67c0cc88189d9c6bc5795d0d11431da5fba154dca48a225e899ac1"
+    },
+    {
+      "path": "art/p01.svg",
+      "bytes": 3944,
+      "sha256": "317e7f1e680da162e1892281ba99e95432ab2bb757c23d5efb333e68c087c1a0"
+    },
+    {
+      "path": "art/p02.svg",
+      "bytes": 4065,
+      "sha256": "62d8d538d906451ce362ba965ce0ad7bfd9cb49bdbbcea2b429702d7645301c2"
+    },
+    {
+      "path": "art/p03.svg",
+      "bytes": 3095,
+      "sha256": "3845ac78fa27f2c2e728ca5279ff8d171872865444290a6c81d8ef91bb692992"
+    },
+    {
+      "path": "art/p04.svg",
+      "bytes": 2803,
+      "sha256": "7ef2e0a5f9b700dd882871a20b074c0057155d88db57b59ab9e66ccd285d66dd"
+    },
+    {
+      "path": "art/p06.svg",
+      "bytes": 2403,
+      "sha256": "c261bdf11bc72c4830f5323515b5fec267fabf5658f9a100f070edf97987bb84"
+    },
+    {
+      "path": "art/p07.svg",
+      "bytes": 2766,
+      "sha256": "7c5d87c72c3d7b2dccb34bb9be317e3aded60b96fe714f1159f3fc2386949f9d"
+    },
+    {
+      "path": "art/p08.svg",
+      "bytes": 2655,
+      "sha256": "353c25c8a7c842b2453c1f96c4f23c9affe8160f1218a268b033e79b0d77fd15"
+    },
+    {
+      "path": "art/p09.svg",
+      "bytes": 2400,
+      "sha256": "8bb29cbf99bc5f2dfe7cd727525a7ac39a9574c5db6c9d798c778b02fe5b9615"
+    },
+    {
+      "path": "art/p10.svg",
+      "bytes": 3135,
+      "sha256": "8f9508a0e0828ea43f1ad5962293e2176470a7beee0a779e19604eb6f5ca05ed"
+    },
+    {
+      "path": "art/p11.svg",
+      "bytes": 1770,
+      "sha256": "e48c2e1b85acbb2ba038b756837afcb8884101fd74c237d03e88d940b76ae8ee"
+    },
+    {
+      "path": "art/p12.svg",
+      "bytes": 2458,
+      "sha256": "18cc6f5cf3d4cf9bd44d27a2e9b8fb4eddaabef1dfc469d88188156e4127d9aa"
+    },
+    {
+      "path": "art/p13.svg",
+      "bytes": 3449,
+      "sha256": "3c16ecc5e356e09ce34dee4b9aa016cc955aa374a4bdd6b134ec9f0a91512902"
+    },
+    {
+      "path": "art/p15.svg",
+      "bytes": 3475,
+      "sha256": "df176a477cd1e0f0eed233a0aeb31d2ab675a71fea677d7d13e3ce7192c3786b"
+    },
+    {
+      "path": "art/p16.svg",
+      "bytes": 3002,
+      "sha256": "8620e20978b72b5a6e3c99c33301cb8c5f1615734d48360f938fe7620af8b98f"
+    },
+    {
+      "path": "art/p17.svg",
+      "bytes": 2804,
+      "sha256": "daa556c506ca0abbb48af1c679142e97d59cfb5d324f7eadc5f8bb8ae1241827"
+    },
+    {
+      "path": "art/s05.svg",
+      "bytes": 3936,
+      "sha256": "24dd2803b813011760d9143247917f467c21b3240f76f3a5e2eba8ad8626429c"
+    },
+    {
+      "path": "art/s14.svg",
+      "bytes": 5673,
+      "sha256": "ffd366fb2783f74b1b30abfcd26a49d9aaf9fd0077fb6e9748cba24d5eefe22e"
+    },
+    {
+      "path": "art/think.svg",
+      "bytes": 987,
+      "sha256": "98c592e5156bfeacd414e71b6cbbf35a39d5f64258ce282b1c3542aa77b6b4ee"
+    },
+    {
+      "path": "art/title.svg",
+      "bytes": 1453,
+      "sha256": "11621407e2cdf946425531f8c5eb1f1a014e238ea7b62addbe35e995694cbe9c"
+    },
+    {
+      "path": "bible/characters.json",
+      "bytes": 2376,
+      "sha256": "4723bbd442b432777339c3fbfae3b6d6bb75abb8eb88e2616f4cfeafa05d755a"
+    },
+    {
+      "path": "bible/style_bible.json",
+      "bytes": 2364,
+      "sha256": "0db109157f8055133b91636cc7364da6e8c9215391e877b66055687dfdeff03b"
+    },
+    {
+      "path": "manuscript/draft_v0.json",
+      "bytes": 4619,
+      "sha256": "2e256a5c62efafa861fc587d7721d111be6fcb94e1b70e2d626501fb370174bc"
+    },
+    {
+      "path": "manuscript/story_final.json",
+      "bytes": 3765,
+      "sha256": "d27ea36b299b8a892af39309c1b5aa1a376949f2d248aec79286c1ea9ebce921"
+    }
+  ]
+}

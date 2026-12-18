@@ -1,0 +1,8 @@
+# 글꼴 라이선스 기록 — 꼬마 곰 보리의 첫눈 (v1) · 2026-12-18 12:23
+
+모든 글꼴은 Google Fonts(github.com/google/fonts)의 SIL Open Font License 1.1 글꼴이다.
+OFL 1.1: 상업 출판물 인쇄·PDF 임베드 허용, 글꼴 파일 단독 판매 금지. 원문: storybook/tools/fonts/OFL.txt
+
+- BagelFatOne-Regular  | OFL 1.1 | 출처 https://github.com/google/fonts/tree/main/ofl/bagelfatone | 임베드(서브셋): 꼬마 곰 보리의 첫눈_v1_본문.pdf, 꼬마 곰 보리의 첫눈_v1_표지_양장.pdf
+- GothicA1-Regular  | OFL 1.1 | 출처 https://github.com/google/fonts/tree/main/ofl/gothica1 | 임베드(서브셋): 꼬마 곰 보리의 첫눈_v1_본문.pdf
+- GowunDodum-Regular  | OFL 1.1 | 출처 https://github.com/google/fonts/tree/main/ofl/gowundodum | 임베드(서브셋): 꼬마 곰 보리의 첫눈_v1_본문.pdf, 꼬마 곰 보리의 첫눈_v1_표지_양장.pdf

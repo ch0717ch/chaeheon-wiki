@@ -6,10 +6,13 @@
   python3 storybook/tools/sb.py chars  <책폴더>        # 캐릭터 모델 시트 (art/characters.svg 의 symbol 전부) → out/chars.png
   python3 storybook/tools/sb.py assets                 # 공용 심볼 카탈로그 → storybook/tools/assets/out/catalog.png
   python3 storybook/tools/sb.py render <책폴더> [이름…] # 그림만 PNG 로 (빠른 확인용, out/png/)
-  python3 storybook/tools/sb.py build  <책폴더> [--zip-dir 폴더]   # 인쇄용 PDF 3종 + 미리보기 + 검수 이미지 + 사양서 + zip
+  python3 storybook/tools/sb.py manuscript <책폴더> [--draft] [--final [파일]]  # 원고 보호: draft_v0(한 번만) / story_final(백업)
+  python3 storybook/tools/sb.py build  <책폴더> [--zip]  # 단계 4·5: output/preview/ 에 PDF + reports/qa_report.md + fonts_license.txt
   python3 storybook/tools/sb.py check  <책폴더>        # 쪽수·펼침면·글꼴 임베드·해상도·CMYK·TrimBox 점검
   python3 storybook/tools/sb.py peek   <책폴더> <쪽번호|cover|endpaper> [--dpi 70]
+  python3 storybook/tools/sb.py archive <책폴더>       # 단계 6: archive/ revision_log · generation_manifest · publish_meta
 
+규칙은 storybook/RULES.md. 결과는 output/preview 에만 쓰고 output/final 로는 사용자 승인 후 사람이 옮긴다.
 <책폴더> 는 storybook/books/ 아래 폴더 이름이나 경로.
 """
 from __future__ import annotations
@@ -275,6 +278,9 @@ def cmd_assets(a) -> None:
 
 # ---------------------------------------------------------------- build / check / peek
 def cmd_build(a) -> None:
+    """단계 4: PDF 빌드 → output/preview 에만 (output/final 자동 이동 금지). 단계 5 QA 리포트까지 만든다."""
+    import shutil
+    from sblib import report
     from sblib.pdfbuild import Builder
     bk = Book(a.book)
     errs, warns = qa.check_book(bk)
@@ -285,33 +291,48 @@ def cmd_build(a) -> None:
     t = time.time()
     b = Builder(bk)
     files = b.build()
+    min_dpi = int(bk.cfg["print"].get("min_image_dpi", 300)) - 1
     pdf_issues = []
     for k in ("interior", "cover", "endpaper"):
         if files.get(k):
-            pdf_issues += qa.check_pdf(files[k])
+            pdf_issues += qa.check_pdf(files[k], min_dpi)
     contact = qa.contact_sheet(bk, files["preview"], bk.out / "contact.png")
     guide = qa.cover_guide(bk, files["cover"], bk.out / "cover_guide.png")
     allw = b.warnings + warns + pdf_issues
-    spec = qa.spec_sheet(bk, files, allw, bk.out / "print" / "제작사양서.txt")
-    zdir = Path(a.zip_dir) if a.zip_dir else bk.out
-    z = qa.make_zip(bk, files, spec, zdir)
-    print(f"[build] {time.time() - t:.1f}s · 본문 {bk.page_count()}쪽 · 판형 {bk.W:g}×{bk.H:g} · 책등 {bk.spine()[0]}mm")
+    spec = qa.spec_sheet(bk, files, allw, bk.output_pdf("제작사양서").with_suffix(".txt"))
+    shutil.copy2(guide, bk.output_pdf("표지전개도_검수").with_suffix(".png"))
+    rep, ok = report.qa_report(bk, b, files, allw)
+    lic = report.fonts_license(bk, files)
+    shutil.rmtree(bk.out / "cache" / "sheet", ignore_errors=True)   # 임시 파일 정리
+    shutil.rmtree(bk.out / "cache" / "cg", ignore_errors=True)
+    print(f"[build] {time.time() - t:.1f}s · 본문 {bk.page_count()}쪽 · 판형 {bk.W:g}×{bk.H:g} · 책등 {bk.spine()[0]}mm · 글 {bk.text_source}")
     for k, p in files.items():
         print(f"  {k:9s} {p}  ({p.stat().st_size / 1e6:.1f}MB)")
-    print(f"  contact   {contact}\n  guide     {guide}\n  spec      {spec}\n  zip       {z} ({z.stat().st_size / 1e6:.1f}MB)")
+    print(f"  contact   {contact}\n  guide     {guide}\n  spec      {spec}\n  qa        {rep}  ({'통과' if ok else '실패 있음'})\n  fonts     {lic}")
+    if a.zip:
+        z = qa.make_zip(bk, files, spec, Path(a.zip_dir) if a.zip_dir else bk.out)
+        print(f"  zip       {z} ({z.stat().st_size / 1e6:.1f}MB)")
     if allw:
         print("[점검 메모]")
         for w in allw:
             print("  -", w)
+    print("[다음] reports/qa_report.md 의 실패를 고치고, 사람 확인 5개는 사용자 몫. output/final 로는 승인 후 직접 옮긴다.")
+
+
+def _print_pdf(bk: Book, label: str) -> Path:
+    p = bk.output_pdf(label)
+    if not p.exists():
+        raise SystemExit(f"{p} 이 없습니다 → 먼저 build")
+    return p
 
 
 def cmd_check(a) -> None:
     bk = Book(a.book)
     errs, warns = qa.check_book(bk)
-    pr = bk.out / "print"
-    for name in ("본문.pdf", "표지_양장.pdf", "면지.pdf"):
-        if (pr / name).exists():
-            errs += qa.check_pdf(pr / name)
+    min_dpi = int(bk.cfg["print"].get("min_image_dpi", 300)) - 1
+    for label in ("본문", "표지_양장", "면지"):
+        if bk.output_pdf(label).exists():
+            errs += qa.check_pdf(bk.output_pdf(label), min_dpi)
     for e in errs:
         print("[오류]", e)
     for w in warns:
@@ -323,16 +344,42 @@ def cmd_check(a) -> None:
 
 def cmd_peek(a) -> None:
     bk = Book(a.book)
-    pr = bk.out / "print"
     if a.page == "cover":
-        pdf, page = pr / "표지_양장.pdf", 1
+        pdf, page = _print_pdf(bk, "표지_양장"), 1
     elif a.page == "endpaper":
-        pdf, page = pr / "면지.pdf", 1
+        pdf, page = _print_pdf(bk, "면지"), 1
     else:
-        pdf, page = pr / "본문.pdf", int(a.page)
+        pdf, page = _print_pdf(bk, "본문"), int(a.page)
     dest = bk.out / f"peek_{a.page}.png"
     qa.peek(bk, pdf, page, dest, a.dpi)
     print(f"[peek] {dest}")
+
+
+# ---------------------------------------------------------------- 원고 / 아카이브
+def cmd_manuscript(a) -> None:
+    """--draft: book.json 글로 manuscript/draft_v0.json (한 번만). --final [파일]: story_final.json 저장(백업·locked 보존)."""
+    from sblib import manuscript as ms
+    bk = Book(a.book)
+    if a.draft:
+        raw = json.loads((bk.dir / "book.json").read_text(encoding="utf-8"))  # 원고 적용 전 원래 글
+        print("[manuscript]", ms.save(bk, ms.DRAFT, ms.export_from_book(bk, raw)))
+    if a.final is not None:
+        data = json.loads(Path(a.final).read_text(encoding="utf-8")) if a.final else ms.export_from_book(bk)
+        data.setdefault("version", bk.version)
+        print("[manuscript]", ms.save(bk, ms.FINAL, data))
+    if not a.draft and a.final is None:
+        for name in (ms.DRAFT, ms.EDITED, ms.FINAL):
+            m = ms.load(bk, name)
+            print(f"  {name:20s} {'있음 · ' + str(len(m.get('entries', []))) + '항목' if m else '-'}")
+        print(f"  빌드 글 출처: {bk.text_source}")
+
+
+def cmd_archive(a) -> None:
+    """단계 6: archive/revision_log.md · generation_manifest.json · publish_meta.json/.md"""
+    from sblib import archive
+    bk = Book(a.book)
+    for p in (archive.revision_log(bk), archive.generation_manifest(bk), *archive.publish_meta(bk)):
+        print("[archive]", p)
 
 
 def main() -> None:
@@ -369,8 +416,17 @@ def main() -> None:
     p.set_defaults(fn=cmd_assets)
     p = sp.add_parser("build")
     p.add_argument("book")
+    p.add_argument("--zip", action="store_true", help="압축파일도 만들기 (기본: 안 만듦, PDF 개별 전달)")
     p.add_argument("--zip-dir")
     p.set_defaults(fn=cmd_build)
+    p = sp.add_parser("manuscript")
+    p.add_argument("book")
+    p.add_argument("--draft", action="store_true", help="draft_v0.json 만들기 (이미 있으면 거부)")
+    p.add_argument("--final", nargs="?", const="", default=None, help="story_final.json 저장 (파일 경로를 주면 그 내용)")
+    p.set_defaults(fn=cmd_manuscript)
+    p = sp.add_parser("archive")
+    p.add_argument("book")
+    p.set_defaults(fn=cmd_archive)
     p = sp.add_parser("peek")
     p.add_argument("book")
     p.add_argument("page")

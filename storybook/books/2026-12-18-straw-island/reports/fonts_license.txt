@@ -1,0 +1,7 @@
+# 글꼴 라이선스 기록 — 빨대섬의 비밀 (v2) · 2026-12-18 12:24
+
+모든 글꼴은 Google Fonts(github.com/google/fonts)의 SIL Open Font License 1.1 글꼴이다.
+OFL 1.1: 상업 출판물 인쇄·PDF 임베드 허용, 글꼴 파일 단독 판매 금지. 원문: storybook/tools/fonts/OFL.txt
+
+- GothicA1-Regular  | OFL 1.1 | 출처 https://github.com/google/fonts/tree/main/ofl/gothica1 | 임베드(서브셋): 빨대섬의 비밀_v2_본문.pdf
+- Jua-Regular  | OFL 1.1 | 출처 https://github.com/google/fonts/tree/main/ofl/jua | 임베드(서브셋): 빨대섬의 비밀_v2_본문.pdf, 빨대섬의 비밀_v2_표지_양장.pdf

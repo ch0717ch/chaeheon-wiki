@@ -1,0 +1,22 @@
+{
+  "_comment": "인물 바이블 (RULES 2). immutable_traits 는 모든 쪽·표지에서 바뀌면 안 되는 특징. art/characters.svg 가 기준 그림.",
+  "approval": {"status": "pending", "by": "", "date": ""},
+  "reference_sheet": "art/characters.svg (sb.py chars → out/chars.png)",
+  "characters": [
+    {"id": "tori", "name": "토리", "role": "주인공, 꼬마 바다거북",
+     "immutable_traits": ["연두색 피부 #a6d98c, 작은 진한 점", "초록 등딱지 #4f9a62 + 연한 육각 무늬 #78bf78", "노란 등딱지 테두리 #ecd57e", "크고 동그란 남색 눈 + 흰 반짝임 1개", "분홍 볼", "옷·소품 없음"],
+     "immutable_traits_en": ["light green skin #a6d98c with small darker spots", "green shell #4f9a62 with pale hexagon pattern", "yellow shell rim #ecd57e", "big round navy eyes with one white sparkle", "pink cheeks", "no clothes or props"]},
+    {"id": "popo", "name": "포포", "role": "토리의 단짝, 꼬마 문어",
+     "immutable_traits": ["산호빛 분홍 몸 #f28f79", "머리 위 연한 분홍 점 5개 #f9b9a8", "다리 8개 (남색 테두리)", "볼 진분홍"],
+     "immutable_traits_en": ["coral pink body #f28f79", "five pale pink spots on the head", "eight legs with navy outline", "deep pink cheeks"]},
+    {"id": "kiru", "name": "끼루", "role": "소식을 전하는 갈매기",
+     "immutable_traits": ["흰 몸", "회색 날개 #aeb8c4, 날개 끝 짙은 회색 #4a5568", "노란 부리 #f7c948", "주황 다리"],
+     "immutable_traits_en": ["white body", "grey wings #aeb8c4 with dark tips #4a5568", "yellow beak #f7c948", "orange legs"]},
+    {"id": "bangul", "name": "방울", "role": "빨대에 꼬리가 감긴 꼬마 해마",
+     "immutable_traits": ["노란 몸 #f7c948", "주황 줄무늬·지느러미 #f39a45", "돌돌 말린 꼬리", "머리 위 주황 볏"],
+     "immutable_traits_en": ["yellow body #f7c948", "orange stripes and fins #f39a45", "curled tail", "small orange crest"]},
+    {"id": "narae", "name": "나래", "role": "바닷가 아이",
+     "immutable_traits": ["갈색 단발 #5a3b2a", "노란 챙모자 #f7c948 + 빨간 띠 #e5574b", "하늘색 흰 줄무늬 원피스 #8fd3e8", "빨간 신발"],
+     "immutable_traits_en": ["brown bob hair #5a3b2a", "yellow sun hat #f7c948 with red band #e5574b", "light blue dress with white stripes #8fd3e8", "red shoes"]}
+  ]
+}

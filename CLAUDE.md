@@ -20,10 +20,15 @@
 
 ## 동화책 (그림책 출판)
 
-사용자가 **동화책 제목**을 주거나 "동화책 만들어줘", "오늘의 동화책" 이라고 하면
-`.claude/skills/daily-storybook/SKILL.md` 순서를 질문 없이 끝까지 실행한다.
-본문 그림 장면 15~20쪽(전체 20/24쪽), 가로형 판형 매번 랜덤, 양장(싸바리) 표지, 인쇄용 CMYK PDF + 압축파일.
-그림은 사용자가 준 레퍼런스 그림체(`storybook/styles/<id>/`)를 따른다. 방향은 `storybook/strategy/`, 설정은 `storybook/config.json`, 예시는 `storybook/books/_sample/`.
+규칙은 **`storybook/RULES.md`** (사용자 지정 출판 파이프라인 규칙 — 다른 문서보다 우선). 순서는 `.claude/skills/daily-storybook/SKILL.md`.
+- 단계 명령: `단계 1: 기획·초안` · `단계 2: 바이블·시범컷` · `단계 3: 본삽화 생성` · `단계 4: PDF 빌드` · `단계 5: QA 검수` · `단계 6: 아카이빙` · `단계 7: 부가 자산`.
+  말한 단계만 하고 멈춘다. 단계 1·2·5 는 사용자 승인 전에는 다음으로 넘어가지 않는다.
+- 제목만 주면 단계 1~2 까지 하고 승인을 기다린다. "PDF 까지 / 끝까지 / v2 PDF 줘"처럼 결과물을 바로 달라고 하면
+  1~6 을 이어서 하고 승인 항목은 "확인 필요"로 보고한다. 단계 7(부가 자산)은 시범 PDF 승인 후에만.
+- 대상 연령 프리셋(`toddler` 24~32쪽·펼침면당 1~2문장·20~45자 / `early_elem` 32~40쪽·2~4문장·50~110자), 가로형 판형 매번 랜덤, 양장(싸바리) 표지, 인쇄용 CMYK PDF.
+- 원고 보호: `manuscript/draft_v0.json` 덮어쓰기 금지, `story_edited.json`·`locked` 항목 보호, 고치기 전 `_backup/` 타임스탬프 복사.
+- 빌드 결과는 책 폴더 `output/preview/` 에만 (output/final 자동 이동 금지). QA 는 `reports/qa_report.md`. 결과는 **PDF 파일을 하나씩** 보낸다 (압축파일은 요청할 때만, `build --zip`).
+- 그림은 사용자가 준 레퍼런스 그림체(`storybook/styles/<id>/`)와 책의 `bible/` 을 따른다. 인쇄 수치는 `storybook/config/print_spec.json`, 그 밖의 설정은 `storybook/config.json`, 방향은 `storybook/strategy/`, 예시는 `storybook/books/_sample/`.
 
 ## 사용자 고정 규칙 (모든 세션에서 반드시 지킬 것)
 

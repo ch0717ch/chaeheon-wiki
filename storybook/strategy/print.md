@@ -1,9 +1,9 @@
 # 인쇄·제본 사양 (양장 가로형 그림책)
 
-`sb.py build` 가 아래 사양대로 파일을 만든다. 인쇄소 수치가 다르면 `storybook/config.json` 만 고치고 다시 build.
+`sb.py build` 가 아래 사양대로 파일을 만든다. 인쇄소 수치가 다르면 `storybook/config/print_spec.json` 만 고치고 다시 build (규칙: `storybook/RULES.md` 3절).
 
 ## 판형 — 매번 랜덤 가로형
-- `config.json trim_sizes` 16가지 중 랜덤 (최근 4권과 같은 판형은 피함). 예: 250×210, 270×210, 297×210, 300×240, 310×230 …
+- `config/print_spec.json trim_sizes` 16가지 중 랜덤 (최근 4권과 같은 판형은 피함). 예: 250×210, 270×210, 297×210, 300×240, 310×230 …
 - 사용자가 판형을 지정하면 `init --size 280x210`.
 
 ## 본문 (본문.pdf)
@@ -35,8 +35,8 @@
   `config.json kc` 를 한 번 채우면 판권면과 뒤표지에 자동으로 들어간다. 비어 있으면 build 가 경고한다.
 
 ## 인쇄소에 넘길 때 확인
-1. 책등·홈·싸바리 수치 (인쇄소 양장 전개도) → `config.json hardcover`
-2. 본문 종이 두께 → `config.json papers`
+1. 책등·홈·싸바리 수치 (인쇄소 양장 전개도) → `config/print_spec.json hardcover`
+2. 본문 종이 두께 → `config/print_spec.json papers`
 3. CMYK 프로파일 (대부분 FOGRA39/Japan Color 둘 다 받음). 다른 걸 요구하면 `print.icc_cmyk` 경로만 바꿈
 4. 면지: 인쇄 면지인지 색지인지
 5. 후가공: 무광 코팅 기본, 제목 부분 UV 는 선택

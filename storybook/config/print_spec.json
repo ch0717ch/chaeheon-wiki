@@ -1,0 +1,128 @@
+{
+  "_comment": "POD·인쇄 규격. 인쇄소/플랫폼 가이드가 다르면 이 파일만 고친다 (코드에 수치 하드코딩 금지). sb.py 가 config.json 과 합쳐 읽는다.",
+  "print": {
+    "bleed_mm": 3,
+    "dpi": 300,
+    "safe_mm": 12,
+    "gutter_mm": 8,
+    "icc_cmyk": "/usr/share/color/icc/colord/FOGRA39L_coated.icc",
+    "icc_name": "FOGRA39 (ISO Coated v2 계열, 오프셋 코팅지)",
+    "rendering_intent": "perceptual",
+    "jpeg_quality": 90,
+    "preview_dpi": 110,
+    "min_image_dpi": 300,
+    "error_image_dpi": 150
+  },
+  "trim_sizes": [
+    [
+      250,
+      210
+    ],
+    [
+      260,
+      210
+    ],
+    [
+      270,
+      210
+    ],
+    [
+      280,
+      210
+    ],
+    [
+      297,
+      210
+    ],
+    [
+      300,
+      220
+    ],
+    [
+      290,
+      225
+    ],
+    [
+      280,
+      230
+    ],
+    [
+      270,
+      200
+    ],
+    [
+      260,
+      190
+    ],
+    [
+      250,
+      200
+    ],
+    [
+      240,
+      190
+    ],
+    [
+      300,
+      240
+    ],
+    [
+      310,
+      230
+    ],
+    [
+      285,
+      215
+    ],
+    [
+      265,
+      205
+    ]
+  ],
+  "avoid_recent_sizes": 4,
+  "papers": {
+    "snow180": {
+      "name": "스노우지 180g",
+      "caliper_mm": 0.17
+    },
+    "snow150": {
+      "name": "스노우지 150g",
+      "caliper_mm": 0.145
+    },
+    "art150": {
+      "name": "아트지 150g",
+      "caliper_mm": 0.13
+    },
+    "mojo150": {
+      "name": "모조지 150g",
+      "caliper_mm": 0.17
+    }
+  },
+  "default_paper": "snow180",
+  "endpaper": {
+    "name": "인쇄 면지 모조 120g",
+    "caliper_mm": 0.14,
+    "leaves": 4
+  },
+  "hardcover": {
+    "_comment": "양장(각양장·싸바리) 표지 전개도. 인쇄소 전개도 수치가 다르면 여기만 고치고 build 다시 → cover.svg 는 {{토큰}} 좌표라 자동으로 따라간다.",
+    "board_mm": 2.0,
+    "square_mm": 3,
+    "joint_mm": 5,
+    "turn_in_mm": 15,
+    "spine_extra_mm": 1.0,
+    "groove_warn_mm": 10,
+    "min_spine_text_mm": 6
+  },
+  "page_multiple": 4,
+  "spine_formula": {
+    "_comment": "책등 = 용지 1장 두께 × (쪽수 / 2) + 표지 보정값. 표지 보정값 = 면지(leaves × caliper) + 판지 × 2 + 여유(spine_extra_mm). 0.5mm 단위 올림.",
+    "round_to_mm": 0.5
+  },
+  "contrast": {
+    "_comment": "글자와 바로 뒤 배경의 명도 대비(WCAG 대비비). 아동서 큰 글자 기준.",
+    "fail_below": 3.0,
+    "warn_below": 4.5
+  },
+  "gamut_warn_delta_e": 12
+}

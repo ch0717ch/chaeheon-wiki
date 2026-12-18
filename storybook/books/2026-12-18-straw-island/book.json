@@ -1,5 +1,7 @@
 {
   "title": "빨대섬의 비밀",
+  "version": "v2",
+  "target_age": "toddler",
   "subtitle": "",
   "date": "2026-12-18",
   "age": "4~7세",
@@ -15,11 +17,11 @@
   "font_set": "jua",
   "fonts": {
     "title": "Jua-Regular",
-    "body": "GowunDodum-Regular",
+    "body": "Jua-Regular",
     "accent": "Gaegu-Bold"
   },
   "text": {
-    "size": 17,
+    "size": 26,
     "color": "dark"
   },
   "isbn": "",
@@ -64,14 +66,16 @@
     "art": "cover.svg",
     "title": {
       "box": "top",
-      "size": 50,
+      "size": 64,
       "color": "#ffffff",
       "halo": "#1f6f8b",
-      "halo_w": 1.3
+      "halo_w": 1.6,
+      "tracking": 1,
+      "safe": 19
     },
     "byline": {
       "box": "bottom",
-      "size": 14,
+      "size": 16,
       "color": "#ffffff",
       "halo": "#1f6f8b",
       "halo_w": 0.7
@@ -110,14 +114,14 @@
       "art": "p01.svg",
       "text": "바람이 휘잉 불던 여름날,\n나래의 빨대가 하늘로 날아올랐어요.\n그리고… 퐁당!",
       "box": "top-left",
-      "w": 150
+      "w": 170
     },
     {
       "kind": "story",
       "art": "p02.svg",
       "text": "바닷속 꼬마 거북 토리는\n알록달록한 막대들을 보았어요.\n“이게 뭘까? 다들 어디로 가는 거지?”",
       "box": "bottom-right",
-      "w": 140,
+      "w": 160,
       "halo": "#fff8ea",
       "halo_w": 0.9
     },
@@ -141,7 +145,7 @@
           "page": 0,
           "text": "그러다 저 멀리,\n햇살 아래 반짝이는 섬이 보였어요.\n“와아, 빨대섬이다!”",
           "box": "top-left",
-          "w": 170
+          "w": 180
         }
       ]
     },
@@ -156,7 +160,7 @@
       "art": "p07.svg",
       "text": "그때였어요.\n빨대 더미 속에서 작은 목소리가 들렸어요.\n“살려 줘…”",
       "box": "bottom-right",
-      "w": 140,
+      "w": 160,
       "halo": "#fff8ea",
       "halo_w": 0.9
     },
@@ -172,7 +176,7 @@
       "art": "p09.svg",
       "text": "“고마워. 너희한테만 비밀을 알려 줄게.\n이 섬은 사람들이 쓰고 버린 빨대가\n모여서 생긴 섬이야.”",
       "box": "top-right",
-      "w": 160,
+      "w": 180,
       "halo": "#fff8ea",
       "halo_w": 0.9
     },
@@ -211,7 +215,7 @@
           "page": 0,
           "text": "“영차, 영차!”\n고래도, 물고기도, 꽃게도\n다 함께 힘을 모았어요.",
           "box": "top-left",
-          "w": 170
+          "w": 180
         }
       ]
     },
@@ -265,5 +269,22 @@
     {
       "kind": "colophon"
     }
-  ]
+  ],
+  "prompt_version": "story-v2-toddler",
+  "art_prompt_version": "art-v2-shading",
+  "refrain_words": [
+    "반짝반짝",
+    "휘잉",
+    "영차"
+  ],
+  "finish": {
+    "grade": 0.38,
+    "vignette": 0.32,
+    "skip": [
+      "endpaper.svg",
+      "think.svg",
+      "note.svg",
+      "title.svg"
+    ]
+  }
 }

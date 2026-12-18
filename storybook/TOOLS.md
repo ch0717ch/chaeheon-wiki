@@ -28,4 +28,4 @@ Single Day · Song Myung · Stylish · Bagel Fat One · Gasoek One · Kirang Hae
 
 ## 참고한 프로젝트
 - docxology/template_storybook (MIT): YAML 이야기 → 쪽별 그림 렌더 → contact sheet → ReportLab PDF 구조. 같은 흐름을 양장·CMYK·한글용으로 새로 짰다.
-- 양장 전개도 공식: 판 = 본문 + 덮개 여유 3mm, 홈 5mm, 싸바리 15mm, 책등 = 본문 두께 + 판지×2 (Mixam·IngramSpark·국내 인쇄 블로그 공통 구조). 인쇄소 수치로 `config.json hardcover` 조정.
+- 양장 전개도 공식: 판 = 본문 + 덮개 여유 3mm, 홈 5mm, 싸바리 15mm, 책등 = 본문 두께 + 판지×2 (Mixam·IngramSpark·국내 인쇄 블로그 공통 구조). 인쇄소 수치로 `config/print_spec.json hardcover` 조정.

@@ -140,8 +140,18 @@ class Builder:
             v = b.credit(key)
             if v:
                 lines.append(f"{label} {v}")
-        if d.get("isbn"):
-            lines.append(f"ISBN {d['isbn']}" + (f" {d['isbn_addon']}" if d.get("isbn_addon") else ""))
+        # 펴낸곳·유통처·정가·ISBN 은 비어 있어도 자리를 남긴다 (RULES 3: 판권지 필수 슬롯)
+        if not b.credit("publisher"):
+            lines.append("펴낸곳 ________")
+        lines.append(f"유통처 {b.credit('distributor') or '________'}")
+        lines.append(f"판형 {self.W:g}×{self.H:g}mm · 양장 · {b.page_count()}쪽")
+        lines.append(f"값 {b.credit('price') or '______원'}")
+        isbn = d.get("isbn")
+        lines.append(f"ISBN {isbn}" + (f" {d['isbn_addon']}" if d.get("isbn_addon") else "") if isbn
+                     else "ISBN 979-11-______-__-_ (발급 후 기입)")
+        ai = d.get("ai_notice", b.credit("ai_notice"))
+        if ai:
+            lines += ["", ai]
         lines += ["", f"© {date.year} {b.credit('copyright_holder') or b.credit('author')}",
                   "이 책의 글과 그림은 저작권법에 따라 보호받는 저작물이므로",
                   "무단 전재와 복제를 금합니다. 잘못된 책은 구입하신 곳에서 바꾸어 드립니다."]
@@ -383,18 +393,16 @@ class Builder:
 
     # ------------------------------------------------------------ 출력
     def build(self) -> dict:
-        out = self.book.out
-        (out / "print").mkdir(parents=True, exist_ok=True)
-        (out / "preview").mkdir(parents=True, exist_ok=True)
+        bk = self.book
+        bk.preview_dir.mkdir(parents=True, exist_ok=True)   # 결과는 output/preview 에만 (final 자동 이동 금지)
         self.render_all()
         self.prepare_pages()
         self.prepare_cover()
         self.prepare_endpapers()
-        title = self.d["title"]
         files = {}
 
         # 본문
-        p = out / "print" / "본문.pdf"
+        p = bk.output_pdf("본문")
         c = self._canvas(p, (self.W + 2 * self.B) * PT, (self.H + 2 * self.B) * PT)
         for ph in self.phys:
             self.draw_page(c, ph, "print", 0, 0)
@@ -405,7 +413,7 @@ class Builder:
 
         # 표지
         g = self.book.cover_geom()
-        p = out / "print" / "표지_양장.pdf"
+        p = bk.output_pdf("표지_양장")
         c = self._canvas(p, g["CW"] * PT, g["CH"] * PT)
         self.draw_cover(c, "print", 0, 0)
         c.showPage()
@@ -415,7 +423,7 @@ class Builder:
 
         # 면지
         if self.endpaper_imgs:
-            p = out / "print" / "면지.pdf"
+            p = bk.output_pdf("면지")
             c = self._canvas(p, (2 * self.W + 2 * self.B) * PT, (self.H + 2 * self.B) * PT)
             for pj, _ in self.endpaper_imgs:
                 c.drawImage(str(pj), 0, 0, (2 * self.W + 2 * self.B) * PT, (self.H + 2 * self.B) * PT)
@@ -427,7 +435,7 @@ class Builder:
             self.warnings.append("면지 그림이 없음 (endpaper.art 또는 endpaper.color 지정)")
 
         # 미리보기
-        p = out / "preview" / f"미리보기_{title}.pdf"
+        p = bk.output_pdf("미리보기")
         self.build_preview(p)
         files["preview"] = p
         return files
