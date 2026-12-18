@@ -95,4 +95,9 @@ python3 storybook/tools/sb.py build <책>
 - 큰 덩어리(땅·산·하늘 얼룩)는 `filter="url(#f-paint)"` 나 `f-water` 로 감싸고, 캐릭터·소품은 `f-wobble` 또는 그대로.
 - 레퍼런스 그림체 흉내: style.json 의 팔레트만 쓰고, 선이 있는 그림체면 `stroke` 색·두께를 정해 모든 덩어리에 같은 선을 준다(예: `stroke="#6b4f3a" stroke-width="0.6"`), 질감이 거칠면 `f-crayon` 을 겹친다.
 - 표지 `cover.svg` 는 `{{FX}}` 같은 토큰으로 위치를 잡는다 (책등 두께가 바뀌어도 맞음). 예시: `_sample/art/cover.svg`.
+- **필터는 `<use>` 에 직접 걸지 않는다**: `<g filter="url(#f-glow)"><use …/></g>` 처럼 감싼다. `<use filter=…>` 는 심볼 영역에서 잘려 네모 자국이 남는다 (resvg).
+- 물 위로 고개 내민 캐릭터: 같은 `<use>` 를 두 번 — 한 번은 `opacity="0.35~0.4"`(물속), 한 번은 `clip-path`(수면 위만). 예: `2026-12-18-straw-island/art/p03.svg`.
+- 반복 소품 덩어리(빨대 더미, 숲, 군중)는 책 폴더에 생성 스크립트를 두고 `art/defs-*.svg` 로 심볼을 만든다 — `defs*.svg` 는 자동 주입된다. 예: `2026-12-18-straw-island/gen_straws.py`.
+- 글이 물·모래 경계처럼 색이 바뀌는 곳에 걸리면 book.json 에 `"halo": "#fff8ea", "halo_w": 0.9`.
+- 덤 쪽(생각해 보아요·작가의 말)도 `art` 를 주면 그림이 깔린다 — 아래 띠 장식 + 작은 캐릭터 정도로 (글은 왼쪽).
 - 예시 책 전체: `storybook/books/_sample/` (8쪽, 펼침면·표지·면지 포함).

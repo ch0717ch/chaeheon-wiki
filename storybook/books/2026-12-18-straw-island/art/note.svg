@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="276mm" height="206mm" viewBox="0 0 276 206">
+<!-- 23쪽 작가의 말 (오른쪽 쪽, 제본은 왼쪽). 글은 왼쪽(box left, w150). 아래 물결 띠와 오른쪽 작은 친구. -->
+  <rect width="276" height="206" fill="#fdf8ee"/>
+  <path d="M-4 178 C30 172 60 182 96 176 C130 170 160 181 196 175 C228 170 252 178 280 174 L280 210 L-4 210 Z" fill="#cdeff0"/>
+  <path d="M-4 190 C34 185 66 193 100 188 C136 183 170 192 206 187 C236 183 258 189 280 186 L280 210 L-4 210 Z" fill="#a6e0e3"/>
+  <use href="#ch-shell" x="40" y="192" width="10" height="8.3"/>
+  <use href="#ch-starfish" x="110" y="190" width="10" height="10" color="#f39a45"/>
+  <g><use href="#ch-bubble" x="222" y="96" width="5" height="5"/><use href="#ch-bubble" x="228" y="86" width="3.6" height="3.6"/></g>
+  <g filter="url(#f-shadow)"><use href="#ch-popo-happy" x="196" y="112" width="54" height="59.4"/></g>
+</svg>

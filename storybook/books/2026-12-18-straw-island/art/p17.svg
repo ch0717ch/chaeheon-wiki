@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="276mm" height="206mm" viewBox="0 0 276 206">
+<!-- 20쪽 (왼쪽 쪽, 제본은 오른쪽). 나래가 빨대 자루를 들고 컵째 주스를 마심. 바람이 휘잉. 바다에서 토리·포포가 손 흔듦. 글은 위. -->
+  <defs>
+    <linearGradient id="p17-sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9fd8ee"/><stop offset="1" stop-color="#eef8f2"/>
+    </linearGradient>
+    <linearGradient id="p17-sea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3fa9bd"/><stop offset="1" stop-color="#7fd3d6"/>
+    </linearGradient>
+    <clipPath id="p17-above"><path d="M0 0 H276 V128 C230 130 190 126 150 129 C110 132 60 127 0 129 Z"/></clipPath>
+  </defs>
+  <rect width="276" height="206" fill="url(#p17-sky)"/>
+  <circle cx="226" cy="74" r="26" fill="url(#g-glow-warm)" opacity="0.7"/>
+  <use href="#c-cloud" x="150" y="64" width="50" height="25" opacity="0.95"/>
+  <!-- 바다 -->
+  <rect x="-4" y="98" width="284" height="60" fill="url(#p17-sea)"/>
+  <g fill="none" stroke="#ffffff" stroke-linecap="round" opacity="0.7">
+    <path d="M150 110 q6 -3 12 0 t12 0" stroke-width="1"/><path d="M200 118 q6 -3 12 0 t12 0" stroke-width="1"/>
+  </g>
+  <!-- 토리·포포 손 흔들기 -->
+  <use href="#ch-tori-front-wave" x="30" y="84" width="62" height="62" opacity="0.4"/>
+  <use href="#ch-tori-front-wave" x="30" y="84" width="62" height="62" clip-path="url(#p17-above)"/>
+  <use href="#ch-popo-peek" x="92" y="104" width="36" height="25.2" clip-path="url(#p17-above)"/>
+  <path d="M20 129 C50 126 80 131 110 128 C126 126 136 129 140 128" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" opacity="0.9"/>
+  <!-- 모래 -->
+  <g filter="url(#f-paint)">
+    <path d="M-4 150 C50 146 110 148 160 142 C200 137 240 134 280 132 L280 210 L-4 210 Z" fill="#f6e1b2"/>
+    <path d="M-4 182 C60 176 130 178 190 170 C230 164 256 162 280 160 L280 210 L-4 210 Z" fill="#f1d69f"/>
+  </g>
+  <path d="M-4 150 C50 146 110 148 160 142 C200 137 240 134 280 132" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" opacity="0.9" filter="url(#f-wobble)"/>
+  <!-- 바람 -->
+  <g fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" opacity="0.9">
+    <path d="M250 60 C228 54 212 60 196 52 C186 46 190 36 200 38"/>
+    <path d="M120 70 C100 64 84 70 66 62"/>
+    <path d="M244 100 C230 96 220 100 210 94"/>
+  </g>
+  <use href="#ch-shell" x="40" y="180" width="11" height="9"/>
+  <use href="#ch-starfish" x="84" y="186" width="11" height="11" color="#f39a45"/>
+  <!-- 나래 -->
+  <ellipse cx="188" cy="190" rx="24" ry="3.8" fill="#c9a56b" opacity="0.4"/>
+  <use href="#ch-narae-drink" x="150" y="74" width="70" height="122.5"/>
+</svg>

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="276mm" height="206mm" viewBox="0 0 276 206">
+<!-- 14쪽 (왼쪽 쪽, 제본은 오른쪽). 새벽. 끼루가 날아와 말함, 바위 위 토리가 번뜩 생각. 오른쪽 멀리 바닷가(육지). 글은 위 (밝은 글자). -->
+  <defs>
+    <linearGradient id="p12-sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2c3d6d"/><stop offset="0.55" stop-color="#8b7fb2"/><stop offset="1" stop-color="#f7bba0"/>
+    </linearGradient>
+    <linearGradient id="p12-sea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5d7fa8"/><stop offset="1" stop-color="#2f4f78"/>
+    </linearGradient>
+  </defs>
+  <rect width="276" height="206" fill="url(#p12-sky)"/>
+  <rect width="276" height="80" fill="url(#p-stars)" opacity="0.45"/>
+  <rect x="-4" y="128" width="284" height="82" fill="url(#p12-sea)"/>
+  <!-- 멀리 바닷가 -->
+  <g filter="url(#f-paint)">
+    <path d="M168 129 C186 120 210 118 230 121 C250 124 266 118 280 116 L280 130 L168 130 Z" fill="#6e7fa0"/>
+  </g>
+  <g fill="#f7d38a" opacity="0.9"><rect x="216" y="116" width="3" height="3"/><rect x="238" y="114" width="3" height="3"/><rect x="252" y="113" width="2.5" height="2.5"/></g>
+  <path d="M168 130 C200 128 240 131 280 129" fill="none" stroke="#f7bba0" stroke-width="1.2" opacity="0.8"/>
+  <g stroke="#f7c9b3" stroke-linecap="round" opacity="0.6">
+    <path d="M60 140 H76" stroke-width="1.2"/><path d="M120 146 H140" stroke-width="1.2"/><path d="M200 140 H214" stroke-width="1.1"/><path d="M90 166 H112" stroke-width="1.3"/>
+  </g>
+  <!-- 바위와 토리 -->
+  <g filter="url(#f-paint)">
+    <path d="M20 192 C20 170 36 156 62 152 C90 148 116 154 130 168 C138 176 140 186 140 194 Z" fill="#4d5f80"/>
+    <path d="M104 152 C122 158 136 172 140 194 L116 194 C124 178 120 164 104 152 Z" fill="#3a4a68"/>
+  </g>
+  <ellipse cx="80" cy="194" rx="66" ry="3.4" fill="#f7c9b3" opacity="0.35"/>
+  <g filter="url(#f-shadow)"><use href="#ch-tori-idea" x="30" y="94" width="96" height="68.6"/></g>
+  <g>
+    <use href="#c-sparkle" x="118" y="90" width="10" height="10" color="#ffe08a"/>
+    <use href="#c-sparkle" x="128" y="102" width="6" height="6" color="#fff6c8"/>
+    <use href="#c-sparkle" x="110" y="80" width="5" height="5" color="#fff6c8"/>
+  </g>
+  <!-- 끼루 -->
+  <g filter="url(#f-shadow)"><use href="#ch-kiru-fly" x="138" y="62" width="88" height="52.8"/></g>
+</svg>

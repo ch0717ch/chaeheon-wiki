@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="276mm" height="206mm" viewBox="0 0 276 206">
+<!-- 18쪽 (왼쪽 쪽, 제본은 오른쪽). 빨대섬이 사라진 자리, 햇살 받은 산호 마을. 방울이 기뻐 뜀, 토리·포포 웃음. 글은 위. -->
+  <defs>
+    <linearGradient id="p15-sea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d4f6f1"/><stop offset="0.35" stop-color="#7fd6dc"/><stop offset="1" stop-color="#3a9db8"/>
+    </linearGradient>
+    <linearGradient id="p15-ray" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff8d6" stop-opacity="0.5"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="276" height="206" fill="url(#p15-sea)"/>
+  <g fill="url(#p15-ray)">
+    <path d="M30 0 L60 0 L110 200 L76 200 Z"/><path d="M110 0 L134 0 L170 200 L144 200 Z"/><path d="M190 0 L220 0 L262 200 L228 200 Z"/>
+  </g>
+  <!-- 바닥 -->
+  <g filter="url(#f-paint)">
+    <path d="M-4 168 C50 162 110 166 170 160 C210 156 250 158 280 156 L280 210 L-4 210 Z" fill="#f0dcab"/>
+  </g>
+  <!-- 산호 마을 -->
+  <g>
+    <use href="#ch-coral" x="-6" y="120" width="52" height="52" color="#f28f79"/>
+    <use href="#ch-coral-round" x="34" y="138" width="54" height="36" color="#f7b267"/>
+    <path d="M56 174 L56 162 C56 156 66 156 66 162 L66 174 Z" fill="#7a4a3a"/><circle cx="48" cy="156" r="2.4" fill="#7a4a3a"/><circle cx="74" cy="156" r="2.4" fill="#7a4a3a"/>
+    <use href="#ch-coral" x="84" y="128" width="40" height="40" color="#b9a3e3"/>
+    <use href="#ch-coral-round" x="112" y="146" width="44" height="29" color="#f4a7b9"/>
+    <path d="M129 175 L129 166 C129 161 137 161 137 166 L137 175 Z" fill="#7a4a3a"/><circle cx="145" cy="160" r="2" fill="#7a4a3a"/>
+    <use href="#ch-coral" x="150" y="118" width="54" height="54" color="#f6a04d"/>
+    <use href="#ch-coral-round" x="196" y="140" width="60" height="40" color="#7cc6f0"/>
+    <path d="M220 178 L220 166 C220 160 230 160 230 166 L230 178 Z" fill="#33586e"/><circle cx="210" cy="160" r="2.4" fill="#33586e"/><circle cx="240" cy="160" r="2.4" fill="#33586e"/>
+    <use href="#ch-seaweed" x="252" y="112" width="14" height="56" color="#3f9b6e"/>
+    <use href="#ch-seaweed" x="20" y="132" width="10" height="40" color="#4fa877"/>
+    <use href="#ch-starfish" x="96" y="182" width="12" height="12" color="#f39a45"/>
+    <use href="#ch-shell" x="170" y="184" width="11" height="9"/>
+    <use href="#ch-starfish" x="236" y="186" width="10" height="10" color="#ef6f6c" transform="rotate(20 241 191)"/>
+  </g>
+  <!-- 물고기 -->
+  <use href="#ch-fish" x="196" y="70" width="16" height="9.6" color="#f7c948"/><use href="#ch-fish" x="214" y="80" width="13" height="7.8" color="#f28f79"/>
+  <!-- 토리 · 방울 · 포포 -->
+  <g filter="url(#f-shadow)"><use href="#ch-tori-happy" x="6" y="64" width="104" height="74.3"/></g>
+  <g filter="url(#f-shadow)"><use href="#ch-bangul-happy" x="112" y="58" width="38" height="68.4" transform="rotate(10 131 92)"/></g>
+  <g fill="#fff6c8"><use href="#c-sparkle" x="104" y="60" width="7" height="7" color="#fff6c8"/><use href="#c-sparkle" x="150" y="64" width="6" height="6" color="#fff6c8"/></g>
+  <g filter="url(#f-shadow)"><use href="#ch-popo-happy" x="158" y="70" width="70" height="77"/></g>
+  <g><use href="#ch-bubble" x="132" y="130" width="4" height="4"/><use href="#ch-bubble" x="138" y="140" width="3" height="3"/></g>
+</svg>

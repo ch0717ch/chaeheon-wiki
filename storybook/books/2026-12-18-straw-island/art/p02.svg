@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="276mm" height="206mm" viewBox="0 0 276 206">
+<!-- 3쪽 (오른쪽 쪽, 제본은 왼쪽). 바닷속. 물 위에 줄지어 떠가는 빨대들을 올려다보는 토리. 글은 오른쪽 아래 모래 언덕. -->
+  <defs>
+    <linearGradient id="p02-sea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9be3e6"/><stop offset="0.45" stop-color="#55b9ca"/><stop offset="1" stop-color="#2f86a3"/>
+    </linearGradient>
+    <linearGradient id="p02-ray" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.35"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="276" height="206" fill="url(#p02-sea)"/>
+  <!-- 빛줄기 -->
+  <g fill="url(#p02-ray)">
+    <path d="M40 0 L64 0 L120 170 L92 170 Z"/><path d="M110 0 L126 0 L176 150 L156 150 Z"/>
+    <path d="M180 0 L206 0 L250 160 L222 160 Z"/><path d="M236 0 L248 0 L280 110 L268 110 Z"/>
+  </g>
+  <!-- 수면 -->
+  <path d="M-4 -4 H280 V20 C252 25 232 18 204 23 C174 28 152 19 122 24 C92 29 62 20 32 25 C16 27 6 23 -4 24 Z" fill="#d9f6f2" opacity="0.85"/>
+  <path d="M-4 24 C6 23 16 27 32 25 C62 20 92 29 122 24 C152 19 174 28 204 23 C232 18 252 25 280 20" fill="none" stroke="#ffffff" stroke-width="1.4" opacity="0.9"/>
+  <!-- 떠가는 빨대들 (오른쪽으로) -->
+  <g>
+    <use href="#ch-straw" x="20" y="8" width="10" height="43" color="#f4a7b9" transform="rotate(84 25 30)"/>
+    <use href="#ch-straw" x="58" y="12" width="10" height="43" color="#7cc6f0" transform="rotate(100 63 34)"/>
+    <use href="#ch-straw" x="96" y="8" width="10" height="43" color="#c5e17a" transform="rotate(78 101 30)"/>
+    <use href="#ch-straw" x="134" y="14" width="10" height="43" color="#f6a04d" transform="rotate(95 139 36)"/>
+    <use href="#ch-straw" x="172" y="9" width="10" height="43" color="#b9a3e3" transform="rotate(86 177 31)"/>
+    <use href="#ch-straw" x="210" y="13" width="10" height="43" color="#f7d65a" transform="rotate(104 215 35)"/>
+    <use href="#ch-straw" x="246" y="9" width="10" height="43" color="#ef6f6c" transform="rotate(82 251 31)"/>
+  </g>
+  <g fill="#ffffff" opacity="0.8">
+    <circle cx="8" cy="38" r="1.2"/><circle cx="3" cy="41" r="0.8"/><circle cx="44" cy="43" r="1"/><circle cx="39" cy="46" r="0.7"/>
+    <circle cx="82" cy="38" r="1.1"/><circle cx="120" cy="44" r="1"/><circle cx="158" cy="40" r="1.1"/><circle cx="196" cy="44" r="1"/><circle cx="232" cy="40" r="1"/>
+  </g>
+  <!-- 바닥 -->
+  <g filter="url(#f-paint)">
+    <path d="M-4 178 C40 172 90 176 130 166 C160 156 210 150 280 146 L280 210 L-4 210 Z" fill="#ead39e"/>
+    <path d="M-4 196 C60 190 120 194 170 186 C210 180 250 182 280 178 L280 210 L-4 210 Z" fill="#e2c78c"/>
+  </g>
+  <g>
+    <use href="#ch-seaweed" x="10" y="118" width="16" height="64" color="#3f9b6e"/>
+    <use href="#ch-seaweed" x="22" y="136" width="12" height="48" color="#5bb07a"/>
+    <use href="#ch-coral" x="30" y="150" width="34" height="34" color="#f28f79"/>
+    <use href="#ch-coral-round" x="58" y="164" width="30" height="20" color="#f7b267"/>
+    <use href="#ch-seaweed" x="256" y="96" width="14" height="56" color="#3f9b6e"/>
+    <use href="#ch-starfish" x="96" y="176" width="11" height="11" color="#f39a45" transform="rotate(20 101 181)"/>
+    <use href="#ch-shell" x="122" y="168" width="9" height="7.5"/>
+  </g>
+  <!-- 작은 물고기들 -->
+  <use href="#ch-fish" x="196" y="78" width="20" height="12" color="#f7c948"/>
+  <use href="#ch-fish" x="222" y="92" width="16" height="9.6" color="#f28f79"/>
+  <use href="#ch-fish" x="186" y="98" width="14" height="8.4" color="#b9a3e3"/>
+  <!-- 토리 -->
+  <g filter="url(#f-shadow)"><use href="#ch-tori-wonder" x="36" y="70" width="128" height="91.4" transform="rotate(-26 100 116)"/></g>
+  <g>
+    <use href="#ch-bubble" x="160" y="58" width="5" height="5"/><use href="#ch-bubble" x="166" y="48" width="3.6" height="3.6"/><use href="#ch-bubble" x="162" y="40" width="2.6" height="2.6"/>
+  </g>
+</svg>

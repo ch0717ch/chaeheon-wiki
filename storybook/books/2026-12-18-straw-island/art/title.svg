@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="276mm" height="206mm" viewBox="0 0 276 206">
+<!-- 1쪽 속표지 (오른쪽 쪽, 제본은 왼쪽). 위는 제목, 아래는 지은이 자리. 가운데에 물빛 동그라미와 토리·포포, 작은 빨대섬. -->
+  <rect width="276" height="206" fill="#fdf8ee"/>
+  <defs><radialGradient id="t-pool" cx="0.5" cy="0.5" r="0.5">
+    <stop offset="0" stop-color="#bfe9ec"/><stop offset="0.75" stop-color="#cdeef0"/><stop offset="1" stop-color="#fdf8ee" stop-opacity="0"/>
+  </radialGradient></defs>
+  <ellipse cx="143" cy="114" rx="100" ry="60" fill="url(#t-pool)"/>
+  <path d="M60 118 C90 114 120 120 150 116 C180 112 210 118 228 116" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity="0.9"/>
+  <use href="#ch-strawpile-small" x="168" y="96" width="50" height="18.3"/>
+  <use href="#c-sparkle" x="186" y="86" width="7" height="7" color="#f7c948"/>
+  <use href="#c-sparkle" x="206" y="92" width="5" height="5" color="#f4a7b9"/>
+  <g filter="url(#f-shadow)"><use href="#ch-tori-happy" x="84" y="94" width="88" height="62.9"/></g>
+  <g filter="url(#f-shadow)"><use href="#ch-popo-happy" x="56" y="110" width="36" height="39.6"/></g>
+  <g><use href="#ch-bubble" x="166" y="90" width="5" height="5"/><use href="#ch-bubble" x="172" y="80" width="3.6" height="3.6"/><use href="#ch-bubble" x="76" y="100" width="3.4" height="3.4"/></g>
+</svg>

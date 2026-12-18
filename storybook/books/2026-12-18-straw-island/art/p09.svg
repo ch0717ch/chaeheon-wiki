@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="276mm" height="206mm" viewBox="0 0 276 206">
+<!-- 11쪽 (오른쪽 쪽, 제본은 왼쪽). 풀려난 방울이 비밀을 속삭임, 토리·포포 깜짝. 왼쪽 위에 빨대섬 그림자. 글은 오른쪽 위. -->
+  <defs>
+    <linearGradient id="p09-sea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7fd0da"/><stop offset="0.5" stop-color="#4aa9bf"/><stop offset="1" stop-color="#2f84a0"/>
+    </linearGradient>
+    <radialGradient id="p09-soft" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.35"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="276" height="206" fill="url(#p09-sea)"/>
+  <!-- 빨대섬 그림자 (왼쪽 위) -->
+  <g opacity="0.4"><g transform="translate(0 34) scale(1 -0.5)"><use href="#ch-strawheap-near" x="-50" y="0" width="150" height="56.3"/></g></g>
+  <ellipse cx="150" cy="130" rx="120" ry="70" fill="url(#p09-soft)"/>
+  <!-- 바닥 -->
+  <g filter="url(#f-paint)">
+    <path d="M-4 188 C60 182 130 186 190 180 C230 176 256 178 280 176 L280 210 L-4 210 Z" fill="#d9c08e"/>
+  </g>
+  <use href="#ch-seaweed" x="250" y="132" width="14" height="52" color="#2f8a64"/>
+  <use href="#ch-coral" x="226" y="160" width="26" height="26" color="#f28f79"/>
+  <!-- 토리 · 포포 (깜짝) -->
+  <g filter="url(#f-shadow)"><use href="#ch-tori-front-wonder" x="14" y="80" width="104" height="104"/></g>
+  <g filter="url(#f-shadow)"><use href="#ch-popo-wonder" x="104" y="96" width="72" height="79.2"/></g>
+  <!-- 방울 (왼쪽을 봄, 속삭임) -->
+  <g filter="url(#f-shadow)"><g transform="translate(410 0) scale(-1 1)"><use href="#ch-bangul" x="186" y="62" width="62" height="111.6" transform="rotate(-8 217 118)"/></g></g>
+  <g fill="none" stroke="#ffffff" stroke-width="1.3" stroke-linecap="round" opacity="0.85">
+    <path d="M178 84 q-4 3 -2 7"/><path d="M172 80 q-7 5 -3 12"/>
+  </g>
+  <g><use href="#ch-bubble" x="186" y="66" width="4" height="4"/><use href="#ch-bubble" x="180" y="58" width="3" height="3"/></g>
+</svg>

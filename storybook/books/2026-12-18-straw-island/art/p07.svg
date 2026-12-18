@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="276mm" height="206mm" viewBox="0 0 276 206">
+<!-- 9쪽 (오른쪽 쪽, 제본은 왼쪽). 빨대섬 밑 물속. 위에 매달린 빨대 천장, 어두운 틈에서 노란 꼬리 끝이 빼꼼. 토리가 올려다봄. 글은 오른쪽 아래. -->
+  <defs>
+    <linearGradient id="p07-sea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3c8fa8"/><stop offset="0.5" stop-color="#3f9db5"/><stop offset="1" stop-color="#2c7d9b"/>
+    </linearGradient>
+    <radialGradient id="p07-hole" cx="0.5" cy="0.4" r="0.6">
+      <stop offset="0" stop-color="#1b1830"/><stop offset="0.7" stop-color="#3a2a48"/><stop offset="1" stop-color="#3a2a48" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="276" height="206" fill="url(#p07-sea)"/>
+  <!-- 매달린 빨대 천장 (뒤집은 더미) -->
+  <use href="#ch-strawheap-near" x="-30" y="-6" width="340" height="127.5" transform="translate(0 115.5) scale(1 -1)" opacity="0.92"/>
+  <!-- 어두운 틈 -->
+  <ellipse cx="196" cy="62" rx="28" ry="20" fill="url(#p07-hole)"/>
+  <use href="#ch-straw" x="168" y="40" width="10" height="43" color="#f6a04d" transform="rotate(70 173 61)"/>
+  <use href="#ch-straw" x="208" y="36" width="10" height="43" color="#c5e17a" transform="rotate(-62 213 57)"/>
+  <!-- 노란 꼬리 끝 -->
+  <path d="M198 70 C198 80 194 86 189 87 C184 88 182 83 185.5 80.5 C188 79 190.5 81 189 83" fill="none" stroke="#2b3a55" stroke-width="5.4" stroke-linecap="round"/>
+  <path d="M198 70 C198 80 194 86 189 87 C184 88 182 83 185.5 80.5 C188 79 190.5 81 189 83" fill="none" stroke="#f7c948" stroke-width="3.6" stroke-linecap="round"/>
+  <use href="#ch-straw" x="192" y="52" width="9" height="38" color="#ef6f6c" transform="rotate(96 196 71)"/>
+  <!-- 작은 소리 -->
+  <g fill="none" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round" opacity="0.9">
+    <path d="M222 82 q4 4 0 8"/><path d="M228 79 q6 7 0 14"/><path d="M234 76 q8 10 0 20"/>
+  </g>
+  <!-- 바닥 -->
+  <g filter="url(#f-paint)">
+    <path d="M-4 184 C40 178 80 182 120 172 C160 162 210 156 280 154 L280 210 L-4 210 Z" fill="#d9c08e"/>
+  </g>
+  <use href="#ch-seaweed" x="18" y="140" width="14" height="50" color="#2f8a64"/>
+  <use href="#ch-coral-round" x="34" y="172" width="26" height="17" color="#e0889a"/>
+  <!-- 포포 (뒤) · 토리 -->
+  <g filter="url(#f-shadow)"><use href="#ch-popo-wonder" x="20" y="104" width="46" height="50.6"/></g>
+  <g filter="url(#f-shadow)"><use href="#ch-tori-wonder" x="46" y="96" width="126" height="90" transform="rotate(-24 109 141)"/></g>
+  <use href="#ch-bubble" x="172" y="104" width="4.4" height="4.4"/><use href="#ch-bubble" x="178" y="96" width="3" height="3"/>
+</svg>

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="276mm" height="206mm" viewBox="0 0 276 206">
+<!-- 15쪽 (오른쪽 쪽, 제본은 왼쪽). 이튿날 아침 바닷속. 고래·물고기 떼·꽃게·방울이 모이고, 포포가 해초 끈으로 빨대를 묶음. 토리는 씩씩하게. 글은 위. -->
+  <defs>
+    <linearGradient id="p13-sea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c6f1ee"/><stop offset="0.35" stop-color="#76cdd6"/><stop offset="1" stop-color="#3693ae"/>
+    </linearGradient>
+    <linearGradient id="p13-ray" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.32"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="276" height="206" fill="url(#p13-sea)"/>
+  <g fill="url(#p13-ray)">
+    <path d="M70 0 L96 0 L146 190 L116 190 Z"/><path d="M170 0 L190 0 L236 170 L212 170 Z"/><path d="M14 0 L28 0 L60 140 L44 140 Z"/>
+  </g>
+  <!-- 고래 (왼쪽을 봄) -->
+  <g filter="url(#f-shadow)"><g transform="translate(428 0) scale(-1 1)"><use href="#ch-whale" x="128" y="56" width="172" height="80.9"/></g></g>
+  <!-- 물고기 떼 -->
+  <g>
+    <use href="#ch-fish" x="18" y="62" width="18" height="10.8" color="#f7c948"/><use href="#ch-fish" x="40" y="56" width="16" height="9.6" color="#f28f79"/>
+    <use href="#ch-fish" x="34" y="74" width="17" height="10.2" color="#7cc6f0"/><use href="#ch-fish" x="58" y="66" width="15" height="9" color="#f7c948"/>
+    <use href="#ch-fish" x="62" y="82" width="16" height="9.6" color="#b9a3e3"/><use href="#ch-fish" x="16" y="86" width="15" height="9" color="#f6a04d"/>
+    <use href="#ch-fish" x="82" y="60" width="14" height="8.4" color="#8fe0c8"/>
+  </g>
+  <!-- 바닥 -->
+  <g filter="url(#f-paint)">
+    <path d="M-4 172 C50 166 110 170 170 164 C210 160 250 162 280 160 L280 210 L-4 210 Z" fill="#ead39e"/>
+  </g>
+  <use href="#ch-seaweed" x="252" y="128" width="12" height="44" color="#3f9b6e"/>
+  <!-- 빨대 다발 -->
+  <use href="#ch-straw-bundle" x="68" y="152" width="70" height="31.1"/>
+  <use href="#ch-straw-bundle" x="122" y="160" width="62" height="27.6" transform="rotate(-6 153 174)"/>
+  <use href="#ch-strawpile-small" x="178" y="160" width="52" height="19"/>
+  <!-- 포포 (다발을 묶는 중) -->
+  <g filter="url(#f-shadow)"><use href="#ch-popo-reach" x="14" y="108" width="66" height="72.6"/></g>
+  <path d="M70 150 C78 152 84 160 88 168" fill="none" stroke="#2b3a55" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M70 150 C78 152 84 160 88 168" fill="none" stroke="#4f8a3c" stroke-width="2.1" stroke-linecap="round"/>
+  <!-- 꽃게 -->
+  <use href="#ch-crab" x="188" y="174" width="26" height="17.7"/>
+  <use href="#ch-crab" x="220" y="178" width="22" height="15"/>
+  <!-- 토리 -->
+  <g filter="url(#f-shadow)"><use href="#ch-tori-brave" x="76" y="92" width="104" height="74.3"/></g>
+  <!-- 방울 -->
+  <g filter="url(#f-shadow)"><use href="#ch-bangul-happy" x="196" y="116" width="26" height="46.8"/></g>
+  <g><use href="#ch-bubble" x="186" y="108" width="4" height="4"/><use href="#ch-bubble" x="120" y="84" width="3.4" height="3.4"/></g>
+</svg>

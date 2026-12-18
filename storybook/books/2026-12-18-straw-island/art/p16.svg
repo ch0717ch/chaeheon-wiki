@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="276mm" height="206mm" viewBox="0 0 276 206">
+<!-- 19쪽 (오른쪽 쪽, 제본은 왼쪽). 다음 날 아침 바닷가. 해초로 묶인 빨대 다발 더미, 거북 발자국, 모래 하트. 깜짝 놀란 나래. 글은 위 하늘. -->
+  <defs>
+    <linearGradient id="p16-sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#a8dcef"/><stop offset="1" stop-color="#fdf1dc"/>
+    </linearGradient>
+    <linearGradient id="p16-sea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#43aec1"/><stop offset="1" stop-color="#7cd2d6"/>
+    </linearGradient>
+  </defs>
+  <rect width="276" height="206" fill="url(#p16-sky)"/>
+  <use href="#c-cloud" x="150" y="62" width="50" height="25" opacity="0.95"/>
+  <g filter="url(#f-shadow)"><use href="#ch-kiru-fly" x="40" y="64" width="34" height="20.4"/></g>
+  <!-- 바다 (왼쪽) -->
+  <path d="M-4 96 H280 V104 C220 108 160 118 110 128 C70 136 30 142 -4 146 Z" fill="url(#p16-sea)"/>
+  <!-- 모래 -->
+  <g filter="url(#f-paint)">
+    <path d="M-4 146 C30 142 70 136 110 128 C160 118 220 108 280 104 L280 210 L-4 210 Z" fill="#f6e1b2"/>
+    <path d="M-4 180 C60 174 130 176 190 168 C230 162 256 160 280 158 L280 210 L-4 210 Z" fill="#f1d69f"/>
+  </g>
+  <path d="M-4 147 C30 143 70 137 110 129 C160 119 220 109 280 105" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" opacity="0.9" filter="url(#f-wobble)"/>
+  <!-- 거북 발자국 (바다 → 다발 → 바다) -->
+  <g fill="#d8bb82" opacity="0.85">
+    <ellipse cx="22" cy="154" rx="2.4" ry="1.4"/><ellipse cx="30" cy="159" rx="2.4" ry="1.4"/><ellipse cx="34" cy="151" rx="2.4" ry="1.4"/>
+    <ellipse cx="42" cy="157" rx="2.4" ry="1.4"/><ellipse cx="46" cy="149" rx="2.4" ry="1.4"/><ellipse cx="54" cy="155" rx="2.4" ry="1.4"/>
+    <ellipse cx="58" cy="147" rx="2.4" ry="1.4"/><ellipse cx="66" cy="153" rx="2.4" ry="1.4"/>
+  </g>
+  <path d="M20 156 C34 154 50 151 66 150" fill="none" stroke="#d8bb82" stroke-width="1" stroke-dasharray="2 2" opacity="0.7"/>
+  <!-- 모래 하트 -->
+  <path d="M58 190 C44 180 36 172 38 165 C40 159 48 158 52 164 C56 158 64 159 66 165 C68 172 62 180 58 190 Z" fill="none" stroke="#d2b276" stroke-width="2.4" stroke-linejoin="round"/>
+  <!-- 빨대 다발 더미 -->
+  <g filter="url(#f-shadow)">
+    <use href="#ch-straw-bundle" x="74" y="146" width="72" height="32"/>
+    <use href="#ch-straw-bundle" x="110" y="150" width="70" height="31.1" transform="rotate(4 145 165)"/>
+    <use href="#ch-straw-bundle" x="90" y="128" width="72" height="32" transform="rotate(-5 126 144)"/>
+    <use href="#ch-straw-bundle" x="104" y="112" width="58" height="25.8" transform="rotate(6 133 125)"/>
+  </g>
+  <use href="#ch-shell" x="160" y="186" width="10" height="8.3"/>
+  <!-- 나래 -->
+  <ellipse cx="216" cy="190" rx="22" ry="3.6" fill="#c9a56b" opacity="0.4"/>
+  <use href="#ch-narae-wonder" x="182" y="76" width="68" height="119"/>
+</svg>

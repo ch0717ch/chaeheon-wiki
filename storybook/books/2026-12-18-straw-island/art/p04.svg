@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="276mm" height="206mm" viewBox="0 0 276 206">
+<!-- 5쪽 (오른쪽 쪽, 제본은 왼쪽). 토리와 포포가 나란히 오른쪽 위로 헤엄쳐 감. 글은 위 (밝은 물빛). -->
+  <defs>
+    <linearGradient id="p04-sea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#bdeeee"/><stop offset="0.35" stop-color="#6cc5d2"/><stop offset="1" stop-color="#2f82a0"/>
+    </linearGradient>
+    <linearGradient id="p04-ray" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.3"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="276" height="206" fill="url(#p04-sea)"/>
+  <g fill="url(#p04-ray)">
+    <path d="M150 0 L176 0 L230 200 L200 200 Z"/><path d="M220 0 L236 0 L276 150 L262 150 Z"/><path d="M60 0 L80 0 L120 160 L98 160 Z"/>
+  </g>
+  <!-- 먼 바위 실루엣 -->
+  <g filter="url(#f-paint)" opacity="0.55">
+    <path d="M-4 200 L-4 160 C20 150 40 156 56 146 C72 136 90 150 110 152 C140 156 170 144 200 150 C230 156 256 146 280 150 L280 210 Z" fill="#2c7590"/>
+  </g>
+  <g opacity="0.6">
+    <use href="#ch-seaweed" x="20" y="130" width="12" height="40" color="#2b7f72"/>
+    <use href="#ch-seaweed" x="236" y="122" width="12" height="44" color="#2b7f72"/>
+    <use href="#ch-coral" x="196" y="150" width="28" height="28" color="#c9707a"/>
+  </g>
+  <!-- 물고기 떼 (멀리) -->
+  <g opacity="0.75">
+    <use href="#ch-fish" x="34" y="70" width="12" height="7.2" color="#f7c948"/><use href="#ch-fish" x="48" y="64" width="10" height="6" color="#f7c948"/>
+    <use href="#ch-fish" x="44" y="78" width="11" height="6.6" color="#f7c948"/><use href="#ch-fish" x="60" y="72" width="10" height="6" color="#f7c948"/>
+    <use href="#ch-fish" x="28" y="84" width="9" height="5.4" color="#f7c948"/>
+  </g>
+  <!-- 움직임 선 -->
+  <g fill="none" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round" opacity="0.6">
+    <path d="M90 150 C80 152 70 150 62 146"/><path d="M98 160 C86 164 74 163 64 158"/><path d="M40 182 C30 184 22 182 16 178"/>
+  </g>
+  <!-- 포포 -->
+  <g filter="url(#f-shadow)"><use href="#ch-popo-happy" x="44" y="108" width="64" height="70.4" transform="rotate(14 76 143)"/></g>
+  <!-- 토리 -->
+  <g filter="url(#f-shadow)"><use href="#ch-tori-swim" x="110" y="66" width="132" height="94.3" transform="rotate(-14 176 113)"/></g>
+  <g>
+    <use href="#ch-bubble" x="96" y="124" width="5" height="5"/><use href="#ch-bubble" x="88" y="118" width="3.4" height="3.4"/>
+    <use href="#ch-bubble" x="34" y="150" width="4.4" height="4.4"/><use href="#ch-bubble" x="26" y="142" width="3" height="3"/>
+    <use href="#ch-bubble" x="248" y="70" width="3.6" height="3.6"/>
+  </g>
+</svg>

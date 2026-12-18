@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="276mm" height="206mm" viewBox="0 0 276 206">
+<!-- 13쪽 (오른쪽 쪽, 제본은 왼쪽). 밤. 어두운 빨대섬(왼쪽), 달빛 아래 바위 위에서 고개 숙인 작은 토리. 글은 위 (밝은 글자). -->
+  <defs>
+    <linearGradient id="p11-sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#16213f"/><stop offset="1" stop-color="#3a4d7a"/>
+    </linearGradient>
+    <linearGradient id="p11-sea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#233e63"/><stop offset="1" stop-color="#142742"/>
+    </linearGradient>
+    <filter id="p11-night" color-interpolation-filters="sRGB">
+      <feColorMatrix type="matrix" values="0.32 0.05 0.05 0 0.04  0.05 0.32 0.05 0 0.06  0.08 0.08 0.45 0 0.14  0 0 0 1 0"/>
+    </filter>
+  </defs>
+  <rect width="276" height="206" fill="url(#p11-sky)"/>
+  <rect width="276" height="140" fill="url(#p-stars)" opacity="0.8"/>
+  <circle cx="222" cy="78" r="30" fill="url(#g-glow-cool)" opacity="0.7"/>
+  <use href="#c-moon-full" x="208" y="64" width="28" height="28"/>
+  <rect x="-4" y="132" width="284" height="78" fill="url(#p11-sea)"/>
+  <!-- 어두운 빨대섬 -->
+  <g filter="url(#p11-night)"><use href="#ch-strawpile" x="-40" y="62" width="196" height="73.5"/></g>
+  <!-- 바위와 토리 -->
+  <g filter="url(#f-paint)">
+    <path d="M150 182 C150 166 162 156 180 154 C198 152 214 158 222 170 C226 176 226 182 226 184 Z" fill="#3d4f6e"/>
+    <path d="M200 154 C214 158 224 170 226 184 L206 184 C212 172 210 162 200 154 Z" fill="#2c3a55"/>
+  </g>
+  <ellipse cx="188" cy="184" rx="44" ry="3" fill="#9fb3d1" opacity="0.4"/>
+  <use href="#ch-tori-sad" x="156" y="128" width="56" height="40"/>
+</svg>

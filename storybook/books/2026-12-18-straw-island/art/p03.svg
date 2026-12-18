@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="276mm" height="206mm" viewBox="0 0 276 206">
+<!-- 4쪽 (왼쪽 쪽, 제본은 오른쪽). 바위 위 갈매기 끼루가 물 위로 고개 내민 토리에게 말함. 수평선 왼쪽 끝에 아주 작은 반짝이 섬. 글은 위. -->
+  <defs>
+    <linearGradient id="p03-sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#a6dcef"/><stop offset="1" stop-color="#e6f6f2"/>
+    </linearGradient>
+    <linearGradient id="p03-sea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4db5c4"/><stop offset="1" stop-color="#2a8aa5"/>
+    </linearGradient>
+  </defs>
+  <rect width="276" height="206" fill="url(#p03-sky)"/>
+  <g opacity="0.9"><use href="#c-cloud" x="190" y="58" width="48" height="24"/><use href="#c-cloud-long" x="96" y="80" width="50" height="14"/></g>
+  <use href="#c-bird" x="120" y="62" width="9" height="4.5" color="#7a8ea3"/><use href="#c-bird" x="134" y="68" width="7" height="3.5" color="#7a8ea3"/>
+  <!-- 바다 -->
+  <rect x="-4" y="108" width="284" height="102" fill="url(#p03-sea)"/>
+  <!-- 먼 섬 (작게 반짝) -->
+  <use href="#ch-strawpile-small" x="18" y="99" width="32" height="11.7" opacity="0.85"/>
+  <use href="#c-sparkle" x="26" y="90" width="7" height="7" color="#ffffff"/><use href="#c-sparkle" x="42" y="94" width="5" height="5" color="#fff6c8"/>
+  <g fill="none" stroke="#ffffff" stroke-linecap="round" opacity="0.7">
+    <path d="M70 120 q6 -3 12 0 t12 0" stroke-width="1"/><path d="M120 128 q7 -3.5 14 0 t14 0" stroke-width="1.2"/>
+    <path d="M20 176 q8 -4 16 0 t16 0" stroke-width="1.4"/><path d="M110 188 q8 -4 16 0 t16 0" stroke-width="1.4"/>
+    <path d="M220 190 q8 -4 16 0 t16 0" stroke-width="1.4"/>
+  </g>
+  <!-- 바위 -->
+  <g filter="url(#f-paint)">
+    <path d="M146 172 C146 150 160 132 178 124 C192 118 210 118 222 126 C238 136 246 156 246 172 Z" fill="#8d9fb0"/>
+    <path d="M210 120 C230 128 246 150 246 172 L212 172 C222 156 222 136 210 120 Z" fill="#6f8296"/>
+    <path d="M160 140 C170 130 184 124 196 124" fill="none" stroke="#b7c5d2" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <use href="#ch-seaweed" x="150" y="150" width="10" height="24" color="#3f9b6e"/>
+  <use href="#ch-seaweed" x="232" y="146" width="10" height="28" color="#4fa877"/>
+  <ellipse cx="196" cy="172" rx="56" ry="4" fill="#ffffff" opacity="0.75"/>
+  <!-- 끼루 -->
+  <g filter="url(#f-shadow)"><use href="#ch-kiru-talk" x="166" y="70" width="64" height="56"/></g>
+  <!-- 토리 (물 위로): 물 밖은 선명, 물속은 흐리게 -->
+  <defs><clipPath id="p03-above"><path d="M0 0 H276 V160 C246 162 200 158 152 160 C120 162 100 157 70 160 C40 162 20 158 0 160 Z"/></clipPath></defs>
+  <use href="#ch-tori-wonder" x="30" y="108" width="112" height="80" opacity="0.38"/>
+  <use href="#ch-tori-wonder" x="30" y="108" width="112" height="80" clip-path="url(#p03-above)"/>
+  <path d="M22 161 C44 157 72 163 100 159 C122 156 136 161 148 159" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity="0.9"/>
+</svg>

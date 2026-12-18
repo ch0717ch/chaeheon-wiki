@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="{{PW}}mm" height="{{PH}}mm" viewBox="0 0 {{PW}} {{PH}}">
+<!-- 면지: 물빛 바탕에 물고기·조개·불가사리·물방울·빨대 반복 무늬 -->
+  <defs>
+    <pattern id="ep-tile" width="64" height="52" patternUnits="userSpaceOnUse">
+      <use href="#ch-fish" x="4" y="6" width="16" height="9.6" color="#f7c948"/>
+      <use href="#ch-shell" x="40" y="4" width="10" height="8.3"/>
+      <use href="#ch-straw" x="30" y="20" width="6" height="26" color="#f4a7b9" transform="rotate(60 33 33)"/>
+      <use href="#ch-starfish" x="6" y="32" width="11" height="11" color="#f39a45"/>
+      <use href="#ch-bubble" x="52" y="26" width="5" height="5"/>
+      <use href="#ch-bubble" x="22" y="44" width="3.4" height="3.4"/>
+      <use href="#ch-fish" x="44" y="38" width="13" height="7.8" color="#f28f79"/>
+    </pattern>
+  </defs>
+  <rect width="{{PW}}" height="{{PH}}" fill="#bfe8ea"/>
+  <rect width="{{PW}}" height="{{PH}}" fill="url(#ep-tile)"/>
+</svg>

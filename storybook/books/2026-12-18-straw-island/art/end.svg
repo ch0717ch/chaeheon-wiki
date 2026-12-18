@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="276mm" height="206mm" viewBox="0 0 276 206">
+<!-- 21쪽 끝 (오른쪽 쪽, 제본은 왼쪽). 햇살 비치는 바닷속, 산호 마을 위를 헤엄치는 토리·포포·방울 (멀리). 오른쪽 아래는 어두운 물 = '끝' 자리. -->
+  <defs>
+    <linearGradient id="end-sea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#bff0ee"/><stop offset="0.45" stop-color="#55b6c8"/><stop offset="1" stop-color="#1d5f80"/>
+    </linearGradient>
+    <linearGradient id="end-ray" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff8d6" stop-opacity="0.45"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="276" height="206" fill="url(#end-sea)"/>
+  <g fill="url(#end-ray)"><path d="M60 0 L90 0 L130 160 L100 160 Z"/><path d="M150 0 L170 0 L200 140 L180 140 Z"/></g>
+  <!-- 먼 산호 마을 (왼쪽 아래) -->
+  <g opacity="0.75">
+    <use href="#ch-coral" x="10" y="150" width="40" height="40" color="#e88a7a"/>
+    <use href="#ch-coral-round" x="42" y="162" width="40" height="27" color="#eaa760"/>
+    <use href="#ch-coral" x="80" y="156" width="34" height="34" color="#a996d6"/>
+    <use href="#ch-coral-round" x="108" y="168" width="34" height="23" color="#e79bb0"/>
+    <use href="#ch-seaweed" x="140" y="150" width="10" height="40" color="#2f8a64"/>
+  </g>
+  <path d="M-4 192 C40 188 90 190 150 186 C176 184 196 190 214 200 C222 205 226 208 230 210 L-4 210 Z" fill="#cfb27c" opacity="0.8"/>
+  <!-- 세 친구 (작게, 오른쪽 위로) -->
+  <g filter="url(#f-shadow)"><use href="#ch-tori-swim" x="96" y="64" width="64" height="45.7" transform="rotate(-12 128 87)"/></g>
+  <g filter="url(#f-shadow)"><use href="#ch-popo-happy" x="70" y="92" width="32" height="35.2"/></g>
+  <g filter="url(#f-shadow)"><use href="#ch-bangul-happy" x="162" y="58" width="18" height="32.4"/></g>
+  <g><use href="#ch-bubble" x="182" y="48" width="4" height="4"/><use href="#ch-bubble" x="188" y="40" width="3" height="3"/><use href="#ch-bubble" x="66" y="86" width="3.6" height="3.6"/></g>
+</svg>

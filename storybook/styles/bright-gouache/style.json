@@ -1,0 +1,7 @@
+{
+  "name": "맑은 과슈 (레퍼런스 없이 만든 기본 그림체)",
+  "refs": [],
+  "prompt": "Bright flat gouache children's picture-book illustration. Chunky rounded shapes with soft painted edges and a thin deep-navy outline on characters only, gentle paper grain, clean saturated but soft colours (turquoise sea, sunny yellow, coral pink, sand beige, leaf green), round chubby characters with big glossy dot eyes and rosy cheeks, simple layered backgrounds with atmospheric fading, warm daylight, no hard black lines.",
+  "palette": ["#4fb3bf", "#1f6f8b", "#f7c948", "#f28f79", "#f3dcae", "#7cc07a", "#2b3a55"],
+  "notes": "사용자 레퍼런스가 없을 때 쓰는 기본 그림체. 캐릭터만 진남색(#2b3a55) 0.5~0.7mm 선, 배경 덩어리는 선 없이 f-paint/f-water. 검정 금지. 2026-12-18 『빨대섬의 비밀』에서 처음 씀."
+}
