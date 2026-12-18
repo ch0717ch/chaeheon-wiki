@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="{{PW}}mm" height="{{PH}}mm" viewBox="0 0 {{PW}} {{PH}}">
+<!-- 면지: 하늘색 바탕에 눈송이·도토리·낙엽 반복 무늬 -->
+  <defs>
+    <pattern id="ep-tile" width="48" height="42" patternUnits="userSpaceOnUse">
+      <use href="#c-snowflake" x="4" y="4" width="10" height="10" color="#ffffff"/>
+      <use href="#ch-acorn" x="28" y="8" width="8" height="9.6"/>
+      <use href="#c-leaf" x="14" y="26" width="10" height="6" color="#e8963f"/>
+      <use href="#c-snowflake" x="34" y="28" width="7" height="7" color="#ffffff"/>
+      <circle cx="24" cy="18" r="1" fill="#ffffff"/>
+      <circle cx="44" cy="20" r="0.8" fill="#ffffff"/>
+    </pattern>
+  </defs>
+  <rect width="{{PW}}" height="{{PH}}" fill="#cddcea"/>
+  <rect width="{{PW}}" height="{{PH}}" fill="url(#ep-tile)"/>
+</svg>

@@ -39,3 +39,17 @@ yarn-error.log*
 blog/tools/fonts/
 blog/posts/**/thumb.preview.html
 blog/out/
+
+# 동화책 (storybook) — 설치 도구·빌드 결과·AI 그림 원본은 용량 때문에 제외
+storybook/tools/bin/
+storybook/tools/fonts/
+storybook/tools/assets/out/
+storybook/books/*/out/
+storybook/books/**/art/*.png
+storybook/books/**/art/*.jpg
+storybook/books/**/art/*.jpeg
+storybook/books/**/art/*.webp
+storybook/books/**/art/_old/
+storybook/books/**/art/ref/
+storybook/books/**/art/.cache/
+__pycache__/

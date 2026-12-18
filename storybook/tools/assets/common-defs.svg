@@ -1,0 +1,343 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 10 10">
+<!--
+  공용 그림 재료. <defs> 안의 모든 것이 모든 쪽·표지·면지에 자동으로 들어간다 (sb.py 가 주입).
+  카탈로그 보기: python3 storybook/tools/sb.py assets → storybook/tools/assets/out/catalog.png
+
+  필터 (페이지 좌표 = mm 기준으로 만든 값. 페이지 쪽 <g> 에 걸 것. 심볼 안쪽에 걸면 크기가 달라짐)
+    f-paint   과슈: 가장자리 살짝 흔들림 + 물감 농담          → 배경 산·들판·큰 덩어리
+    f-water   수채: 흔들림 + 농담 + 가장자리 진하게           → 하늘 얼룩, 물, 꽃잎
+    f-wobble  손그림 가장자리만                              → 캐릭터 몸통, 집, 소품
+    f-crayon  크레용 결 (알파를 결 모양으로 뜯음)             → 풀밭 결, 그림자, 강조 선
+    f-soft / f-blur / f-blur-xl   번짐 0.8 / 3 / 8mm          → 그림자, 안개, 빛 번짐
+    f-glow    밝게 빛나기                                     → 달·등불·별
+    f-shadow  아래로 떨어지는 부드러운 그림자                   → 캐릭터를 배경에서 띄울 때
+  그라데이션: g-sky-day g-sky-morning g-sky-dusk g-sky-night g-sea g-glow-warm g-glow-cool g-ground g-fade-down
+  무늬 (mm 타일): p-dots p-stripes p-check p-hatch p-stars
+  심볼 (<use href="#c-…" x y width height color="#색"/>):  color 로 주 색을 바꾼다 (currentColor). color 를 안 주면 검게 나오니 꼭 줄 것.
+    c-cloud c-cloud-long c-tree-round c-tree-pine c-tree-tall c-bush c-grass c-flower c-tulip c-mushroom c-rock
+    c-star c-sparkle c-moon c-moon-full c-sun c-house c-bird c-butterfly c-leaf c-heart c-fence c-snowflake
+    c-raindrop c-hill c-wave c-apple
+  고정색 심볼(색 지정 불필요): c-cloud c-cloud-long c-star c-moon c-moon-full c-sun
+-->
+<defs>
+  <!-- ============================== 필터 ============================== -->
+  <filter id="f-wobble" x="-4%" y="-4%" width="108%" height="108%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.32" numOctaves="2" seed="3" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="0.9" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+
+  <filter id="f-paint" x="-4%" y="-4%" width="108%" height="108%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.28" numOctaves="2" seed="7" result="warp"/>
+    <feDisplacementMap in="SourceGraphic" in2="warp" scale="1.0" xChannelSelector="R" yChannelSelector="G" result="shape"/>
+    <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="3" seed="11" result="blot"/>
+    <feColorMatrix in="blot" type="matrix" values="0 0 0 0.2 0.88  0 0 0 0.2 0.88  0 0 0 0.2 0.88  0 0 0 0 1" result="tone"/>
+    <feBlend in="shape" in2="tone" mode="multiply" result="mul"/>
+    <feComposite in="mul" in2="shape" operator="in"/>
+  </filter>
+
+  <filter id="f-water" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.22" numOctaves="3" seed="21" result="warp"/>
+    <feDisplacementMap in="SourceGraphic" in2="warp" scale="1.4" xChannelSelector="R" yChannelSelector="G" result="shape"/>
+    <feTurbulence type="fractalNoise" baseFrequency="0.07" numOctaves="3" seed="23" result="blot"/>
+    <feColorMatrix in="blot" type="matrix" values="0 0 0 0.28 0.84  0 0 0 0.28 0.84  0 0 0 0.28 0.84  0 0 0 0 1" result="tone"/>
+    <feBlend in="shape" in2="tone" mode="multiply" result="mul"/>
+    <feComposite in="mul" in2="shape" operator="in" result="body"/>
+    <feMorphology in="shape" operator="erode" radius="0.7" result="inner"/>
+    <feComposite in="shape" in2="inner" operator="out" result="rim"/>
+    <feColorMatrix in="rim" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.22 0" result="rimA"/>
+    <feGaussianBlur in="rimA" stdDeviation="0.35" result="rimS"/>
+    <feComposite in="rimS" in2="shape" operator="in" result="rimIn"/>
+    <feMerge><feMergeNode in="body"/><feMergeNode in="rimIn"/></feMerge>
+  </filter>
+
+  <filter id="f-crayon" x="-2%" y="-2%" width="104%" height="104%">
+    <feTurbulence type="fractalNoise" baseFrequency="1.6 0.5" numOctaves="2" seed="5" result="n"/>
+    <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.4 1.75" result="mask"/>
+    <feComposite in="SourceGraphic" in2="mask" operator="in"/>
+  </filter>
+
+  <filter id="f-soft" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="0.8"/></filter>
+  <filter id="f-blur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3"/></filter>
+  <filter id="f-blur-xl" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="8"/></filter>
+
+  <filter id="f-glow" x="-60%" y="-60%" width="220%" height="220%">
+    <feGaussianBlur in="SourceGraphic" stdDeviation="4" result="b1"/>
+    <feGaussianBlur in="SourceGraphic" stdDeviation="1.2" result="b2"/>
+    <feMerge><feMergeNode in="b1"/><feMergeNode in="b2"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+
+  <filter id="f-shadow" x="-20%" y="-20%" width="140%" height="150%">
+    <feDropShadow dx="0.5" dy="1.2" stdDeviation="1.4" flood-color="#2a1c14" flood-opacity="0.22"/>
+  </filter>
+
+  <!-- ============================== 그라데이션 ============================== -->
+  <linearGradient id="g-sky-day" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#8fc4e8"/><stop offset="0.7" stop-color="#cfe6f2"/><stop offset="1" stop-color="#f4f0e2"/>
+  </linearGradient>
+  <linearGradient id="g-sky-morning" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#b9d8ee"/><stop offset="0.6" stop-color="#f6e3cf"/><stop offset="1" stop-color="#fbd7b0"/>
+  </linearGradient>
+  <linearGradient id="g-sky-dusk" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#6f6aa8"/><stop offset="0.45" stop-color="#e59a8c"/><stop offset="1" stop-color="#f8cf8f"/>
+  </linearGradient>
+  <linearGradient id="g-sky-night" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#1d2552"/><stop offset="0.6" stop-color="#34407a"/><stop offset="1" stop-color="#5a5f95"/>
+  </linearGradient>
+  <linearGradient id="g-sea" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#6fb3c9"/><stop offset="1" stop-color="#2f6f8f"/>
+  </linearGradient>
+  <linearGradient id="g-ground" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#a9cf7c"/><stop offset="1" stop-color="#7fae5c"/>
+  </linearGradient>
+  <linearGradient id="g-fade-down" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#ffffff" stop-opacity="0"/><stop offset="1" stop-color="#ffffff" stop-opacity="0.55"/>
+  </linearGradient>
+  <radialGradient id="g-glow-warm" cx="0.5" cy="0.5" r="0.5">
+    <stop offset="0" stop-color="#fff3c4" stop-opacity="0.95"/><stop offset="0.35" stop-color="#ffd977" stop-opacity="0.5"/>
+    <stop offset="1" stop-color="#ffc857" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="g-glow-cool" cx="0.5" cy="0.5" r="0.5">
+    <stop offset="0" stop-color="#f4f6ff" stop-opacity="0.9"/><stop offset="0.4" stop-color="#c9d4ff" stop-opacity="0.35"/>
+    <stop offset="1" stop-color="#a8b6f0" stop-opacity="0"/>
+  </radialGradient>
+
+  <!-- ============================== 무늬 (mm 타일) ============================== -->
+  <pattern id="p-dots" width="5" height="5" patternUnits="userSpaceOnUse">
+    <circle cx="1.25" cy="1.25" r="0.75" fill="#ffffff" opacity="0.7"/><circle cx="3.75" cy="3.75" r="0.75" fill="#ffffff" opacity="0.7"/>
+  </pattern>
+  <pattern id="p-stripes" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
+    <rect width="2" height="4" fill="#ffffff" opacity="0.45"/>
+  </pattern>
+  <pattern id="p-check" width="6" height="6" patternUnits="userSpaceOnUse">
+    <rect width="3" height="6" fill="#ffffff" opacity="0.28"/><rect width="6" height="3" fill="#ffffff" opacity="0.28"/>
+  </pattern>
+  <pattern id="p-hatch" width="2.2" height="2.2" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)">
+    <rect width="0.5" height="2.2" fill="#3b2a1a" opacity="0.09"/>
+  </pattern>
+  <pattern id="p-stars" width="40" height="34" patternUnits="userSpaceOnUse">
+    <circle cx="6" cy="5" r="0.6" fill="#fff8d8"/><circle cx="23" cy="12" r="0.9" fill="#fff8d8" opacity="0.9"/>
+    <circle cx="34" cy="3" r="0.5" fill="#fff8d8" opacity="0.8"/><circle cx="14" cy="24" r="0.7" fill="#fff8d8" opacity="0.85"/>
+    <circle cx="31" cy="28" r="0.5" fill="#fff8d8" opacity="0.7"/><circle cx="2" cy="31" r="0.4" fill="#fff8d8" opacity="0.7"/>
+  </pattern>
+
+  <!-- ============================== 심볼 ============================== -->
+  <path id="c-cloud-shape" d="M16 52 C4 52 2 37 14 34 C12 21 29 14 38 23 C42 8 66 4 74 19 C82 10 100 15 99 29 C112 28 119 42 109 50 C106 53 99 53 94 52 Z"/>
+  <symbol id="c-cloud" viewBox="0 0 120 60">
+    <use href="#c-cloud-shape" fill="#d9e3ee" transform="translate(0 4)"/>
+    <use href="#c-cloud-shape" fill="#ffffff"/>
+    <ellipse cx="44" cy="30" rx="14" ry="7" fill="#ffffff"/>
+  </symbol>
+
+  <path id="c-cloud-long-shape" d="M10 30 C2 30 2 21 10 19 C10 11 22 8 28 14 C34 4 52 4 58 13 C64 6 80 7 82 15 C90 8 106 11 106 19 C116 18 120 27 113 30 Z"/>
+  <symbol id="c-cloud-long" viewBox="0 0 120 34">
+    <use href="#c-cloud-long-shape" fill="#dbe4ee" transform="translate(0 3)"/>
+    <use href="#c-cloud-long-shape" fill="#ffffff"/>
+  </symbol>
+
+  <symbol id="c-tree-round" viewBox="0 0 100 140">
+    <path d="M42 140 C45 122 46 104 43 84 L57 84 C54 104 55 122 58 140 Z" fill="#8a5a3c"/>
+    <path d="M50 104 C56 98 62 96 68 90" stroke="#8a5a3c" stroke-width="4" stroke-linecap="round" fill="none"/>
+    <path d="M58 140 C56 124 55 110 56 96 L57 84 L52 84 C54 104 53 122 54 140 Z" fill="#000" opacity="0.15"/>
+    <path d="M20 78 C6 72 6 48 20 42 C18 24 36 12 50 18 C62 6 84 14 84 32 C98 38 98 62 86 70 C88 84 72 92 60 86 C52 94 36 94 30 86 C24 88 18 84 20 78 Z" fill="currentColor"/>
+    <path d="M90 52 C96 60 92 68 86 70 C88 84 72 92 60 86 C52 94 36 94 30 86 C24 88 18 84 20 78 C34 84 50 82 64 76 C76 70 86 62 90 52 Z" fill="#000" opacity="0.16"/>
+    <ellipse cx="38" cy="36" rx="10" ry="6.5" fill="#fff" opacity="0.18" transform="rotate(-20 38 36)"/>
+    <ellipse cx="62" cy="28" rx="6.5" ry="4" fill="#fff" opacity="0.16"/>
+    <ellipse cx="28" cy="58" rx="5" ry="3.2" fill="#fff" opacity="0.12"/>
+  </symbol>
+
+  <symbol id="c-tree-pine" viewBox="0 0 80 140">
+    <rect x="35" y="112" width="10" height="28" rx="2" fill="#7a4f35"/>
+    <path d="M40 54 C46 72 58 92 78 110 Q80 116 72 116 L8 116 Q0 116 2 110 C22 92 34 72 40 54 Z" fill="currentColor"/>
+    <path d="M40 54 C46 72 58 92 78 110 Q80 116 72 116 L40 116 Z" fill="#000" opacity="0.14"/>
+    <path d="M40 28 C45 44 55 60 70 76 Q72 82 65 82 L15 82 Q8 82 10 76 C25 60 35 44 40 28 Z" fill="currentColor"/>
+    <path d="M40 28 C45 44 55 60 70 76 Q72 82 65 82 L40 82 Z" fill="#000" opacity="0.14"/>
+    <path d="M40 6 C44 18 52 32 62 44 Q64 50 58 50 L22 50 Q16 50 18 44 C28 32 36 18 40 6 Z" fill="currentColor"/>
+    <path d="M40 6 C44 18 52 32 62 44 Q64 50 58 50 L40 50 Z" fill="#000" opacity="0.14"/>
+    <path d="M30 40 C33 34 36 26 38 20" stroke="#fff" stroke-opacity="0.2" stroke-width="3" stroke-linecap="round" fill="none"/>
+  </symbol>
+
+  <symbol id="c-tree-tall" viewBox="0 0 60 150">
+    <path d="M26 150 C28 134 28 120 27 108 L33 108 C32 120 32 134 34 150 Z" fill="#7d5238"/>
+    <path d="M30 4 C46 18 54 50 52 80 C50 104 42 116 30 116 C18 116 10 104 8 80 C6 50 14 18 30 4 Z" fill="currentColor"/>
+    <path d="M30 4 C46 18 54 50 52 80 C50 104 42 116 30 116 C40 104 44 80 42 56 C40 34 36 18 30 4 Z" fill="#000" opacity="0.15"/>
+    <path d="M20 30 C17 44 16 58 18 72" stroke="#fff" stroke-opacity="0.2" stroke-width="4" stroke-linecap="round" fill="none"/>
+  </symbol>
+
+  <symbol id="c-bush" viewBox="0 0 100 60">
+    <path d="M8 58 C0 58 0 44 10 40 C8 28 22 20 32 26 C38 12 58 10 64 22 C74 14 90 22 88 34 C98 38 100 52 92 58 Z" fill="currentColor"/>
+    <path d="M4 52 C20 56 40 52 56 54 C70 56 86 50 98 48 C100 54 96 58 92 58 L8 58 C5 58 4 55 4 52 Z" fill="#000" opacity="0.15"/>
+    <ellipse cx="40" cy="26" rx="8" ry="4.5" fill="#fff" opacity="0.18"/>
+    <ellipse cx="70" cy="28" rx="5" ry="3" fill="#fff" opacity="0.15"/>
+  </symbol>
+
+  <symbol id="c-grass" viewBox="0 0 40 30">
+    <path d="M4 30 C6 22 4 14 0 8 C8 12 11 20 12 30 Z M11 30 C11 18 14 8 20 0 C19 10 19 20 20 30 Z M18 30 C20 20 26 12 34 8 C28 16 26 24 26 30 Z M24 30 C28 22 34 18 40 18 C34 22 32 26 32 30 Z" fill="currentColor"/>
+    <path d="M11 30 C11 18 14 8 20 0 C17 12 16 22 16 30 Z" fill="#000" opacity="0.12"/>
+  </symbol>
+
+  <symbol id="c-flower" viewBox="0 0 40 60">
+    <path d="M20 60 C19 48 21 40 20 26" stroke="#5e8f4a" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+    <path d="M20 47 C25 40 32 39 35 41 C31 46 26 48 20 47 Z" fill="#6fa05a"/>
+    <path d="M20 52 C15 46 9 46 6 48 C10 52 15 53 20 52 Z" fill="#5e8f4a"/>
+    <g fill="currentColor">
+      <ellipse cx="20" cy="10.5" rx="5.2" ry="8"/>
+      <ellipse cx="20" cy="10.5" rx="5.2" ry="8" transform="rotate(72 20 20)"/>
+      <ellipse cx="20" cy="10.5" rx="5.2" ry="8" transform="rotate(144 20 20)"/>
+      <ellipse cx="20" cy="10.5" rx="5.2" ry="8" transform="rotate(216 20 20)"/>
+      <ellipse cx="20" cy="10.5" rx="5.2" ry="8" transform="rotate(288 20 20)"/>
+    </g>
+    <circle cx="20" cy="20" r="5.2" fill="#f2c14e"/>
+    <path d="M15.5 22 A5.2 5.2 0 0 0 24.5 22 Z" fill="#d99a2b" opacity="0.6"/>
+  </symbol>
+
+  <symbol id="c-tulip" viewBox="0 0 30 60">
+    <path d="M15 60 C15 50 15 40 15 30" stroke="#5e8f4a" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+    <path d="M15 58 C8 52 6 42 8 36 C12 42 14 50 15 58 Z" fill="#6fa05a"/>
+    <path d="M6 12 C6 25 10 32 15 32 C20 32 24 25 24 12 L19.5 18 L15 8 L10.5 18 Z" fill="currentColor"/>
+    <path d="M15 8 L19.5 18 L24 12 C24 25 20 32 15 32 Z" fill="#000" opacity="0.14"/>
+  </symbol>
+
+  <symbol id="c-mushroom" viewBox="0 0 50 50">
+    <path d="M18 49 C17 41 18 33 19 28 L31 28 C32 33 33 41 32 49 Z" fill="#f3e6cf"/>
+    <path d="M27 28 L31 28 C32 33 33 41 32 49 L28 49 C29 41 28 34 27 28 Z" fill="#000" opacity="0.1"/>
+    <path d="M4 30 C4 14 16 4 25 4 C34 4 46 14 46 30 C38 34 12 34 4 30 Z" fill="currentColor"/>
+    <path d="M4 30 C12 33 38 33 46 30 C46 26 45 22 43 19 C40 26 28 29 6 25 C5 27 4 28 4 30 Z" fill="#000" opacity="0.14"/>
+    <g fill="#fffaf0"><circle cx="16" cy="15" r="3.2"/><circle cx="29" cy="10" r="2.4"/><circle cx="35" cy="21" r="3"/><circle cx="22" cy="23" r="2"/></g>
+  </symbol>
+
+  <symbol id="c-rock" viewBox="0 0 60 36">
+    <path d="M4 34 C2 24 10 12 22 10 C30 4 44 6 50 14 C58 18 60 28 56 34 Z" fill="currentColor"/>
+    <path d="M14 18 C20 13 30 10 38 12 C30 14 22 17 17 22 Z" fill="#fff" opacity="0.25"/>
+    <path d="M4 34 C14 30 30 31 42 28 C50 26 56 22 58 26 C59 30 58 32 56 34 Z" fill="#000" opacity="0.15"/>
+  </symbol>
+
+  <symbol id="c-star" viewBox="0 0 40 40">
+    <path d="M20 2 L24.7 14.5 L38.1 15.1 L27.6 23.5 L31.2 36.4 L20 29 L8.8 36.4 L12.4 23.5 L1.9 15.1 L15.3 14.5 Z"
+          fill="#ffd65a" stroke="#ffd65a" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M20 2 L24.7 14.5 L38.1 15.1 L27.6 23.5 L31.2 36.4 L20 29 Z" fill="#e8a93a" opacity="0.35"/>
+  </symbol>
+
+  <symbol id="c-sparkle" viewBox="0 0 40 40">
+    <path d="M20 0 C21 13 27 19 40 20 C27 21 21 27 20 40 C19 27 13 21 0 20 C13 19 19 13 20 0 Z" fill="currentColor"/>
+  </symbol>
+
+  <mask id="c-moon-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="60" height="60">
+    <rect width="60" height="60" fill="#fff"/><circle cx="41" cy="21" r="21" fill="#000"/>
+  </mask>
+  <symbol id="c-moon" viewBox="0 0 60 60">
+    <circle cx="30" cy="30" r="26" fill="#fbe7a1" mask="url(#c-moon-mask)"/>
+    <circle cx="15" cy="38" r="3" fill="#e9cf7e" mask="url(#c-moon-mask)"/>
+    <circle cx="24" cy="48" r="2" fill="#e9cf7e" mask="url(#c-moon-mask)"/>
+  </symbol>
+
+  <symbol id="c-moon-full" viewBox="0 0 60 60">
+    <circle cx="30" cy="30" r="26" fill="#fcebb0"/>
+    <circle cx="21" cy="22" r="5" fill="#efd894"/><circle cx="38" cy="36" r="7" fill="#efd894"/><circle cx="25" cy="42" r="3" fill="#efd894"/>
+    <path d="M30 4 A26 26 0 0 1 30 56 A30 30 0 0 0 30 4 Z" fill="#000" opacity="0.05"/>
+  </symbol>
+
+  <symbol id="c-sun" viewBox="0 0 80 80">
+    <g fill="#ffc94d">
+      <rect x="37" y="1" width="6" height="14" rx="3"/>
+      <rect x="37" y="1" width="6" height="14" rx="3" transform="rotate(30 40 40)"/>
+      <rect x="37" y="1" width="6" height="14" rx="3" transform="rotate(60 40 40)"/>
+      <rect x="37" y="1" width="6" height="14" rx="3" transform="rotate(90 40 40)"/>
+      <rect x="37" y="1" width="6" height="14" rx="3" transform="rotate(120 40 40)"/>
+      <rect x="37" y="1" width="6" height="14" rx="3" transform="rotate(150 40 40)"/>
+      <rect x="37" y="1" width="6" height="14" rx="3" transform="rotate(180 40 40)"/>
+      <rect x="37" y="1" width="6" height="14" rx="3" transform="rotate(210 40 40)"/>
+      <rect x="37" y="1" width="6" height="14" rx="3" transform="rotate(240 40 40)"/>
+      <rect x="37" y="1" width="6" height="14" rx="3" transform="rotate(270 40 40)"/>
+      <rect x="37" y="1" width="6" height="14" rx="3" transform="rotate(300 40 40)"/>
+      <rect x="37" y="1" width="6" height="14" rx="3" transform="rotate(330 40 40)"/>
+    </g>
+    <circle cx="40" cy="40" r="20" fill="#ffd45e"/>
+    <path d="M40 20 A20 20 0 0 1 40 60 A24 24 0 0 0 40 20 Z" fill="#f0a43a" opacity="0.35"/>
+    <ellipse cx="33" cy="32" rx="6" ry="4" fill="#fff" opacity="0.3"/>
+  </symbol>
+
+  <symbol id="c-house" viewBox="0 0 100 100">
+    <rect x="62" y="16" width="10" height="22" fill="#9c5b45"/>
+    <path d="M14 52 L86 52 L86 98 L14 98 Z" fill="currentColor"/>
+    <path d="M66 52 L86 52 L86 98 L66 98 Z" fill="#000" opacity="0.1"/>
+    <path d="M5 56 L50 16 L95 56 Q97 60 91 60 L9 60 Q3 60 5 56 Z" fill="#c4553f"/>
+    <path d="M50 16 L95 56 Q97 60 91 60 L50 60 Z" fill="#000" opacity="0.13"/>
+    <path d="M42 98 L42 76 Q50 66 58 76 L58 98 Z" fill="#7a4a32"/>
+    <circle cx="55" cy="86" r="1.3" fill="#f2c14e"/>
+    <rect x="22" y="68" width="13" height="13" rx="1.5" fill="#ffe7a0"/>
+    <path d="M28.5 68 V81 M22 74.5 H35" stroke="#7a4a32" stroke-width="1.6"/>
+    <rect x="67" y="68" width="13" height="13" rx="1.5" fill="#ffe7a0"/>
+    <path d="M73.5 68 V81 M67 74.5 H80" stroke="#7a4a32" stroke-width="1.6"/>
+  </symbol>
+
+  <symbol id="c-bird" viewBox="0 0 40 20">
+    <path d="M0 10 C8 2 16 4 20 12 C24 4 32 2 40 8 C32 6 26 10 21 16 L19 16 C14 10 8 6 0 10 Z" fill="currentColor"/>
+  </symbol>
+
+  <symbol id="c-butterfly" viewBox="0 0 40 34">
+    <g fill="currentColor">
+      <path d="M19 15 C12 2 2 2 2 10 C2 16 10 18 19 17 Z"/><path d="M19 18 C10 20 6 28 10 31 C14 33 18 26 19 19 Z"/>
+      <path d="M21 15 C28 2 38 2 38 10 C38 16 30 18 21 17 Z"/><path d="M21 18 C30 20 34 28 30 31 C26 33 22 26 21 19 Z"/>
+    </g>
+    <g fill="#fff" opacity="0.5"><circle cx="9" cy="10" r="2.4"/><circle cx="31" cy="10" r="2.4"/></g>
+    <ellipse cx="20" cy="18" rx="1.6" ry="8" fill="#3d3340"/>
+    <path d="M19.5 11 C18 6 16 4 14 3 M20.5 11 C22 6 24 4 26 3" stroke="#3d3340" stroke-width="0.9" fill="none" stroke-linecap="round"/>
+  </symbol>
+
+  <symbol id="c-leaf" viewBox="0 0 40 24">
+    <path d="M2 12 C10 2 28 0 38 12 C28 24 10 22 2 12 Z" fill="currentColor"/>
+    <path d="M2 12 C10 22 28 24 38 12 Z" fill="#000" opacity="0.12"/>
+    <path d="M4 12 C14 11 26 11 36 12" stroke="#000" stroke-opacity="0.2" stroke-width="1" fill="none"/>
+  </symbol>
+
+  <symbol id="c-heart" viewBox="0 0 40 36">
+    <path d="M20 34 C8 25 2 18 2 11 C2 5 7 1 12 1 C16 1 19 4 20 7 C21 4 24 1 28 1 C33 1 38 5 38 11 C38 18 32 25 20 34 Z" fill="currentColor"/>
+    <ellipse cx="11" cy="9" rx="4" ry="2.6" fill="#fff" opacity="0.35" transform="rotate(-30 11 9)"/>
+  </symbol>
+
+  <symbol id="c-fence" viewBox="0 0 100 40">
+    <g fill="currentColor">
+      <rect x="0" y="14" width="100" height="5" rx="1"/><rect x="0" y="28" width="100" height="5" rx="1"/>
+      <path d="M4 40 V8 L9 2 L14 8 V40 Z"/><path d="M24 40 V8 L29 2 L34 8 V40 Z"/><path d="M44 40 V8 L49 2 L54 8 V40 Z"/>
+      <path d="M64 40 V8 L69 2 L74 8 V40 Z"/><path d="M84 40 V8 L89 2 L94 8 V40 Z"/>
+    </g>
+    <g fill="#000" opacity="0.13">
+      <path d="M11 40 V5 L14 8 V40 Z"/><path d="M31 40 V5 L34 8 V40 Z"/><path d="M51 40 V5 L54 8 V40 Z"/>
+      <path d="M71 40 V5 L74 8 V40 Z"/><path d="M91 40 V5 L94 8 V40 Z"/>
+    </g>
+  </symbol>
+
+  <symbol id="c-snowflake" viewBox="0 0 40 40">
+    <g stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none">
+      <g id="c-snow-arm"><path d="M20 20 V3 M20 9 L15.5 5 M20 9 L24.5 5 M20 14 L16.5 11 M20 14 L23.5 11"/></g>
+      <use href="#c-snow-arm" transform="rotate(60 20 20)"/><use href="#c-snow-arm" transform="rotate(120 20 20)"/>
+      <use href="#c-snow-arm" transform="rotate(180 20 20)"/><use href="#c-snow-arm" transform="rotate(240 20 20)"/>
+      <use href="#c-snow-arm" transform="rotate(300 20 20)"/>
+    </g>
+  </symbol>
+
+  <symbol id="c-raindrop" viewBox="0 0 20 30">
+    <path d="M10 0 C13 8 19 14 19 20 C19 26 15 30 10 30 C5 30 1 26 1 20 C1 14 7 8 10 0 Z" fill="currentColor"/>
+    <ellipse cx="6.5" cy="20" rx="2" ry="3.5" fill="#fff" opacity="0.45"/>
+  </symbol>
+
+  <symbol id="c-hill" viewBox="0 0 200 60">
+    <path d="M0 60 C30 20 70 8 100 8 C130 8 170 20 200 60 Z" fill="currentColor"/>
+    <path d="M100 8 C130 8 170 20 200 60 L140 60 C150 40 130 18 100 8 Z" fill="#000" opacity="0.1"/>
+    <path d="M40 34 C60 20 80 14 98 13" stroke="#fff" stroke-opacity="0.18" stroke-width="5" stroke-linecap="round" fill="none"/>
+  </symbol>
+
+  <symbol id="c-wave" viewBox="0 0 100 20">
+    <path d="M0 10 Q12.5 0 25 10 T50 10 T75 10 T100 10 L100 20 L0 20 Z" fill="currentColor"/>
+    <path d="M0 10 Q12.5 0 25 10 T50 10 T75 10 T100 10" stroke="#fff" stroke-opacity="0.45" stroke-width="1.6" fill="none"/>
+  </symbol>
+
+  <symbol id="c-apple" viewBox="0 0 40 44">
+    <path d="M20 12 C19 7 19 4 21 1" stroke="#6b4a2e" stroke-width="2" stroke-linecap="round" fill="none"/>
+    <path d="M21 6 C25 1 31 1 33 3 C30 7 25 8 21 6 Z" fill="#6fa05a"/>
+    <path d="M20 12 C28 6 38 10 38 22 C38 34 30 42 24 42 C22 42 21 41 20 41 C19 41 18 42 16 42 C10 42 2 34 2 22 C2 10 12 6 20 12 Z" fill="currentColor"/>
+    <path d="M38 22 C38 34 30 42 24 42 C22 42 21 41 20 41 C26 38 33 30 33 18 C33 14 32 12 31 10 C36 12 38 16 38 22 Z" fill="#000" opacity="0.14"/>
+    <ellipse cx="11" cy="20" rx="3.4" ry="6" fill="#fff" opacity="0.35" transform="rotate(20 11 20)"/>
+  </symbol>
+</defs>
+</svg>

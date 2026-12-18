@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="306mm" height="246mm" viewBox="0 0 306 246">
+<!-- 7쪽 끝 (오른쪽 쪽, 제본은 왼쪽). 동굴 안에서 잠든 보리, 입구 밖에는 눈 내리는 밤. "끝"은 오른쪽 아래. -->
+  <defs>
+    <linearGradient id="end-wall" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5a4334"/><stop offset="1" stop-color="#3b2b22"/>
+    </linearGradient>
+    <clipPath id="end-mouth"><path d="M178 214 L178 128 C178 92 204 70 232 70 C262 70 288 94 288 130 L288 214 Z"/></clipPath>
+  </defs>
+  <rect width="306" height="246" fill="url(#end-wall)"/>
+  <!-- 동굴 입구 밖: 눈 오는 밤 -->
+  <g clip-path="url(#end-mouth)">
+    <rect x="170" y="60" width="130" height="160" fill="url(#g-sky-night)"/>
+    <rect x="170" y="60" width="130" height="160" fill="url(#p-stars)"/>
+    <use href="#c-moon" x="244" y="82" width="22" height="22" filter="url(#f-glow)"/>
+    <path d="M170 196 C200 184 240 182 300 188 L300 220 L170 220 Z" fill="#e9eef6"/>
+    <use href="#c-tree-pine" x="196" y="150" width="20" height="40" color="#3e5a5a"/>
+    <path d="M200 166 Q206 160 212 166 Q206 164 200 166 Z" fill="#fff"/>
+    <g fill="#ffffff">
+      <circle cx="190" cy="100" r="1.3"/><circle cx="214" cy="120" r="1.1"/><circle cx="236" cy="140" r="1.4"/><circle cx="262" cy="118" r="1.2"/>
+      <circle cx="280" cy="150" r="1.3"/><circle cx="204" cy="150" r="1"/><circle cx="250" cy="170" r="1.2"/><circle cx="226" cy="96" r="1"/>
+    </g>
+  </g>
+  <path d="M178 214 L178 128 C178 92 204 70 232 70 C262 70 288 94 288 130 L288 214" fill="none" stroke="#2a1d16" stroke-width="7" stroke-linecap="round" filter="url(#f-wobble)"/>
+  <!-- 바위 결 -->
+  <g fill="#000" opacity="0.12" filter="url(#f-paint)">
+    <path d="M20 40 C50 30 90 36 120 28 C100 46 60 50 20 52 Z"/><path d="M40 110 C70 104 110 112 140 104 C120 122 80 124 40 122 Z"/>
+  </g>
+  <!-- 바닥 -->
+  <g filter="url(#f-paint)">
+    <path d="M-4 200 C60 192 140 198 200 206 C240 210 280 208 310 204 L310 250 L-4 250 Z" fill="#6b5141"/>
+  </g>
+  <!-- 따뜻한 빛 -->
+  <ellipse cx="110" cy="182" rx="110" ry="70" fill="url(#g-glow-warm)" opacity="0.55"/>
+  <!-- 낙엽 이불 -->
+  <g filter="url(#f-wobble)">
+    <ellipse cx="112" cy="206" rx="82" ry="18" fill="#c47f45"/>
+    <use href="#c-leaf" x="40" y="198" width="16" height="10" color="#e0763a" transform="rotate(-15 48 203)"/>
+    <use href="#c-leaf" x="160" y="200" width="16" height="10" color="#efb445" transform="rotate(20 168 205)"/>
+    <use href="#c-leaf" x="70" y="210" width="14" height="8.4" color="#d4603a" transform="rotate(10 77 214)"/>
+    <use href="#c-leaf" x="140" y="212" width="14" height="8.4" color="#e8963f" transform="rotate(-25 147 216)"/>
+    <use href="#c-leaf" x="106" y="214" width="15" height="9" color="#e0763a"/>
+  </g>
+  <!-- 잠든 보리 -->
+  <use href="#ch-bori-sleep" x="44" y="146" width="140" height="80"/>
+  <use href="#ch-acorn" x="190" y="196" width="9" height="10.8"/>
+</svg>

@@ -1,0 +1,134 @@
+{
+  "title": "꼬마 곰 보리의 첫눈",
+  "subtitle": "",
+  "date": "2026-12-18",
+  "age": "4~7세",
+  "logline": "겨울잠을 자기 전에 첫눈을 꼭 보고 싶은 아기 곰 보리의 하루",
+  "theme": "기다림, 계절의 변화",
+  "trim": {
+    "w": 300,
+    "h": 240
+  },
+  "paper": "snow180",
+  "font_set": "round",
+  "fonts": {
+    "title": "BagelFatOne-Regular",
+    "body": "GowunDodum-Regular",
+    "accent": "Gaegu-Bold"
+  },
+  "text": {
+    "size": 17,
+    "color": "dark"
+  },
+  "isbn": "",
+  "isbn_addon": "",
+  "characters": [
+    {
+      "id": "bori",
+      "name": "보리",
+      "desc": "갈색 아기 곰, 둥근 귀, 연한 주둥이, 빨간 줄무늬 목도리"
+    },
+    {
+      "id": "dari",
+      "name": "다리",
+      "desc": "주황 다람쥐, 큰 꼬리, 도토리를 들고 있음"
+    }
+  ],
+  "palette": [],
+  "cover": {
+    "art": "cover.svg",
+    "title": {
+      "text": "꼬마 곰 보리의\n첫눈",
+      "box": "top",
+      "size": 52,
+      "color": "#ffffff",
+      "halo": "#3d5a80",
+      "halo_w": 1.3,
+      "leading": 1.15
+    },
+    "byline": {
+      "box": "bottom",
+      "size": 14,
+      "color": "#3d5a80"
+    },
+    "spine": {
+      "color": "light"
+    },
+    "back": {
+      "text": "겨울잠을 자기 전에 첫눈을 꼭 보고 싶은 아기 곰 보리.\n하늘이 회색 이불을 덮는 날,\n보리의 코끝에 무엇이 내려앉을까요?",
+      "box": "top",
+      "size": 13,
+      "color": "dark",
+      "panel": {
+        "opacity": 0.8
+      },
+      "w": 200
+    }
+  },
+  "endpaper": {
+    "art": "endpaper.svg"
+  },
+  "pages": [
+    {
+      "kind": "title",
+      "art": "title.svg",
+      "title": {
+        "color": "#b4523a",
+        "size": 40
+      },
+      "byline": {
+        "color": "#7a6656"
+      }
+    },
+    {
+      "kind": "story",
+      "art": "p01.svg",
+      "text": "보리는 겨울잠을 자기 전에\n꼭 보고 싶은 게 있었어요.\n바로 첫눈이에요.",
+      "box": "top-right",
+      "w": 128
+    },
+    {
+      "kind": "story",
+      "art": "p02.svg",
+      "text": "“다리야, 첫눈은 언제 와?”\n“하늘이 회색 이불을 덮으면 오지.”",
+      "box": "top-left",
+      "w": 150
+    },
+    {
+      "kind": "spread",
+      "art": "s03.svg",
+      "texts": [
+        {
+          "page": 0,
+          "text": "보리는 언덕 꼭대기에 올랐어요.\n하늘이 천천히\n회색 이불을 덮고 있었어요.",
+          "box": "top-left",
+          "w": 150,
+          "panel": {
+            "opacity": 0.7
+          }
+        }
+      ]
+    },
+    {
+      "kind": "story",
+      "art": "p04.svg",
+      "text": "그때, 코끝에 차갑고 작은 무언가가\n살포시 내려앉았어요.\n“첫눈이다!”",
+      "box": "top-left",
+      "w": 140
+    },
+    {
+      "kind": "end",
+      "art": "end.svg",
+      "text": "끝",
+      "font": "title",
+      "size": 30,
+      "box": "bottom-right",
+      "w": 40,
+      "color": "light",
+      "align": "right"
+    },
+    {
+      "kind": "colophon"
+    }
+  ]
+}

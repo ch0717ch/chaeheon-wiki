@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="{{CW}}mm" height="{{CH}}mm" viewBox="0 0 {{CW}} {{CH}}">
+<!-- 양장 싸바리 표지. 하늘·눈 언덕은 전개도 전체로 이어지고, 책등은 남색 띠. 앞: 첫눈을 올려다보는 보리 / 뒤: 도토리 든 다리. -->
+  <defs>
+    <linearGradient id="cv-sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7f9cc2"/><stop offset="0.55" stop-color="#c3cde0"/><stop offset="1" stop-color="#f2dcd2"/>
+    </linearGradient>
+  </defs>
+  <rect width="{{CW}}" height="{{CH}}" fill="url(#cv-sky)"/>
+  <rect width="{{CW}}" height="{{CH}}" fill="url(#p-stars)" opacity="0.5"/>
+  <!-- 먼 산 (전체) -->
+  <g filter="url(#f-paint)">
+    <path d="M-4 {{TY+150}} C{{CW*0.12}} {{TY+128}} {{CW*0.22}} {{TY+126}} {{CW*0.32}} {{TY+140}} C{{CW*0.45}} {{TY+120}} {{CW*0.58}} {{TY+122}} {{CW*0.7}} {{TY+138}} C{{CW*0.82}} {{TY+124}} {{CW*0.92}} {{TY+128}} {{CW+4}} {{TY+140}} L{{CW+4}} {{CH+4}} L-4 {{CH+4}} Z" fill="#a9b8cf"/>
+  </g>
+  <!-- 눈 언덕 (전체) -->
+  <g filter="url(#f-wobble)">
+    <path d="M-4 {{TY+190}} C{{CW*0.15}} {{TY+172}} {{CW*0.35}} {{TY+176}} {{CW*0.5}} {{TY+186}} C{{CW*0.65}} {{TY+176}} {{CW*0.85}} {{TY+168}} {{CW+4}} {{TY+184}} L{{CW+4}} {{CH+4}} L-4 {{CH+4}} Z" fill="#f4f6fb"/>
+    <path d="M-4 {{TY+222}} C{{CW*0.3}} {{TY+212}} {{CW*0.7}} {{TY+218}} {{CW+4}} {{TY+210}} L{{CW+4}} {{CH+4}} L-4 {{CH+4}} Z" fill="#dde5f0"/>
+  </g>
+  <!-- 뒤표지 -->
+  <g transform="translate({{BX}} {{TY}})">
+    <g filter="url(#f-wobble)">
+      <use href="#c-tree-pine" x="22" y="126" width="34" height="60" color="#56796c"/>
+      <use href="#c-tree-pine" x="48" y="140" width="26" height="46" color="#668a7c"/>
+      <use href="#c-tree-pine" x="232" y="132" width="30" height="54" color="#56796c"/>
+      <path d="M150 204 L150 186 C150 182 196 182 196 186 L196 204 Z" fill="#8b5d3f"/>
+      <ellipse cx="173" cy="186" rx="23" ry="5" fill="#c99a6b"/>
+      <ellipse cx="173" cy="183.5" rx="21" ry="3.6" fill="#ffffff"/>
+    </g>
+    <use href="#ch-dari-sit" x="156" y="146" width="34" height="38.25" filter="url(#f-shadow)"/>
+    <use href="#c-snowflake" x="40" y="110" width="8" height="8" color="#ffffff"/>
+    <use href="#c-snowflake" x="250" y="100" width="7" height="7" color="#ffffff"/>
+    <use href="#c-snowflake" x="120" y="150" width="6" height="6" color="#ffffff"/>
+  </g>
+  <!-- 책등 띠 -->
+  <rect x="{{SX}}" y="0" width="{{SW}}" height="{{CH}}" fill="#3d5a80"/>
+  <!-- 앞표지 -->
+  <g transform="translate({{FX}} {{TY}})">
+    <use href="#c-moon" x="236" y="62" width="30" height="30" filter="url(#f-glow)"/>
+    <g filter="url(#f-wobble)">
+      <use href="#c-tree-pine" x="26" y="112" width="40" height="70" color="#56796c"/>
+      <path d="M34 138 Q46 130 58 138 Q46 135 34 138 Z M30 160 Q46 150 62 160 Q46 156 30 160 Z" fill="#fff"/>
+      <use href="#c-tree-pine" x="60" y="134" width="28" height="50" color="#668a7c"/>
+      <use href="#c-tree-pine" x="244" y="122" width="36" height="62" color="#56796c"/>
+      <path d="M252 150 Q262 143 272 150 Q262 147 252 150 Z" fill="#fff"/>
+    </g>
+    <ellipse cx="160" cy="232" rx="34" ry="5" fill="#9fb0c8" opacity="0.45"/>
+    <use href="#ch-bori-lookup" x="110" y="96" width="100" height="140" filter="url(#f-shadow)"/>
+    <g>
+      <use href="#c-snowflake" x="60" y="84" width="10" height="10" color="#ffffff"/>
+      <use href="#c-snowflake" x="214" y="104" width="8" height="8" color="#ffffff"/>
+      <use href="#c-snowflake" x="150" y="80" width="7" height="7" color="#ffffff"/>
+      <use href="#c-snowflake" x="96" y="120" width="6" height="6" color="#ffffff"/>
+      <use href="#c-snowflake" x="232" y="164" width="9" height="9" color="#ffffff"/>
+      <use href="#c-snowflake" x="30" y="190" width="7" height="7" color="#ffffff"/>
+      <use href="#c-sparkle" x="166" y="128" width="6" height="6" color="#ffffff"/>
+    </g>
+  </g>
+</svg>

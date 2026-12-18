@@ -1,9 +1,10 @@
 # CLAUDE.md
 
-이 저장소에는 두 가지가 들어 있다.
+이 저장소에는 세 가지가 들어 있다.
 
 1. 채헌위키 웹앱 (Next.js) — `app/`, `components/`, `lib/`, `supabase/`. 자세한 내용은 README.md.
 2. 네이버 블로그 3개(1번 비즈니스·경제 / 2번 대학생활 / 3번 게임·IT)의 글 자동 작성 루틴 — `blog/`.
+3. 어린이 그림책(양장) 매일 제작 루틴 — `storybook/`.
 
 ## 블로그 루틴
 
@@ -16,6 +17,13 @@
 사용자가 **"테크풀이 오늘의 키워드"** 처럼 테크풀이(구글 블로그스팟)를 지정하면 daily-blog 스킬의 같은 순서로,
 `blog/posts/techpuli/<날짜>/` 에 **글 2개**(개수를 따로 말하면 그 수)를 만든다. 방향은 `blog/strategy/techpuli.md`
 (구글 제목 규칙, meta.json `description` 필수, 태그는 Blogger 라벨). 네이버 3번 블로그와 같은 주제를 그대로 옮기지 않는다.
+
+## 동화책 (그림책 출판)
+
+사용자가 **동화책 제목**을 주거나 "동화책 만들어줘", "오늘의 동화책" 이라고 하면
+`.claude/skills/daily-storybook/SKILL.md` 순서를 질문 없이 끝까지 실행한다.
+본문 그림 장면 15~20쪽(전체 20/24쪽), 가로형 판형 매번 랜덤, 양장(싸바리) 표지, 인쇄용 CMYK PDF + 압축파일.
+그림은 사용자가 준 레퍼런스 그림체(`storybook/styles/<id>/`)를 따른다. 방향은 `storybook/strategy/`, 설정은 `storybook/config.json`, 예시는 `storybook/books/_sample/`.
 
 ## 사용자 고정 규칙 (모든 세션에서 반드시 지킬 것)
 

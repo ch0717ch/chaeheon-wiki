@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="306mm" height="246mm" viewBox="0 0 306 246">
+<!-- 3쪽 (오른쪽 쪽, 제본은 왼쪽). 숲. 나뭇가지 위 다람쥐 다리, 아래에서 올려다보는 보리. 글은 왼쪽 위. -->
+  <defs>
+    <linearGradient id="p02-sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e9e4d2"/><stop offset="1" stop-color="#f5ecd8"/>
+    </linearGradient>
+  </defs>
+  <rect width="306" height="246" fill="url(#p02-sky)"/>
+  <!-- 먼 숲 -->
+  <g opacity="0.55" filter="url(#f-paint)">
+    <use href="#c-tree-tall" x="10" y="96" width="30" height="80" color="#c9a77f"/>
+    <use href="#c-tree-round" x="36" y="88" width="56" height="80" color="#d8b083"/>
+    <use href="#c-tree-tall" x="92" y="100" width="26" height="70" color="#c49a6e"/>
+    <use href="#c-tree-round" x="112" y="92" width="50" height="72" color="#dcb98c"/>
+    <use href="#c-tree-tall" x="160" y="98" width="28" height="74" color="#c9a77f"/>
+  </g>
+  <g filter="url(#f-paint)">
+    <path d="M-4 168 C60 160 140 164 200 158 C240 154 280 156 310 152 L310 250 L-4 250 Z" fill="#d7ad6c"/>
+  </g>
+  <!-- 큰 나무 -->
+  <g filter="url(#f-paint)">
+    <path d="M224 250 C228 200 230 150 226 100 C224 70 228 30 232 -4 L286 -4 C282 40 280 80 282 120 C284 170 288 210 294 250 Z" fill="#8b5d3f"/>
+    <path d="M268 -4 L286 -4 C282 40 280 80 282 120 C284 170 288 210 294 250 L276 250 C272 200 268 150 268 100 C268 60 270 30 268 -4 Z" fill="#000" opacity="0.13"/>
+    <path d="M228 96 C210 92 188 90 150 96 L150 104 C186 100 208 102 228 108 Z" fill="#8b5d3f"/>
+    <path d="M150 96 C140 94 132 90 126 84" stroke="#8b5d3f" stroke-width="5" stroke-linecap="round" fill="none"/>
+  </g>
+  <path d="M236 40 C240 60 238 80 240 92" stroke="#6e4630" stroke-width="2" fill="none" opacity="0.6"/>
+  <path d="M256 150 C258 170 256 190 260 210" stroke="#6e4630" stroke-width="2" fill="none" opacity="0.6"/>
+  <ellipse cx="252" cy="130" rx="6" ry="9" fill="#4a2e1e"/>
+  <!-- 나뭇잎 덩어리 -->
+  <g filter="url(#f-wobble)">
+    <use href="#c-bush" x="186" y="-14" width="130" height="62" color="#d98845"/>
+    <use href="#c-bush" x="128" y="58" width="40" height="22" color="#e3a24c"/>
+  </g>
+  <!-- 다람쥐 -->
+  <use href="#ch-dari-sit" x="160" y="58" width="36" height="40.5" filter="url(#f-shadow)"/>
+  <!-- 땅의 잎·버섯 -->
+  <rect x="0" y="160" width="306" height="86" fill="url(#p-hatch)"/>
+  <g filter="url(#f-wobble)">
+    <use href="#c-mushroom" x="196" y="206" width="16" height="16" color="#c4553f"/>
+    <use href="#c-mushroom" x="210" y="212" width="11" height="11" color="#d9824a"/>
+    <use href="#c-grass" x="34" y="188" width="20" height="15" color="#b0904e"/>
+    <use href="#c-grass" x="158" y="196" width="16" height="12" color="#a98a4a"/>
+  </g>
+  <use href="#c-leaf" x="60" y="214" width="10" height="6" color="#e0763a" transform="rotate(25 65 217)"/>
+  <use href="#c-leaf" x="140" y="226" width="9" height="5.4" color="#efb445" transform="rotate(-30 144 228)"/>
+  <use href="#c-leaf" x="178" y="140" width="8" height="4.8" color="#d4603a" transform="rotate(60 182 142)"/>
+  <use href="#c-leaf" x="250" y="228" width="10" height="6" color="#e8963f" transform="rotate(-10 255 231)"/>
+  <!-- 보리 -->
+  <ellipse cx="112" cy="227" rx="26" ry="4.2" fill="#5a3a22" opacity="0.25"/>
+  <use href="#ch-bori-lookup" x="80" y="138" width="64" height="89.6" filter="url(#f-shadow)"/>
+</svg>
