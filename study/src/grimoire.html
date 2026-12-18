@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>몰입과 분산 — 학점을 지키는 공부 마법서</title>
+<link rel="stylesheet" href="node_modules/@fontsource/gowun-batang/400.css">
+<link rel="stylesheet" href="node_modules/@fontsource/gowun-batang/700.css">
+<link rel="stylesheet" href="node_modules/@fontsource/song-myung/400.css">
+<link rel="stylesheet" href="node_modules/@fontsource/gowun-dodum/400.css">
+<link rel="stylesheet" href="node_modules/@fontsource/cinzel/600.css">
+<link rel="stylesheet" href="node_modules/@fontsource/cinzel/700.css">
+<style>
+@page { size: 148mm 210mm; margin: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body {
+  font-family: 'Gowun Batang', serif; color: #2b1e14;
+  font-size: 9.4pt; line-height: 1.72; word-break: keep-all; background: #777;
+}
+:root {
+  --ink: #2b1e14; --muted: #6b5a45; --gold: #a8823a; --gold-d: #8a6a2c;
+  --crim: #9c2f2f; --blue: #2f62b0; --parch: #f3e7cc; --card: #fbf4e4;
+}
+
+/* ---------- page shell ---------- */
+.page {
+  width: 148mm; height: 210mm; position: relative; overflow: hidden;
+  break-after: page; background-color: var(--parch);
+  background-image:
+    radial-gradient(ellipse 80% 70% at 50% 42%, rgba(255,251,240,.75) 0%, rgba(255,251,240,0) 72%),
+    radial-gradient(ellipse at 50% 50%, rgba(0,0,0,0) 58%, rgba(120,84,30,.20) 100%);
+}
+.page:last-child { break-after: auto; }
+.frame { position: absolute; inset: 6mm; border: .5mm solid var(--gold); pointer-events: none; }
+.frame::after { content: ''; position: absolute; inset: 1.1mm; border: .2mm solid var(--gold); }
+.corner { position: absolute; width: 9mm; height: 9mm; color: var(--gold-d); }
+.corner.tl { top: 7.6mm; left: 7.6mm; }
+.corner.tr { top: 7.6mm; right: 7.6mm; transform: scaleX(-1); }
+.corner.bl { bottom: 7.6mm; left: 7.6mm; transform: scaleY(-1); }
+.corner.br { bottom: 7.6mm; right: 7.6mm; transform: scale(-1,-1); }
+.runhead {
+  position: absolute; top: 8.3mm; left: 0; right: 0; text-align: center;
+  font-family: 'Gowun Dodum', sans-serif; font-size: 6.3pt; letter-spacing: .16em; color: var(--gold-d);
+}
+.runhead .lat { font-family: 'Cinzel', serif; font-weight: 600; letter-spacing: .22em; }
+.folio {
+  position: absolute; bottom: 7.9mm; left: 0; right: 0; text-align: center;
+  font-family: 'Cinzel', serif; font-weight: 600; font-size: 7.5pt; color: var(--gold-d); letter-spacing: .1em;
+}
+.content { position: absolute; top: 14.5mm; left: 13.5mm; right: 13.5mm; bottom: 14mm; }
+
+/* ---------- typography ---------- */
+.chap-label {
+  text-align: center; font-family: 'Gowun Dodum', sans-serif; font-size: 7.4pt;
+  letter-spacing: .28em; color: var(--crim);
+}
+.chap-label .lat { font-family: 'Cinzel', serif; font-weight: 700; letter-spacing: .25em; }
+h2.chap {
+  font-family: 'Song Myung', serif; font-weight: 400; font-size: 21pt; line-height: 1.25;
+  text-align: center; margin-top: .8mm; letter-spacing: .03em;
+}
+h3.sub {
+  font-family: 'Song Myung', serif; font-weight: 400; font-size: 14.5pt; line-height: 1.3;
+  text-align: center; margin-top: .5mm;
+}
+.divider { display: block; width: 54mm; height: 3.2mm; margin: 1.8mm auto 3mm; color: var(--gold); }
+.epigraph {
+  margin: 0 5mm 3.4mm; padding: 1.8mm 4mm; border-left: .7mm solid var(--gold);
+  background: rgba(168,130,58,.08);
+  font-family: 'Song Myung', serif; font-size: 10.2pt; line-height: 1.55; color: #4a3826;
+}
+p { margin-bottom: 2mm; text-align: justify; }
+strong { font-weight: 700; color: #7a2020; }
+.small { font-size: 8pt; line-height: 1.6; color: var(--muted); }
+.center { text-align: center; }
+
+.figure { margin: 2.4mm 0 1mm; }
+.figure svg { width: 100%; height: auto; display: block; }
+.figcap {
+  font-family: 'Gowun Dodum', sans-serif; font-size: 7pt; color: var(--muted);
+  text-align: center; margin-top: .8mm; line-height: 1.5;
+}
+
+.box {
+  position: relative; margin-top: 3.4mm; padding: 3.4mm 4mm 2.6mm;
+  border: .35mm solid var(--gold); border-radius: 1mm; background: rgba(255,250,238,.6);
+}
+.box::after { content: ''; position: absolute; inset: .8mm; border: .15mm solid rgba(168,130,58,.55); border-radius: .6mm; pointer-events: none; }
+.box .tag {
+  position: absolute; top: -2.3mm; left: 4mm; padding: 0 2mm; background: #f6ecd6;
+  font-family: 'Cinzel', serif; font-weight: 700; font-size: 6.2pt; letter-spacing: .2em; color: var(--gold-d); line-height: 4.4mm;
+}
+.box h4 {
+  font-family: 'Song Myung', serif; font-weight: 400; font-size: 11.2pt; color: #7a2020;
+  margin-bottom: 1.2mm; line-height: 1.35;
+}
+.box ol, .box ul { padding-left: 4.6mm; }
+.box li { margin-bottom: .6mm; }
+.box li::marker { color: var(--gold-d); font-family: 'Cinzel', serif; font-weight: 700; }
+.box.crim { border-color: var(--crim); }
+.box.crim .tag { color: var(--crim); }
+
+/* spells (preface) */
+.spells { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm; margin: 3mm 0 1mm; }
+.spell { border: .35mm solid var(--gold); border-radius: 1mm; padding: 2.6mm 3mm; background: rgba(255,250,238,.6); text-align: center; }
+.spell svg { width: 8mm; height: 8mm; display: block; margin: 0 auto 1mm; }
+.spell .nm { font-family: 'Song Myung', serif; font-size: 15pt; line-height: 1.2; }
+.spell .hz { font-family: 'Gowun Dodum', sans-serif; font-size: 7pt; color: var(--muted); letter-spacing: .1em; }
+.spell .ds { font-size: 8.2pt; line-height: 1.55; margin-top: 1.2mm; text-align: left; }
+
+/* toc */
+.toc { margin-top: 3.4mm; }
+.toc h4 { font-family: 'Song Myung', serif; font-weight: 400; font-size: 12pt; text-align: center; margin-bottom: 1.6mm; color: #7a2020; }
+.toc ol { list-style: none; }
+.toc li { display: flex; align-items: baseline; font-size: 8.8pt; line-height: 1.95; }
+.toc .no { width: 11mm; font-family: 'Cinzel', serif; font-weight: 700; color: var(--crim); font-size: 7.6pt; }
+.toc .tt { white-space: nowrap; }
+.toc .tt small { color: var(--muted); font-size: 7.6pt; }
+.toc .dots { flex: 1; border-bottom: .3mm dotted var(--gold); margin: 0 1.6mm; transform: translateY(-1.2mm); }
+.toc .pg { font-family: 'Cinzel', serif; font-weight: 600; font-size: 8pt; color: var(--gold-d); }
+
+/* tables */
+table.grim { width: 100%; border-collapse: collapse; font-size: 7.9pt; line-height: 1.5; margin-top: 2.4mm; }
+table.grim th, table.grim td { border: .25mm solid rgba(138,106,44,.65); padding: 1.3mm 1.8mm; vertical-align: middle; text-align: left; }
+table.grim thead th { background: rgba(138,106,44,.16); font-family: 'Gowun Dodum', sans-serif; font-weight: 400; color: #4a3826; text-align: center; }
+table.grim tbody th { font-family: 'Song Myung', serif; font-weight: 400; font-size: 9.6pt; background: rgba(168,130,58,.07); white-space: nowrap; text-align: center; }
+table.grim td.c { text-align: center; }
+
+/* badges */
+.badges { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.2mm; margin-top: 2mm; }
+.badge { border: .3mm solid var(--gold); border-radius: 1mm; padding: 2mm 2mm 1.6mm; text-align: center; background: rgba(255,250,238,.6); }
+.badge svg { width: 7mm; height: 7mm; display: block; margin: 0 auto .6mm; color: var(--crim); }
+.badge b { font-family: 'Song Myung', serif; font-weight: 400; font-size: 11pt; display: block; line-height: 1.3; }
+.badge span { font-size: 7.4pt; line-height: 1.45; color: var(--muted); display: block; }
+
+/* prompt scroll */
+.scroll {
+  position: relative; margin-top: 3.2mm; padding: 3.2mm 4.2mm 2.6mm; background: #fbf3df;
+  border-top: 1.2mm double var(--gold); border-bottom: 1.2mm double var(--gold);
+  font-family: 'Gowun Dodum', sans-serif; font-size: 7.8pt; line-height: 1.62;
+}
+.scroll h4 { font-family: 'Song Myung', serif; font-weight: 400; font-size: 11pt; color: #7a2020; margin-bottom: 1mm; }
+.scroll .ph { color: var(--crim); }
+.scroll .ln { display: block; }
+
+/* worksheet */
+table.sheet { width: 100%; border-collapse: collapse; margin-top: 2.4mm; font-size: 7.8pt; }
+table.sheet th { border: .25mm solid rgba(138,106,44,.7); background: rgba(138,106,44,.16); font-family: 'Gowun Dodum', sans-serif; font-weight: 400; padding: 1.2mm 1mm; line-height: 1.35; }
+table.sheet th small { display: block; font-size: 6.3pt; color: var(--muted); }
+table.sheet td { border: .25mm solid rgba(138,106,44,.7); height: 11.4mm; }
+.fill { margin-top: 1.6mm; font-size: 8.8pt; line-height: 2.25; }
+.fill .bl { display: inline-block; border-bottom: .3mm solid var(--ink); min-width: 16mm; transform: translateY(-.6mm); }
+.fill .bl.w { min-width: 46mm; }
+
+/* checklist */
+.checks { list-style: none; margin-top: 1mm; }
+.checks li { display: flex; gap: 2.4mm; align-items: flex-start; font-size: 9pt; line-height: 1.55; padding: 1.9mm 0; border-bottom: .2mm dashed rgba(138,106,44,.5); }
+.checks li .bx { flex: 0 0 3.6mm; height: 3.6mm; border: .35mm solid var(--gold-d); border-radius: .5mm; margin-top: .7mm; background: #fffaf0; }
+.checks li .st { flex: 0 0 auto; font-family: 'Cinzel', serif; font-weight: 700; font-size: 6.4pt; color: var(--crim); margin-top: 1mm; width: 8mm; }
+
+/* seal */
+.seal { display: flex; gap: 3.4mm; align-items: center; }
+.seal svg { flex: 0 0 15mm; width: 15mm; height: 15mm; }
+.seal .txt { flex: 1; font-family: 'Song Myung', serif; font-size: 10.6pt; line-height: 1.65; }
+.seal .bl { display: inline-block; border-bottom: .3mm solid var(--ink); min-width: 12mm; }
+
+/* svg text defaults */
+svg text { font-family: 'Gowun Dodum', sans-serif; fill: var(--ink); }
+svg .song { font-family: 'Song Myung', serif; }
+svg .cin { font-family: 'Cinzel', serif; font-weight: 700; }
+svg .mut { fill: var(--muted); }
+
+/* ---------- covers ---------- */
+.cover {
+  background-color: #161a33;
+  background-image:
+    radial-gradient(circle at 50% 50%, rgba(64,74,140,.55) 0%, rgba(22,26,51,0) 62%),
+    radial-gradient(ellipse at 50% 50%, rgba(0,0,0,0) 55%, rgba(0,0,0,.55) 100%);
+  color: #d9b86a;
+}
+.cover .frame { border-color: #c9a55a; inset: 6.5mm; }
+.cover .frame::after { border-color: #c9a55a; }
+.cover .corner { color: #d9b86a; }
+.cover-top { position: absolute; top: 15mm; left: 0; right: 0; text-align: center; font-family: 'Cinzel', serif; font-weight: 700; font-size: 7pt; letter-spacing: .5em; color: #c9a55a; }
+.cover-title { position: absolute; top: 24mm; left: 0; right: 0; text-align: center; font-family: 'Song Myung', serif; font-weight: 400; font-size: 41pt; line-height: 1; letter-spacing: .06em; color: #e7c97c; text-shadow: 0 0 6mm rgba(231,201,124,.25); }
+.cover-sub { position: absolute; top: 44mm; left: 0; right: 0; text-align: center; font-family: 'Gowun Batang', serif; font-size: 11pt; letter-spacing: .32em; color: #d9c08a; }
+.cover-circle { position: absolute; top: 58mm; left: 50%; width: 104mm; height: 104mm; margin-left: -52mm; color: #c9a55a; }
+.cover-vol { position: absolute; bottom: 29mm; left: 0; right: 0; text-align: center; font-family: 'Song Myung', serif; font-size: 13pt; letter-spacing: .3em; color: #e7c97c; }
+.cover-note { position: absolute; bottom: 21.5mm; left: 0; right: 0; text-align: center; font-family: 'Gowun Dodum', sans-serif; font-size: 7.6pt; letter-spacing: .22em; color: #b49b6a; }
+.cover-rule { position: absolute; bottom: 35.5mm; left: 50%; width: 46mm; margin-left: -23mm; height: 3mm; color: #c9a55a; }
+.back-quote { position: absolute; top: 120mm; left: 0; right: 0; text-align: center; font-family: 'Song Myung', serif; font-size: 17pt; line-height: 1.6; color: #e7c97c; }
+.back-sub { position: absolute; top: 146mm; left: 18mm; right: 18mm; text-align: center; font-family: 'Gowun Batang', serif; font-size: 8.6pt; line-height: 1.8; color: #cdb784; }
+.back-circle { position: absolute; top: 36mm; left: 50%; width: 70mm; height: 70mm; margin-left: -35mm; color: #c9a55a; opacity: .9; }
+</style>
+</head>
+<body>
+
+<!-- ======================= shared defs ======================= -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M2.5 5.6c3.1-1.7 6.5-1.6 9.5.6 3-2.2 6.4-2.3 9.5-.6v13c-3.1-1.6-6.5-1.5-9.5.6-3-2.1-6.4-2.2-9.5-.6z M12 6.2v13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+    <symbol id="i-cycle" viewBox="0 0 24 24"><path d="M19.6 12a7.6 7.6 0 1 1-2.3-5.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M18.6 3v4h-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M8.6 10.2h6.8 M8.6 13.8h4.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+    <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l1.3-4.6L15.8 4.9a2 2 0 0 1 2.8 0l.5.5a2 2 0 0 1 0 2.8L8.6 18.7z M14.2 6.5l3.3 3.3 M4 20l4.6-1.3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+    <symbol id="i-quiz" viewBox="0 0 24 24"><rect x="4.5" y="3" width="15" height="18" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 7.6h8 M8 11.4h5.5 M8 15.2h3 M13.2 15.6l1.7 1.7 3-3.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 2.4c.9 3.3 5.6 5.7 5.6 11.1a5.6 5.6 0 0 1-11.2 0c0-3.1 1.6-4.7 2.6-6.5.4 1.8 1.2 2.9 2.2 3.4-.4-3.1.1-5.7.8-8z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M12 20.2a2.3 2.3 0 0 1-2.3-2.3c0-1.5 1.3-2.4 2.3-3.9 1 1.5 2.3 2.4 2.3 3.9a2.3 2.3 0 0 1-2.3 2.3z" fill="currentColor"/></symbol>
+    <symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 4v15.5 M7.5 20.3h9 M4.5 7h15 M4.5 7l-2.6 6.2h5.2z M19.5 7l-2.6 6.2h5.2z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="12" cy="3.6" r="1.3" fill="currentColor"/></symbol>
+    <symbol id="i-hourglass" viewBox="0 0 24 24"><path d="M6 3h12 M6 21h12 M7.5 3c0 5 4.5 6.4 4.5 9s-4.5 4-4.5 9 M16.5 3c0 5-4.5 6.4-4.5 9s4.5 4 4.5 9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M9.4 19.6h5.2L12 16.8z" fill="currentColor"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-6.4 10-6.4S22 12 22 12s-3.6 6.4-10 6.4S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="12" cy="12" r="3.1" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="1.1" fill="currentColor"/></symbol>
+    <symbol id="orn-corner" viewBox="0 0 40 40"><path d="M3 37V13C3 7.5 7.5 3 13 3h24" fill="none" stroke="currentColor" stroke-width="1"/><circle cx="12" cy="12" r="2.6" fill="currentColor"/><path d="M12 16.5c-1.6 3.6-1.6 7.4 0 11 1.6-3.6 1.6-7.4 0-11z M16.5 12c3.6-1.6 7.4-1.6 11 0-3.6 1.6-7.4 1.6-11 0z" fill="currentColor"/><circle cx="3" cy="37" r="1.3" fill="currentColor"/><circle cx="37" cy="3" r="1.3" fill="currentColor"/></symbol>
+    <symbol id="orn-div" viewBox="0 0 200 12"><path d="M0 6h80 M120 6h80" stroke="currentColor" stroke-width=".8"/><path d="M100 .8l5.2 5.2-5.2 5.2-5.2-5.2z" fill="currentColor"/><circle cx="87" cy="6" r="1.6" fill="currentColor"/><circle cx="113" cy="6" r="1.6" fill="currentColor"/><path d="M100 3.4l2.6 2.6-2.6 2.6-2.6-2.6z" fill="#f3e7cc"/></symbol>
+    <marker id="ar-ink" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1.2L9.5 5 0 8.8z" fill="#5a4632"/></marker>
+    <marker id="ar-gold" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1.2L9.5 5 0 8.8z" fill="#8a6a2c"/></marker>
+    <marker id="ar-crim" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1.2L9.5 5 0 8.8z" fill="#9c2f2f"/></marker>
+    <marker id="ar-blue" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1.2L9.5 5 0 8.8z" fill="#2f62b0"/></marker>
+    <marker id="ar-mut" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1.2L9.5 5 0 8.8z" fill="#8a7a66"/></marker>
+    <pattern id="hatch" patternUnits="userSpaceOnUse" width="5" height="5" patternTransform="rotate(45)"><rect width="5" height="5" fill="#9c2f2f"/><line x1="0" y1="0" x2="0" y2="5" stroke="#f3e7cc" stroke-width="1.5" stroke-opacity=".6"/></pattern>
+  </defs>
+</svg>
+
+<!-- ======================= 1. COVER ======================= -->
+<section class="page cover">
+  <div class="frame"></div>
+  <svg class="corner tl"><use href="#orn-corner"/></svg><svg class="corner tr"><use href="#orn-corner"/></svg>
+  <svg class="corner bl"><use href="#orn-corner"/></svg><svg class="corner br"><use href="#orn-corner"/></svg>
+  <div class="cover-top">GRIMOIRE · LIBER PRIMVS</div>
+  <h1 class="cover-title">몰입과 분산</h1>
+  <div class="cover-sub">학점을 지키는 공부 마법서</div>
+
+  <svg class="cover-circle" viewBox="0 0 400 400" aria-label="마법진">
+    <defs>
+      <path id="cv-r172" d="M200,200 m-172,0 a172,172 0 1,1 344,0 a172,172 0 1,1 -344,0"/>
+      <path id="cv-r86" d="M200,200 m-86,0 a86,86 0 1,1 172,0 a86,86 0 1,1 -172,0"/>
+    </defs>
+    <g fill="none" stroke="currentColor">
+      <circle cx="200" cy="200" r="194" stroke-width="1.6"/>
+      <circle cx="200" cy="200" r="188" stroke-width=".6"/>
+      <circle cx="200" cy="200" r="158" stroke-width="1.2"/>
+      <circle cx="200" cy="200" r="153" stroke-width=".5"/>
+      <g id="cv-ticks" stroke-width=".8"></g>
+      <polygon points="200,60 340,200 200,340 60,200" stroke-width="1"/>
+      <polygon points="101,101 299,101 299,299 101,299" stroke-width="1"/>
+      <circle cx="200" cy="200" r="99" stroke-width="1.1"/>
+      <circle cx="200" cy="200" r="74" stroke-width=".6"/>
+      <circle cx="200" cy="200" r="70" stroke-width=".4" stroke-dasharray="2 3"/>
+    </g>
+    <text class="song" font-size="14.5" fill="#d9b86a" style="fill:#d9b86a"><textPath href="#cv-r172" textLength="1076" lengthAdjust="spacing">단권화 · 가벼운 회독 · 펜과 몰입 · 기출 소환 · 분산의 진법 · 한계의 서약 · </textPath></text>
+    <text class="cin" font-size="10" style="fill:#c9a55a" letter-spacing="1"><textPath href="#cv-r86" textLength="538" lengthAdjust="spacing">IMMERSIO · ET · DISTRIBVTIO · LIBER · PRIMVS · </textPath></text>
+    <g style="color:#e7c97c"><use href="#i-flame" x="168" y="164" width="64" height="64"/></g>
+    <g fill="#161a33" stroke="#c9a55a" stroke-width="1.2">
+      <circle cx="200" cy="60" r="14"/><circle cx="340" cy="200" r="14"/><circle cx="200" cy="340" r="14"/><circle cx="60" cy="200" r="14"/>
+    </g>
+    <g class="cin" font-size="11" text-anchor="middle" style="fill:#e7c97c">
+      <text x="200" y="64" style="fill:#e7c97c">I</text><text x="340" y="204" style="fill:#e7c97c">II</text>
+      <text x="200" y="344" style="fill:#e7c97c">III</text><text x="60" y="204" style="fill:#e7c97c">IV</text>
+    </g>
+    <g fill="#c9a55a">
+      <path d="M101 95l4 6-4 6-4-6z"/><path d="M299 95l4 6-4 6-4-6z"/><path d="M299 293l4 6-4 6-4-6z"/><path d="M101 293l4 6-4 6-4-6z"/>
+    </g>
+  </svg>
+
+  <svg class="cover-rule"><use href="#orn-div"/></svg>
+  <div class="cover-vol">제1권 · 기본 주문편</div>
+  <div class="cover-note">시험 앞에 선 학우들에게 건네는 기록</div>
+</section>
+
+<!-- ======================= 2. PREFACE + TOC ======================= -->
+<section class="page">
+  <div class="frame"></div>
+  <svg class="corner tl"><use href="#orn-corner"/></svg><svg class="corner tr"><use href="#orn-corner"/></svg>
+  <svg class="corner bl"><use href="#orn-corner"/></svg><svg class="corner br"><use href="#orn-corner"/></svg>
+  <div class="runhead"><span class="lat">LIBER I</span> · 몰입과 분산</div>
+  <div class="content">
+    <div class="chap-label"><span class="lat">PRAEFATIO</span> · 서문</div>
+    <h2 class="chap">이 책을 펼친 학우에게</h2>
+    <svg class="divider"><use href="#orn-div"/></svg>
+    <p>공부 잘하는 법, 사실 별거 없다.</p>
+    <p>어느 검사 출신이 자기 공부법을 이야기하는 걸 본 적이 있다. 그는 <strong>스키밍</strong>을 한다고 했다. 훑어 가면서 여러 번 보면 구조가 잘 보이고, 그다음 꼼꼼히 보면 이해가 훨씬 잘 된다는 것. 이른바 <strong>N회독 공부법</strong>이다.</p>
+    <p>나는 조금 다르다. 본질은 비슷하지만 나에게도 나만의 공부법이 있다. 이 마법서는 그 방법을 <strong>「몰입과 분산」</strong>이라는 이름으로 정리한 첫 번째 기록이다.</p>
+
+    <div class="spells">
+      <div class="spell">
+        <svg style="color:#9c2f2f"><use href="#i-flame"/></svg>
+        <div class="nm">몰입</div><div class="hz">한 과목 안에서</div>
+        <div class="ds">구조를 짜고, 가볍게 반복하고, 펜을 들어 흐름을 타고, 기출로 확인한다.</div>
+      </div>
+      <div class="spell">
+        <svg style="color:#2f62b0"><use href="#i-scale"/></svg>
+        <div class="nm">분산</div><div class="hz">여러 과목 사이에서</div>
+        <div class="ds">교수 성향, 시험 유형, 나의 한계에 맞춰 공부 시간과 방법을 나눈다.</div>
+      </div>
+    </div>
+
+    <div class="toc">
+      <h4>차례</h4>
+      <ol>
+        <li><span class="no">0</span><span class="tt">기원 <small>— 두 갈래의 길</small></span><span class="dots"></span><span class="pg">3</span></li>
+        <li><span class="no">✦</span><span class="tt">대마법진 <small>— 한눈에 보는 전체 그림</small></span><span class="dots"></span><span class="pg">4</span></li>
+        <li><span class="no">I</span><span class="tt">단권화의 주문</span><span class="dots"></span><span class="pg">5</span></li>
+        <li><span class="no">II</span><span class="tt">가벼운 회독의 주문</span><span class="dots"></span><span class="pg">6</span></li>
+        <li><span class="no">III</span><span class="tt">펜의 주문과 몰입</span><span class="dots"></span><span class="pg">7</span></li>
+        <li><span class="no">IV</span><span class="tt">기출 소환술</span><span class="dots"></span><span class="pg">8</span></li>
+        <li><span class="no">V</span><span class="tt">분산의 진법</span><span class="dots"></span><span class="pg">10</span></li>
+        <li><span class="no">VI</span><span class="tt">한계의 서약</span><span class="dots"></span><span class="pg">12</span></li>
+        <li><span class="no">부록</span><span class="tt">나의 시험 설계표</span><span class="dots"></span><span class="pg">13</span></li>
+        <li><span class="no">부록</span><span class="tt">주문 점검표 · 맺음말</span><span class="dots"></span><span class="pg">14</span></li>
+      </ol>
+    </div>
+  </div>
+  <div class="folio">· 2 ·</div>
+</section>
+
+<!-- ======================= 3. CH0 ORIGIN ======================= -->
+<section class="page">
+  <div class="frame"></div>
+  <svg class="corner tl"><use href="#orn-corner"/></svg><svg class="corner tr"><use href="#orn-corner"/></svg>
+  <svg class="corner bl"><use href="#orn-corner"/></svg><svg class="corner br"><use href="#orn-corner"/></svg>
+  <div class="runhead"><span class="lat">LIBER I</span> · 몰입과 분산</div>
+  <div class="content">
+    <div class="chap-label"><span class="lat">CAPVT 0</span> · 제0장</div>
+    <h2 class="chap">기원 — 두 갈래의 길</h2>
+    <svg class="divider"><use href="#orn-div"/></svg>
+    <div class="epigraph">길은 달라도, 구조를 먼저 본다는 본질은 같다.</div>
+    <p>스키밍(N회독)과 몰입과 분산은 출발점이 같다. 처음부터 한 글자씩 외우려 들지 않고, <strong>먼저 전체 구조를 본 다음 세부를 채운다.</strong> 다른 점은 그 구조를 <em style="font-style:normal;border-bottom:.3mm solid #a8823a">어떻게</em> 잡느냐다.</p>
+
+    <div class="figure">
+      <svg viewBox="0 0 440 168" role="img" aria-label="N회독과 몰입과 분산이 하나의 본질로 모이는 그림">
+        <g>
+          <rect x="16" y="8" width="180" height="56" rx="5" fill="#fbf4e4" stroke="#8a7a66" stroke-width="1.1"/>
+          <text x="106" y="31" text-anchor="middle" class="song" font-size="15">N회독 (스키밍)</text>
+          <text x="106" y="51" text-anchor="middle" font-size="10.5" class="mut">여러 번 훑으면 구조가 보인다</text>
+          <rect x="244" y="8" width="180" height="56" rx="5" fill="#fbf4e4" stroke="#9c2f2f" stroke-width="1.4"/>
+          <text x="334" y="31" text-anchor="middle" class="song" font-size="15">몰입과 분산</text>
+          <text x="334" y="51" text-anchor="middle" font-size="10.5" class="mut">단권화하며 구조를 직접 짠다</text>
+        </g>
+        <path d="M106 64 C106 96 170 96 196 110" fill="none" stroke="#8a7a66" stroke-width="1.3" marker-end="url(#ar-mut)"/>
+        <path d="M334 64 C334 96 270 96 244 110" fill="none" stroke="#9c2f2f" stroke-width="1.3" marker-end="url(#ar-crim)"/>
+        <rect x="120" y="112" width="200" height="50" rx="25" fill="rgba(168,130,58,.14)" stroke="#a8823a" stroke-width="1.3"/>
+        <rect x="124" y="116" width="192" height="42" rx="21" fill="none" stroke="#a8823a" stroke-width=".5"/>
+        <text x="220" y="134" text-anchor="middle" font-size="10" class="mut" letter-spacing="2">본질</text>
+        <text x="220" y="152" text-anchor="middle" class="song" font-size="14.5">구조 먼저, 세부는 나중</text>
+      </svg>
+    </div>
+
+    <table class="grim">
+      <thead><tr><th style="width:24%"></th><th>N회독 (스키밍)</th><th>몰입과 분산</th></tr></thead>
+      <tbody>
+        <tr><th>구조 잡기</th><td>여러 번 훑으며 눈에 익힌다</td><td>단권화하며 직접 짠다 → 핵심과 곁가지가 걸러진다</td></tr>
+        <tr><th>반복하기</th><td>훑어보기 → 꼼꼼히 읽기</td><td>가볍게 N회독 → 펜을 들고 암기</td></tr>
+      </tbody>
+    </table>
+
+    <p style="margin-top:3.2mm;margin-bottom:0">몰입과 분산은 여기에 세 가지를 더한다.</p>
+    <div class="badges">
+      <div class="badge"><svg><use href="#i-flame"/></svg><b>몰입</b><span>펜을 들고<br>흐름을 탄다</span></div>
+      <div class="badge"><svg><use href="#i-quiz"/></svg><b>기출</b><span>AI로 시험을<br>미리 겪어 본다</span></div>
+      <div class="badge"><svg><use href="#i-scale"/></svg><b>분산</b><span>과목마다<br>다르게 싸운다</span></div>
+    </div>
+  </div>
+  <div class="folio">· 3 ·</div>
+</section>
+
+<!-- ======================= 4. GRAND CIRCLE ======================= -->
+<section class="page">
+  <div class="frame"></div>
+  <svg class="corner tl"><use href="#orn-corner"/></svg><svg class="corner tr"><use href="#orn-corner"/></svg>
+  <svg class="corner bl"><use href="#orn-corner"/></svg><svg class="corner br"><use href="#orn-corner"/></svg>
+  <div class="runhead"><span class="lat">LIBER I</span> · 몰입과 분산</div>
+  <div class="content">
+    <div class="chap-label"><span class="lat">MAGNVS CIRCVLVS</span> · 대마법진</div>
+    <h2 class="chap">한눈에 보는 몰입과 분산</h2>
+    <svg class="divider"><use href="#orn-div"/></svg>
+    <p>안쪽 원은 <strong>몰입</strong>, 한 과목을 공부하는 네 단계다. 바깥 결계는 <strong>분산</strong>, 여러 과목을 한꺼번에 지키는 원칙이다. 네 단계를 차례로 밟으면 한 과목의 주문이 완성되고, 바깥 결계는 그 힘이 한 과목에만 쏠리지 않게 붙잡아 둔다.</p>
+
+    <div class="figure" style="margin-top:1mm">
+      <svg viewBox="0 0 460 462" role="img" aria-label="몰입의 네 단계와 분산의 결계를 그린 마법진">
+        <defs>
+          <path id="ov-r201" d="M230,230 m-201,0 a201,201 0 1,1 402,0 a201,201 0 1,1 -402,0"/>
+        </defs>
+        <circle cx="230" cy="230" r="214" fill="rgba(47,98,176,.05)" stroke="#2f62b0" stroke-width="1.4"/>
+        <circle cx="230" cy="230" r="188" fill="#f6ecd6" stroke="#2f62b0" stroke-width="1"/>
+        <text class="song" font-size="13" style="fill:#24477f"><textPath href="#ov-r201" textLength="1256" lengthAdjust="spacing">분산의 결계 · 여러 과목 사이에서 · 교수 성향 · 시험 유형 · 나의 한계 · 분산의 결계 · 여러 과목 사이에서 · 교수 성향 · 시험 유형 · 나의 한계 · </textPath></text>
+        <g id="ov-ticks" stroke="#a8823a" stroke-width=".7"></g>
+
+        <!-- leader lines to corner labels -->
+        <g stroke="#a8823a" stroke-width="1" stroke-dasharray="1.5 3" fill="none">
+          <path d="M125 125 L62 52"/><path d="M335 125 L398 52"/><path d="M335 335 L398 410"/><path d="M125 335 L62 410"/>
+        </g>
+
+        <circle cx="230" cy="230" r="118" fill="none" stroke="#a8823a" stroke-width=".6" stroke-dasharray="2 4"/>
+        <g fill="none" stroke="#9c2f2f" stroke-width="1.8">
+          <path d="M178.27,123.94 A118,118 0 0 1 281.73,123.94" marker-end="url(#ar-crim)"/>
+          <path d="M336.06,178.27 A118,118 0 0 1 336.06,281.73" marker-end="url(#ar-crim)"/>
+          <path d="M281.73,336.06 A118,118 0 0 1 178.27,336.06" marker-end="url(#ar-crim)"/>
+          <path d="M123.94,281.73 A118,118 0 0 1 123.94,178.27" marker-end="url(#ar-crim)" stroke-dasharray="5 3"/>
+        </g>
+
+        <!-- nodes -->
+        <g fill="#fbf4e4" stroke="#2b1e14" stroke-width="1.2">
+          <circle cx="146.56" cy="146.56" r="30"/><circle cx="313.44" cy="146.56" r="30"/>
+          <circle cx="313.44" cy="313.44" r="30"/><circle cx="146.56" cy="313.44" r="30"/>
+        </g>
+        <g fill="none" stroke="#a8823a" stroke-width=".7">
+          <circle cx="146.56" cy="146.56" r="26"/><circle cx="313.44" cy="146.56" r="26"/>
+          <circle cx="313.44" cy="313.44" r="26"/><circle cx="146.56" cy="313.44" r="26"/>
+        </g>
+        <g style="color:#2b1e14">
+          <use href="#i-book" x="132.56" y="132.56" width="28" height="28"/>
+          <use href="#i-cycle" x="299.44" y="132.56" width="28" height="28"/>
+          <use href="#i-pen" x="299.44" y="299.44" width="28" height="28"/>
+          <use href="#i-quiz" x="132.56" y="299.44" width="28" height="28"/>
+        </g>
+
+        <!-- center -->
+        <g style="color:#9c2f2f"><use href="#i-flame" x="210" y="178" width="40" height="40"/></g>
+        <text x="230" y="250" text-anchor="middle" class="song" font-size="27">몰입</text>
+        <text x="230" y="268" text-anchor="middle" font-size="10" class="mut">한 과목 안에서</text>
+
+        <!-- corner labels -->
+        <g>
+          <text x="6" y="20" font-size="14" class="song"><tspan class="cin" font-size="11" style="fill:#9c2f2f">I </tspan>단권화</text>
+          <text x="6" y="37" font-size="10.5" class="mut">구조를 짠다</text>
+          <text x="454" y="20" font-size="14" class="song" text-anchor="end"><tspan class="cin" font-size="11" style="fill:#9c2f2f">II </tspan>가벼운 회독</text>
+          <text x="454" y="37" font-size="10.5" class="mut" text-anchor="end">암기법을 만든다</text>
+          <text x="454" y="440" font-size="14" class="song" text-anchor="end"><tspan class="cin" font-size="11" style="fill:#9c2f2f">III </tspan>펜 암기 · 몰입</text>
+          <text x="454" y="457" font-size="10.5" class="mut" text-anchor="end">흐름을 탄다</text>
+          <text x="6" y="440" font-size="14" class="song"><tspan class="cin" font-size="11" style="fill:#9c2f2f">IV </tspan>기출 소환</text>
+          <text x="6" y="457" font-size="10.5" class="mut">메타인지를 켠다</text>
+        </g>
+      </svg>
+    </div>
+    <div class="figcap">안쪽 원(붉은 화살표) = 한 과목 안의 네 단계 · 바깥 결계(푸른 띠) = 여러 과목 사이의 분산<br>점선 화살표: 기출에서 모르는 것이 드러나면 단권화 노트로 돌아가 보강한다</div>
+  </div>
+  <div class="folio">· 4 ·</div>
+</section>
+
+<!-- ======================= 5. CH1 ======================= -->
+<section class="page">
+  <div class="frame"></div>
+  <svg class="corner tl"><use href="#orn-corner"/></svg><svg class="corner tr"><use href="#orn-corner"/></svg>
+  <svg class="corner bl"><use href="#orn-corner"/></svg><svg class="corner br"><use href="#orn-corner"/></svg>
+  <div class="runhead"><span class="lat">LIBER I</span> · 몰입과 분산</div>
+  <div class="content">
+    <div class="chap-label"><span class="lat">CAPVT I</span> · 제1장</div>
+    <h2 class="chap">단권화의 주문</h2>
+    <svg class="divider"><use href="#orn-div"/></svg>
+    <div class="epigraph">흩어진 것을 한 권에 모으면, 무엇이 핵심인지 저절로 드러난다.</div>
+    <p>시험 범위나 공부할 대상이 정해지면, 가장 먼저 그것을 <strong>단권화하며 구조를 짠다.</strong> 교재, 강의자료, 내 필기, 교수가 강조한 부분을 한 권의 노트로 모으는 것이다. 한 권으로 옮기는 과정 자체가 거름망이 되어 <strong>어떤 부분이 핵심이고, 어떤 부분이 중요하지 않은지</strong>가 걸러진다.</p>
+
+    <div class="figure">
+      <svg viewBox="0 0 440 252" role="img" aria-label="여러 자료가 거름망을 지나 단권화 노트 한 권이 되는 그림">
+        <g font-size="11.5" text-anchor="middle">
+          <rect x="8" y="6" width="100" height="34" rx="4" fill="#fbf4e4" stroke="#8a7a66"/><text x="58" y="27">교재</text>
+          <rect x="116" y="6" width="100" height="34" rx="4" fill="#fbf4e4" stroke="#8a7a66"/><text x="166" y="27">강의자료</text>
+          <rect x="224" y="6" width="100" height="34" rx="4" fill="#fbf4e4" stroke="#8a7a66"/><text x="274" y="27">내 필기</text>
+          <rect x="332" y="6" width="100" height="34" rx="4" fill="#fbf4e4" stroke="#9c2f2f" stroke-width="1.4"/><text x="382" y="27">교수 강조</text>
+        </g>
+        <g stroke="#5a4632" stroke-width="1.1" fill="none">
+          <path d="M58 40 L104 64" marker-end="url(#ar-ink)"/><path d="M166 40 L186 64" marker-end="url(#ar-ink)"/>
+          <path d="M274 40 L254 64" marker-end="url(#ar-ink)"/><path d="M382 40 L336 64" marker-end="url(#ar-ink)"/>
+        </g>
+        <polygon points="60,68 380,68 262,150 178,150" fill="#ecdcb6" stroke="#2b1e14" stroke-width="1.2"/>
+        <polygon points="72,72 368,72 259,146 181,146" fill="none" stroke="#a8823a" stroke-width=".5"/>
+        <text x="220" y="90" text-anchor="middle" font-size="10.5">거름망 = 단권화하며 구조 짜기</text>
+        <line x1="106" y1="102" x2="334" y2="102" stroke="#8a6a2c" stroke-width="1.6" stroke-dasharray="1 4" stroke-linecap="round"/>
+        <line x1="110" y1="106" x2="330" y2="106" stroke="#8a6a2c" stroke-width="1.6" stroke-dasharray="1 4" stroke-linecap="round"/>
+        <text x="220" y="132" text-anchor="middle" font-size="10" class="mut">핵심만 통과</text>
+        <!-- falling side branches -->
+        <g fill="#b9ab94">
+          <rect x="345" y="108" width="12" height="6" transform="rotate(25 351 111)"/>
+          <rect x="366" y="124" width="10" height="5" transform="rotate(-20 371 126)"/>
+          <rect x="356" y="142" width="11" height="5" transform="rotate(40 361 144)"/>
+          <rect x="384" y="150" width="9" height="4" transform="rotate(-35 388 152)"/>
+        </g>
+        <path d="M336 98 C352 102 362 112 370 122" fill="none" stroke="#8a7a66" stroke-width="1" stroke-dasharray="3 3" marker-end="url(#ar-mut)"/>
+        <text x="392" y="176" text-anchor="middle" font-size="10" class="mut">곁가지는 걸러진다</text>
+        <path d="M220 150 L220 170" stroke="#5a4632" stroke-width="1.3" marker-end="url(#ar-ink)"/>
+        <!-- book -->
+        <path d="M144 180 C170 172 196 172 220 182 C244 172 270 172 296 180 L296 224 C270 216 244 216 220 226 C196 216 170 216 144 224 Z" fill="#fbf4e4" stroke="#2b1e14" stroke-width="1.3"/>
+        <path d="M220 182 L220 226" stroke="#2b1e14" stroke-width="1"/>
+        <path d="M150 184 C172 178 196 178 216 186 M224 186 C244 178 268 178 290 184" fill="none" stroke="#a8823a" stroke-width=".6"/>
+        <text x="182" y="208" text-anchor="middle" class="song" font-size="15">구조</text>
+        <text x="258" y="208" text-anchor="middle" class="song" font-size="15" style="fill:#7a2020">핵심</text>
+        <text x="220" y="245" text-anchor="middle" font-size="11">단권화 노트 — 나만의 한 권</text>
+      </svg>
+    </div>
+
+    <div class="box">
+      <span class="tag">RECIPE</span>
+      <h4>단권화 주문서</h4>
+      <ol>
+        <li>목차부터 옮겨 큰 뼈대를 세운다.</li>
+        <li>교수가 강조한 부분은 눈에 띄게 표시해 둔다. 나중에 기출 소환의 재료가 된다.</li>
+        <li>긴 문장은 키워드·표·화살표로 줄인다.</li>
+        <li>노트가 교재만큼 길어진다면, 아직 덜 걸러졌다는 신호다.</li>
+      </ol>
+    </div>
+  </div>
+  <div class="folio">· 5 ·</div>
+</section>
+
+<!-- ======================= 6. CH2 ======================= -->
+<section class="page">
+  <div class="frame"></div>
+  <svg class="corner tl"><use href="#orn-corner"/></svg><svg class="corner tr"><use href="#orn-corner"/></svg>
+  <svg class="corner bl"><use href="#orn-corner"/></svg><svg class="corner br"><use href="#orn-corner"/></svg>
+  <div class="runhead"><span class="lat">LIBER I</span> · 몰입과 분산</div>
+  <div class="content">
+    <div class="chap-label"><span class="lat">CAPVT II</span> · 제2장</div>
+    <h2 class="chap">가벼운 회독의 주문</h2>
+    <svg class="divider"><use href="#orn-div"/></svg>
+    <div class="epigraph">외우려고 머리 싸매지 마라.<br>스트레스는 공부를 멈추게 하는 가장 강한 저주다.</div>
+    <p>만들어진 단권화 노트를 <strong>여러 번, 대충</strong> 읽는다. 이 단계의 목표는 외우는 것이 아니라, 읽으면서 <strong>나만의 암기법</strong>을 만들어 보는 것이다. 외우려고 머리를 싸매지 않는다.</p>
+    <p>공부 스트레스를 최소화하는 단계다. 애초에 스트레스를 받으면 공부를 안 하게 되고, 그러면 진도가 밀려 스트레스가 더 커진다. 이 악순환을 막는 방패가 바로 가벼운 회독이다.</p>
+
+    <div class="figure">
+      <svg viewBox="0 0 440 214" role="img" aria-label="억지 암기의 악순환과 가벼운 회독의 선순환 비교">
+        <line x1="220" y1="14" x2="220" y2="184" stroke="#a8823a" stroke-width=".7" stroke-dasharray="2 4"/>
+        <!-- left vicious -->
+        <g fill="none" stroke="#9c2f2f" stroke-width="1.6">
+          <path d="M148.17,51.14 A62,62 0 0 1 169.6,82.91" marker-end="url(#ar-crim)"/>
+          <path d="M169.6,117.09 A62,62 0 0 1 148.17,148.86" marker-end="url(#ar-crim)"/>
+          <path d="M71.83,148.86 A62,62 0 0 1 50.4,117.09" marker-end="url(#ar-crim)"/>
+          <path d="M50.4,82.91 A62,62 0 0 1 71.83,51.14" marker-end="url(#ar-crim)"/>
+        </g>
+        <g fill="#f6e2d9" stroke="#9c2f2f" stroke-width="1.1">
+          <rect x="77" y="27" width="66" height="22" rx="11"/><rect x="139" y="89" width="66" height="22" rx="11"/>
+          <rect x="77" y="151" width="66" height="22" rx="11"/><rect x="15" y="89" width="66" height="22" rx="11"/>
+        </g>
+        <g font-size="10.5" text-anchor="middle">
+          <text x="110" y="42">억지 암기</text><text x="172" y="104">스트레스</text>
+          <text x="110" y="166">공부 회피</text><text x="48" y="104">진도 밀림</text>
+        </g>
+        <text x="110" y="98" text-anchor="middle" class="song" font-size="15">악순환</text>
+        <text x="110" y="113" text-anchor="middle" font-size="9" class="mut">저주의 고리</text>
+        <!-- right virtuous -->
+        <g fill="none" stroke="#2f62b0" stroke-width="1.6">
+          <path d="M368.17,51.14 A62,62 0 0 1 389.6,82.91" marker-end="url(#ar-blue)"/>
+          <path d="M389.6,117.09 A62,62 0 0 1 368.17,148.86" marker-end="url(#ar-blue)"/>
+          <path d="M291.83,148.86 A62,62 0 0 1 270.4,117.09" marker-end="url(#ar-blue)"/>
+          <path d="M270.4,82.91 A62,62 0 0 1 291.83,51.14" marker-end="url(#ar-blue)"/>
+        </g>
+        <g fill="#dfe6f2" stroke="#2f62b0" stroke-width="1.1">
+          <rect x="297" y="27" width="66" height="22" rx="11"/><rect x="359" y="89" width="66" height="22" rx="11"/>
+          <rect x="297" y="151" width="66" height="22" rx="11"/><rect x="235" y="89" width="66" height="22" rx="11"/>
+        </g>
+        <g font-size="10.5" text-anchor="middle">
+          <text x="330" y="42">가볍게 읽기</text><text x="392" y="104">암기법 발견</text>
+          <text x="330" y="166">익숙해짐</text><text x="268" y="104">부담 감소</text>
+        </g>
+        <text x="330" y="98" text-anchor="middle" class="song" font-size="15">선순환</text>
+        <text x="330" y="113" text-anchor="middle" font-size="9" class="mut">회독의 고리</text>
+        <text x="110" y="202" text-anchor="middle" font-size="11">억지로 외우려 할 때</text>
+        <text x="330" y="202" text-anchor="middle" font-size="11">가볍게 N회독할 때</text>
+      </svg>
+    </div>
+
+    <div class="box">
+      <span class="tag">MNEMONICA</span>
+      <h4>암기법을 만드는 몇 가지 방법</h4>
+      <ul>
+        <li><b>앞글자 따기</b> — 순서가 있는 목록을 한 단어로 묶는다.</li>
+        <li><b>이야기 엮기</b> — 따로 노는 개념들을 하나의 장면으로 잇는다.</li>
+        <li><b>그림·표로 바꾸기</b> — 비교는 표로, 흐름은 화살표로 옮긴다.</li>
+        <li><b>나란히 세우기</b> — 헷갈리는 두 개념은 차이점만 붙여 둔다.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="folio">· 6 ·</div>
+</section>
+
+<!-- ======================= 7. CH3 ======================= -->
+<section class="page">
+  <div class="frame"></div>
+  <svg class="corner tl"><use href="#orn-corner"/></svg><svg class="corner tr"><use href="#orn-corner"/></svg>
+  <svg class="corner bl"><use href="#orn-corner"/></svg><svg class="corner br"><use href="#orn-corner"/></svg>
+  <div class="runhead"><span class="lat">LIBER I</span> · 몰입과 분산</div>
+  <div class="content">
+    <div class="chap-label"><span class="lat">CAPVT III</span> · 제3장</div>
+    <h2 class="chap">펜의 주문과 몰입</h2>
+    <svg class="divider"><use href="#orn-div"/></svg>
+    <div class="epigraph">펜을 드는 순간 주문이 시작된다.<br>흐름을 타면, 오래 갈 수 있다.</div>
+    <p>셋째로, <strong>펜을 들고 암기</strong>한다. 외울 부분은 외운다. 그러다 보면 어느 순간 <strong>‘몰입’ 단계</strong>에 들어간다.</p>
+    <p>이 단계가 가장 중요하다. 흐름이 생기고, 집중력이 가장 크게 올라가며, 이해도 가장 잘 되는 구간이다. 이 구간에서 탄력을 받으면 <strong>장시간 공부</strong>가 가능해진다.</p>
+
+    <div class="figure">
+      <svg viewBox="0 0 440 214" role="img" aria-label="공부 시간에 따른 집중도 개념도: 펜 암기에서 몰입 진입, 탄력 구간으로">
+        <rect x="150" y="22" width="82" height="158" fill="rgba(168,130,58,.08)"/>
+        <rect x="232" y="22" width="198" height="158" fill="rgba(168,130,58,.16)"/>
+        <g stroke="#a8823a" stroke-width=".7" stroke-dasharray="3 3">
+          <line x1="150" y1="22" x2="150" y2="164"/><line x1="232" y1="22" x2="232" y2="164"/>
+        </g>
+        <g stroke="#8a7a66" stroke-width="1" fill="none">
+          <path d="M44 180 V18" marker-end="url(#ar-mut)"/><path d="M44 180 H434" marker-end="url(#ar-mut)"/>
+        </g>
+        <text transform="translate(30 101) rotate(-90)" text-anchor="middle" font-size="10" class="mut">집중 · 이해도</text>
+        <text x="432" y="210" text-anchor="end" font-size="10" class="mut">공부 시간</text>
+        <g font-size="10" text-anchor="middle">
+          <text x="97" y="194"><tspan class="cin" font-size="8.5" style="fill:#9c2f2f">1 </tspan>펜 들고 암기</text>
+          <text x="191" y="194"><tspan class="cin" font-size="8.5" style="fill:#9c2f2f">2 </tspan>몰입 진입</text>
+          <text x="331" y="194"><tspan class="cin" font-size="8.5" style="fill:#9c2f2f">3 </tspan>탄력 구간 · 장시간 공부</text>
+        </g>
+        <!-- context: forced memorising -->
+        <path d="M44 158 C80 150 110 142 140 146 C165 150 185 170 205 176" fill="none" stroke="#8a7a66" stroke-width="1.6" stroke-dasharray="4 3"/>
+        <path d="M201 172 l8 8 M209 172 l-8 8" stroke="#8a7a66" stroke-width="1.6"/>
+        <text x="216" y="174" font-size="9.5" class="mut">억지로 외우기만 하면: 스트레스로 중단</text>
+        <!-- main -->
+        <path d="M44 160 C90 156 125 148 150 132 C175 116 190 78 215 66 C245 52 300 50 430 46" fill="none" stroke="#2f62b0" stroke-width="2.5" stroke-linecap="round"/>
+        <circle cx="194.7" cy="82.5" r="5" fill="#2f62b0" stroke="#f3e7cc" stroke-width="2"/>
+        <text x="204" y="96" font-size="10">몰입 진입 — 흐름이 생긴다</text>
+        <text x="428" y="36" text-anchor="end" font-size="10.5">몰입을 탄 공부</text>
+      </svg>
+    </div>
+    <div class="figcap">개념도 — 실제 측정값이 아니라 공부의 흐름을 보여 주는 그림이다.</div>
+
+    <div class="box">
+      <span class="tag">LEGES</span>
+      <h4>몰입을 지키는 수칙</h4>
+      <ol>
+        <li>흐름이 왔을 때 끊지 않는다. 탄력이 붙은 시간이 가장 많이 나가는 시간이다.</li>
+        <li>휴대폰 알림처럼 흐름을 끊는 것은 미리 치워 둔다.</li>
+        <li>앞 단계를 건너뛰지 않는다. 구조와 암기법이 준비되어 있어야 몰입이 빨리 온다.</li>
+      </ol>
+    </div>
+  </div>
+  <div class="folio">· 7 ·</div>
+</section>
+
+<!-- ======================= 8. CH4 ======================= -->
+<section class="page">
+  <div class="frame"></div>
+  <svg class="corner tl"><use href="#orn-corner"/></svg><svg class="corner tr"><use href="#orn-corner"/></svg>
+  <svg class="corner bl"><use href="#orn-corner"/></svg><svg class="corner br"><use href="#orn-corner"/></svg>
+  <div class="runhead"><span class="lat">LIBER I</span> · 몰입과 분산</div>
+  <div class="content">
+    <div class="chap-label"><span class="lat">CAPVT IV</span> · 제4장</div>
+    <h2 class="chap">기출 소환술</h2>
+    <svg class="divider"><use href="#orn-div"/></svg>
+    <div class="epigraph">시험 전에 기출을 풀어 봤느냐 아니냐,<br>그 차이는 생각보다 훨씬 크다.</div>
+    <p>마지막은 <strong>기출</strong>이다. 그런데 대학교 시험에는 기출이랄 게 거의 없다. 그러니 직접 만든다. 중간·기말 유형을 알아내거나, 족보를 구하거나, 교수가 짚어 준 부분을 중심으로 <strong>AI에게 기출문제를 생성</strong>하게 한다.</p>
+    <p>난이도별로 <strong>2~4회분</strong> 정도 뽑아 풀어 보면, 내가 무엇을 알고 무엇을 모르는지, 즉 <strong>메타인지</strong>가 훨씬 잘 된다.</p>
+
+    <div class="figure">
+      <svg viewBox="0 0 440 226" role="img" aria-label="재료를 AI에 넣어 난이도별 기출을 만들고 풀어서 메타인지로 이어지는 흐름">
+        <text x="63" y="9" text-anchor="middle" font-size="9" class="mut" letter-spacing="1">재료</text>
+        <g font-size="10.5" text-anchor="middle">
+          <rect x="4" y="14" width="118" height="30" rx="4" fill="#fbf4e4" stroke="#8a7a66"/><text x="63" y="33">중간·기말 유형</text>
+          <rect x="4" y="52" width="118" height="30" rx="4" fill="#fbf4e4" stroke="#8a7a66"/><text x="63" y="71">족보</text>
+          <rect x="4" y="90" width="118" height="30" rx="4" fill="#fbf4e4" stroke="#9c2f2f" stroke-width="1.3"/><text x="63" y="109">교수가 짚어 준 부분</text>
+        </g>
+        <g fill="none" stroke="#5a4632" stroke-width="1.1">
+          <path d="M122 29 C140 29 146 56 158 62" marker-end="url(#ar-ink)"/>
+          <path d="M122 67 L157 67" marker-end="url(#ar-ink)"/>
+          <path d="M122 105 C140 105 146 78 158 72" marker-end="url(#ar-ink)"/>
+        </g>
+        <!-- AI circle -->
+        <circle cx="198" cy="67" r="38" fill="#1f2442" stroke="#a8823a" stroke-width="1.4"/>
+        <circle cx="198" cy="67" r="32" fill="none" stroke="#c9a55a" stroke-width=".6"/>
+        <polygon points="198,38 227,67 198,96 169,67" fill="none" stroke="#c9a55a" stroke-width=".6"/>
+        <polygon points="177.5,46.5 218.5,46.5 218.5,87.5 177.5,87.5" fill="none" stroke="#c9a55a" stroke-width=".6"/>
+        <text x="198" y="74" text-anchor="middle" class="cin" font-size="19" style="fill:#e7c97c">AI</text>
+        <text x="198" y="120" text-anchor="middle" font-size="10" class="mut">기출 소환진</text>
+        <g fill="none" stroke="#5a4632" stroke-width="1.1">
+          <path d="M236 60 C252 46 256 25 270 22" marker-end="url(#ar-ink)"/>
+          <path d="M236 64 C252 58 258 53 270 53" marker-end="url(#ar-ink)"/>
+          <path d="M236 70 C252 76 258 82 270 84" marker-end="url(#ar-ink)"/>
+          <path d="M236 74 C252 88 256 112 270 115" marker-end="url(#ar-ink)" stroke-dasharray="3 3"/>
+        </g>
+        <!-- cards -->
+        <g>
+          <rect x="272" y="9" width="162" height="26" rx="4" fill="#fbf4e4" stroke="#2b1e14"/>
+          <rect x="272" y="40" width="162" height="26" rx="4" fill="#fbf4e4" stroke="#2b1e14"/>
+          <rect x="272" y="71" width="162" height="26" rx="4" fill="#fbf4e4" stroke="#2b1e14"/>
+          <rect x="272" y="102" width="162" height="26" rx="4" fill="#fbf4e4" stroke="#2b1e14" stroke-dasharray="4 3"/>
+        </g>
+        <g font-size="10.5">
+          <text x="282" y="26"><tspan class="cin" font-size="9" style="fill:#9c2f2f">1회 </tspan>기본</text>
+          <text x="282" y="57"><tspan class="cin" font-size="9" style="fill:#9c2f2f">2회 </tspan>표준</text>
+          <text x="282" y="88"><tspan class="cin" font-size="9" style="fill:#9c2f2f">3회 </tspan>심화</text>
+          <text x="282" y="119"><tspan class="cin" font-size="9" style="fill:#9c2f2f">4회 </tspan>실전 모의 <tspan font-size="9" class="mut">(선택)</tspan></text>
+        </g>
+        <g stroke="#9c2f2f" stroke-width="1.1">
+          <circle cx="400" cy="22" r="3.6" fill="#9c2f2f"/><circle cx="411" cy="22" r="3.6" fill="none"/><circle cx="422" cy="22" r="3.6" fill="none"/>
+          <circle cx="400" cy="53" r="3.6" fill="#9c2f2f"/><circle cx="411" cy="53" r="3.6" fill="#9c2f2f"/><circle cx="422" cy="53" r="3.6" fill="none"/>
+          <circle cx="400" cy="84" r="3.6" fill="#9c2f2f"/><circle cx="411" cy="84" r="3.6" fill="#9c2f2f"/><circle cx="422" cy="84" r="3.6" fill="#9c2f2f"/>
+          <circle cx="400" cy="115" r="3.6" fill="#9c2f2f"/><circle cx="411" cy="115" r="3.6" fill="#9c2f2f"/><circle cx="422" cy="115" r="3.6" fill="#9c2f2f"/>
+        </g>
+        <text x="353" y="142" text-anchor="middle" font-size="9" class="mut">난이도별 2~4회분</text>
+        <path d="M353 147 V158 H220 V168" fill="none" stroke="#5a4632" stroke-width="1.2" marker-end="url(#ar-ink)"/>
+        <!-- banner -->
+        <rect x="14" y="172" width="412" height="48" rx="6" fill="rgba(168,130,58,.14)" stroke="#a8823a" stroke-width="1.2"/>
+        <g font-size="11" text-anchor="middle">
+          <text x="76" y="201">시간 재고 풀기</text>
+          <text x="196" y="201">채점</text>
+          <text x="328" y="194" class="song" font-size="13.5">메타인지</text>
+          <text x="328" y="210" font-size="9.5" class="mut">아는 것과 모르는 것이 드러난다</text>
+        </g>
+        <g stroke="#8a6a2c" stroke-width="1.1" fill="none">
+          <path d="M132 197 H166" marker-end="url(#ar-gold)"/><path d="M222 197 H256" marker-end="url(#ar-gold)"/>
+        </g>
+      </svg>
+    </div>
+
+    <div class="box">
+      <span class="tag">NOTA</span>
+      <p style="margin:0;font-size:8.6pt;line-height:1.65">재료가 좋을수록 소환된 기출도 정확해진다. <b>단권화 노트와 교수 강조 부분을 함께 건네면</b> 범위를 벗어난 문제가 줄어든다. 프롬프트 주문은 다음 쪽에 있다.</p>
+    </div>
+  </div>
+  <div class="folio">· 8 ·</div>
+</section>
+
+<!-- ======================= 9. CH4 (2) ======================= -->
+<section class="page">
+  <div class="frame"></div>
+  <svg class="corner tl"><use href="#orn-corner"/></svg><svg class="corner tr"><use href="#orn-corner"/></svg>
+  <svg class="corner bl"><use href="#orn-corner"/></svg><svg class="corner br"><use href="#orn-corner"/></svg>
+  <div class="runhead"><span class="lat">LIBER I</span> · 몰입과 분산</div>
+  <div class="content">
+    <div class="chap-label"><span class="lat">CAPVT IV</span> · 제4장 · 두 번째 장</div>
+    <h3 class="sub">풀고 난 뒤: 메타인지 지도</h3>
+    <svg class="divider"><use href="#orn-div"/></svg>
+    <p>채점할 때 맞고 틀림만 보지 말고, <strong>풀 때 느낌</strong>도 문제 옆에 적어 둔다. 그러면 모든 문제가 아래 네 칸 중 하나에 들어가고, 다음에 무엇을 할지가 정해진다.</p>
+
+    <div class="figure">
+      <svg viewBox="0 0 440 232" role="img" aria-label="풀 때 느낌과 채점 결과로 나눈 메타인지 네 칸">
+        <text x="262" y="14" text-anchor="middle" font-size="10" class="mut" letter-spacing="1">채점 결과</text>
+        <text x="174" y="36" text-anchor="middle" font-size="12" class="song">맞힘</text>
+        <text x="350" y="36" text-anchor="middle" font-size="12" class="song">틀림</text>
+        <text x="80" y="36" text-anchor="end" font-size="10" class="mut" letter-spacing="1">풀 때 느낌</text>
+        <text x="80" y="92" text-anchor="end" font-size="12" class="song">안다</text>
+        <text x="80" y="107" text-anchor="end" font-size="9" class="mut">고 느꼈다</text>
+        <text x="80" y="180" text-anchor="end" font-size="12" class="song">모른다</text>
+        <text x="80" y="195" text-anchor="end" font-size="9" class="mut">고 느꼈다</text>
+        <!-- cells -->
+        <rect x="88" y="46" width="172" height="86" rx="4" fill="rgba(47,98,176,.10)" stroke="#2f62b0" stroke-width="1.1"/>
+        <rect x="264" y="46" width="172" height="86" rx="4" fill="rgba(156,47,47,.13)" stroke="#9c2f2f" stroke-width="2"/>
+        <rect x="88" y="136" width="172" height="86" rx="4" fill="rgba(168,130,58,.14)" stroke="#a8823a" stroke-width="1.1"/>
+        <rect x="264" y="136" width="172" height="86" rx="4" fill="rgba(107,90,69,.10)" stroke="#8a7a66" stroke-width="1.1"/>
+        <g text-anchor="middle">
+          <text x="174" y="80" class="song" font-size="14.5">진짜 아는 것</text>
+          <text x="174" y="101" font-size="10">회독으로 가볍게 유지</text>
+          <text x="350" y="76" class="song" font-size="14.5">착각 구역</text>
+          <text x="350" y="96" font-size="10">가장 위험한 칸</text>
+          <text x="350" y="112" font-size="10">최우선으로 다시 본다</text>
+          <text x="174" y="170" class="song" font-size="14.5">운으로 맞힌 것</text>
+          <text x="174" y="191" font-size="10">정답 근거를 확인한다</text>
+          <text x="350" y="170" class="song" font-size="14.5">모르는 것</text>
+          <text x="350" y="191" font-size="10">단권화 노트에 보강한다</text>
+        </g>
+      </svg>
+    </div>
+
+    <div class="scroll">
+      <h4>소환 주문 — AI 기출 생성 프롬프트</h4>
+      <span class="ln">너는 <span class="ph">[과목명]</span> 교수다. 아래는 이번 <span class="ph">[중간/기말]</span> 시험 범위를 정리한 단권화 노트와 교수님이 강조한 부분이다.</span>
+      <span class="ln">· 시험 형식: <span class="ph">[객관식 ○문항 / 단답형 ○문항 / 서술형 ○문항]</span></span>
+      <span class="ln">· 난이도: <span class="ph">[기본 / 표준 / 심화]</span></span>
+      <span class="ln">· 참고 유형: <span class="ph">[족보나 작년 시험 유형이 있다면 요약]</span></span>
+      <span class="ln">이 조건으로 실제 시험처럼 1회분을 만들어 줘. 정답과 해설은 문제를 다 낸 뒤 맨 아래에 따로 모아 줘.</span>
+      <span class="ln"><span class="ph">[단권화 노트 내용]</span></span>
+    </div>
+    <p class="small" style="margin-top:1.8mm">※ 난이도만 바꿔 2~4번 소환한다. 정답은 다 풀고 나서 본다. AI가 만든 문제와 해설도 틀릴 수 있으니, 이상한 곳은 교재와 노트로 대조한다.</p>
+  </div>
+  <div class="folio">· 9 ·</div>
+</section>
+
+<!-- ======================= 10. CH5 ======================= -->
+<section class="page">
+  <div class="frame"></div>
+  <svg class="corner tl"><use href="#orn-corner"/></svg><svg class="corner tr"><use href="#orn-corner"/></svg>
+  <svg class="corner bl"><use href="#orn-corner"/></svg><svg class="corner br"><use href="#orn-corner"/></svg>
+  <div class="runhead"><span class="lat">LIBER I</span> · 몰입과 분산</div>
+  <div class="content">
+    <div class="chap-label"><span class="lat">CAPVT V</span> · 제5장</div>
+    <h2 class="chap">분산의 진법</h2>
+    <svg class="divider"><use href="#orn-div"/></svg>
+    <div class="epigraph">한 과목에 모든 마력을 쏟으면,<br>나머지 과목에서 무너진다.</div>
+    <p>대학생은 학점을 <strong>고루</strong> 잘 받아야 한다. 그래서 <strong>분산</strong>이 중요하다. 분산이란 한 과목만 열정적으로 공부하는 것이 아니라, 과목마다 다른 조건을 읽고 <strong>공부 시간과 공부 방법을 나누는 것</strong>이다. 읽어야 할 조건은 셋이다.</p>
+
+    <div class="figure">
+      <svg viewBox="0 0 440 262" role="img" aria-label="분산의 세 조건: 교수 성향, 시험 유형, 나의 한계">
+        <polygon points="220,48 110,190 330,190" fill="rgba(47,98,176,.06)" stroke="#2f62b0" stroke-width="1.3"/>
+        <polygon points="220,74 133,180 307,180" fill="none" stroke="#2f62b0" stroke-width=".5" stroke-dasharray="2 3"/>
+        <g fill="#fbf4e4" stroke="#2b1e14" stroke-width="1.2">
+          <circle cx="220" cy="48" r="30"/><circle cx="110" cy="190" r="30"/><circle cx="330" cy="190" r="30"/>
+        </g>
+        <g fill="none" stroke="#a8823a" stroke-width=".7">
+          <circle cx="220" cy="48" r="26"/><circle cx="110" cy="190" r="26"/><circle cx="330" cy="190" r="26"/>
+        </g>
+        <g style="color:#2b1e14">
+          <use href="#i-eye" x="206" y="34" width="28" height="28"/>
+          <use href="#i-quiz" x="96" y="176" width="28" height="28"/>
+          <use href="#i-hourglass" x="316" y="176" width="28" height="28"/>
+        </g>
+        <g style="color:#2f62b0"><use href="#i-scale" x="206" y="104" width="28" height="28"/></g>
+        <text x="220" y="156" text-anchor="middle" class="song" font-size="22">분산</text>
+        <!-- labels -->
+        <text x="262" y="38" font-size="13" class="song">교수 성향</text>
+        <text x="262" y="55" font-size="10">학점을 잘 주는 교수인가?</text>
+        <text x="262" y="70" font-size="9.5" class="mut">강의평 · 같은 교수 집중 수강</text>
+        <text x="110" y="238" text-anchor="middle" font-size="13" class="song">시험 유형</text>
+        <text x="110" y="255" text-anchor="middle" font-size="9.5" class="mut">객관식 · 단답형 · 서술형</text>
+        <text x="330" y="238" text-anchor="middle" font-size="13" class="song">나의 한계</text>
+        <text x="330" y="255" text-anchor="middle" font-size="9.5" class="mut">체력과 스트레스는 한정적</text>
+        <text x="16" y="40" class="cin" font-size="9" style="fill:#a8823a" letter-spacing="2">DISTRIBVTIO</text>
+        <text x="16" y="54" font-size="9" class="mut">세 꼭짓점을 함께 본다</text>
+      </svg>
+    </div>
+
+    <div class="box">
+      <span class="tag">PROFESSOR</span>
+      <h4>교수 성향 읽기</h4>
+      <ul>
+        <li>학점을 잘 주는지 아닌지는 보통 <b>강의평</b>을 보고 판단한다.</li>
+        <li>같은 교수 과목을 <b>집중해서 수강신청</b>하면 출제 스타일과 채점 기준이 몸에 익는다.</li>
+        <li>교수가 짚어 준 부분은 단권화 노트에 표시해 두고, 기출 소환의 재료로 쓴다.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="folio">· 10 ·</div>
+</section>
+
+<!-- ======================= 11. CH5 (2) ======================= -->
+<section class="page">
+  <div class="frame"></div>
+  <svg class="corner tl"><use href="#orn-corner"/></svg><svg class="corner tr"><use href="#orn-corner"/></svg>
+  <svg class="corner bl"><use href="#orn-corner"/></svg><svg class="corner br"><use href="#orn-corner"/></svg>
+  <div class="runhead"><span class="lat">LIBER I</span> · 몰입과 분산</div>
+  <div class="content">
+    <div class="chap-label"><span class="lat">CAPVT V</span> · 제5장 · 두 번째 장</div>
+    <h3 class="sub">시험 유형마다 싸우는 법이 다르다</h3>
+    <svg class="divider"><use href="#orn-div"/></svg>
+    <p>시험은 난이도도, 유형(객관식·단답형·서술형)도 다르다. 그래서 과목마다 <strong>공부 시간과 공부 방법이 조금씩 달라야</strong> 한다. 객관식 위주의 시험에 몰빵하면, 서술형 시험에서는 점수가 안 나온다.</p>
+
+    <table class="grim">
+      <thead><tr><th style="width:17%">유형</th><th style="width:27%">무엇을 묻나</th><th>이렇게 공부한다</th><th style="width:27%">AI에게 덧붙일 말</th></tr></thead>
+      <tbody>
+        <tr><th>객관식</th><td>비슷한 개념을 구분하는 힘</td><td>헷갈리는 개념을 표로 나란히 놓고, 틀린 선지가 왜 틀렸는지 말해 본다</td><td>“헷갈리는 함정 선지를 많이 섞어 줘”</td></tr>
+        <tr><th>단답형</th><td>용어·정의·키워드를 정확히</td><td>빈칸 셀프 테스트, 키워드는 펜으로 직접 써 본다</td><td>“빈칸 채우기와 용어 쓰기 위주로”</td></tr>
+        <tr><th>서술형</th><td>개념을 엮어 논리적으로 설명</td><td>단권화 목차를 답안의 뼈대로 외우고, 직접 답안을 써 본다</td><td>“채점 기준이 될 핵심 키워드도 같이 줘”</td></tr>
+      </tbody>
+    </table>
+    <p class="small" style="margin-top:1.2mm">※ 기본형만 적었다. 유형별 공략은 다음 권에서 더 깊이 다룬다.</p>
+
+    <div class="figure" style="margin-top:2.6mm">
+      <svg viewBox="0 0 440 222" role="img" aria-label="가상의 예시: 몰빵형과 분산형의 과목별 공부 시간 비중과 학점">
+        <!-- legend -->
+        <rect x="56" y="6" width="12" height="12" rx="2" fill="url(#hatch)"/>
+        <text x="74" y="16" font-size="10.5">몰빵형 <tspan class="mut" font-size="9.5">한 과목에 집중</tspan></text>
+        <rect x="236" y="6" width="12" height="12" rx="2" fill="#2f62b0"/>
+        <text x="254" y="16" font-size="10.5">분산형 <tspan class="mut" font-size="9.5">유형에 맞춰 배분</tspan></text>
+        <!-- grid -->
+        <g stroke="#cdbb95" stroke-width=".6">
+          <line x1="56" y1="131.3" x2="430" y2="131.3"/><line x1="56" y1="84.7" x2="430" y2="84.7"/><line x1="56" y1="38" x2="430" y2="38"/>
+        </g>
+        <line x1="56" y1="178" x2="430" y2="178" stroke="#8a7a66" stroke-width="1"/>
+        <g font-size="9" class="mut" text-anchor="end">
+          <text x="50" y="181">0%</text><text x="50" y="134.5">20%</text><text x="50" y="88">40%</text><text x="50" y="41.5">60%</text>
+        </g>
+        <!-- bars: g1 c=102.75 -->
+        <path d="M73.75 178 V53.7 Q73.75 49.7 77.75 49.7 H97.75 Q101.75 49.7 101.75 53.7 V178 Z" fill="url(#hatch)"/>
+        <path d="M103.75 178 V123.7 Q103.75 119.7 107.75 119.7 H127.75 Q131.75 119.7 131.75 123.7 V178 Z" fill="#2f62b0"/>
+        <!-- g2 c=196.25 -->
+        <path d="M167.25 178 V147 Q167.25 143 171.25 143 H191.25 Q195.25 143 195.25 147 V178 Z" fill="url(#hatch)"/>
+        <path d="M197.25 178 V112 Q197.25 108 201.25 108 H221.25 Q225.25 108 225.25 112 V178 Z" fill="#2f62b0"/>
+        <!-- g3 c=289.75 -->
+        <path d="M260.75 178 V147 Q260.75 143 264.75 143 H284.75 Q288.75 143 288.75 147 V178 Z" fill="url(#hatch)"/>
+        <path d="M290.75 178 V147 Q290.75 143 294.75 143 H314.75 Q318.75 143 318.75 147 V178 Z" fill="#2f62b0"/>
+        <!-- g4 c=383.25 -->
+        <path d="M354.25 178 V147 Q354.25 143 358.25 143 H378.25 Q382.25 143 382.25 147 V178 Z" fill="url(#hatch)"/>
+        <path d="M384.25 178 V112 Q384.25 108 388.25 108 H408.25 Q412.25 108 412.25 112 V178 Z" fill="#2f62b0"/>
+        <!-- grades -->
+        <g font-size="11" text-anchor="middle" class="cin">
+          <text x="87.75" y="44">A+</text><text x="117.75" y="114">A0</text>
+          <text x="181.25" y="137">C+</text><text x="211.25" y="102">A0</text>
+          <text x="274.75" y="137">B0</text><text x="304.75" y="137">B+</text>
+          <text x="368.25" y="137">C+</text><text x="398.25" y="102">A0</text>
+        </g>
+        <!-- x labels -->
+        <g text-anchor="middle">
+          <text x="102.75" y="196" font-size="10.5">전공 A</text><text x="102.75" y="210" font-size="9" class="mut">객관식</text>
+          <text x="196.25" y="196" font-size="10.5">전공 B</text><text x="196.25" y="210" font-size="9" class="mut">서술형</text>
+          <text x="289.75" y="196" font-size="10.5">교양 C</text><text x="289.75" y="210" font-size="9" class="mut">단답형</text>
+          <text x="383.25" y="196" font-size="10.5">전공 D</text><text x="383.25" y="210" font-size="9" class="mut">서술형</text>
+        </g>
+      </svg>
+    </div>
+    <div class="figcap">가상의 예시 학기 · 막대 = 시험 기간 공부 시간 비중, 막대 위 = 받은 학점<br>몰빵형은 A+ 하나를 얻고 서술형 두 과목을 잃는다.</div>
+  </div>
+  <div class="folio">· 11 ·</div>
+</section>
+
+<!-- ======================= 12. CH6 ======================= -->
+<section class="page">
+  <div class="frame"></div>
+  <svg class="corner tl"><use href="#orn-corner"/></svg><svg class="corner tr"><use href="#orn-corner"/></svg>
+  <svg class="corner bl"><use href="#orn-corner"/></svg><svg class="corner br"><use href="#orn-corner"/></svg>
+  <div class="runhead"><span class="lat">LIBER I</span> · 몰입과 분산</div>
+  <div class="content">
+    <div class="chap-label"><span class="lat">CAPVT VI</span> · 제6장</div>
+    <h2 class="chap">한계의 서약</h2>
+    <svg class="divider"><use href="#orn-div"/></svg>
+    <div class="epigraph">뇌는 무궁무진하다. 그러나 체력과 스트레스는<br>사람마다 다르고, 한정되어 있다.</div>
+    <p>그러니 <strong>본인의 한계를 알고, 필요한 공부 시간을 미리 산정</strong>해야 한다. “나는 머리가 좀 안 좋으니, 2주 전부터는 읽어 둬야겠다.” 이런 판단이 되어야 한다.</p>
+    <p>그리고 <strong>실제로 실행</strong>해야 한다. 많은 학생이 벼락치기로 때우다 3점대에 머문다. 결국 <strong>일주일의 차이가 결과의 큰 차이</strong>로 남는다.</p>
+
+    <div class="figure">
+      <svg viewBox="0 0 440 212" role="img" aria-label="시험 2주 전부터 시작하는 계획과 1주 전 벼락치기 비교 일정">
+        <!-- gridlines -->
+        <g stroke="#cdbb95" stroke-width=".6">
+          <line x1="70" y1="28" x2="70" y2="178"/><line x1="172.86" y1="28" x2="172.86" y2="178"/>
+          <line x1="250" y1="28" x2="250" y2="178"/><line x1="352.86" y1="28" x2="352.86" y2="178"/>
+          <line x1="430" y1="28" x2="430" y2="178"/>
+        </g>
+        <!-- bracket -->
+        <path d="M71 24 V16 H249 V24" fill="none" stroke="#9c2f2f" stroke-width="1.3"/>
+        <text x="160" y="11" text-anchor="middle" font-size="10.5" class="song" style="fill:#7a2020">이 일주일의 차이</text>
+        <!-- group labels -->
+        <path d="M64 34 V132" stroke="#2f62b0" stroke-width="1.2"/>
+        <text x="58" y="78" text-anchor="end" font-size="10.5">몰입과</text>
+        <text x="58" y="92" text-anchor="end" font-size="10.5">분산형</text>
+        <text x="58" y="166" text-anchor="end" font-size="10.5">벼락치기형</text>
+        <!-- plan bars -->
+        <g fill="#2f62b0">
+          <rect x="70" y="34" width="102.86" height="20" rx="4"/>
+          <rect x="147.14" y="60" width="128.57" height="20" rx="4"/>
+          <rect x="250" y="86" width="128.57" height="20" rx="4"/>
+          <rect x="327.14" y="112" width="77.14" height="20" rx="4"/>
+        </g>
+        <g font-size="10" style="fill:#ffffff">
+          <text x="78" y="48" style="fill:#fff">단권화</text>
+          <text x="155" y="74" style="fill:#fff">가벼운 N회독</text>
+          <text x="258" y="100" style="fill:#fff">펜 암기 · 몰입</text>
+          <text x="335" y="126" style="fill:#fff">AI 기출</text>
+        </g>
+        <line x1="20" y1="143" x2="430" y2="143" stroke="#a8823a" stroke-width=".7" stroke-dasharray="3 3"/>
+        <rect x="250" y="153" width="180" height="20" rx="4" fill="url(#hatch)"/>
+        <rect x="256" y="157" width="104" height="12" rx="2" fill="#9c2f2f"/>
+        <text x="260" y="167" font-size="10" style="fill:#fff">막판에 몰아서 전부</text>
+        <!-- axis -->
+        <line x1="70" y1="180" x2="430" y2="180" stroke="#8a7a66" stroke-width="1"/>
+        <g font-size="9.5" text-anchor="middle" class="cin">
+          <text x="70" y="195">D-14</text><text x="172.86" y="195">D-10</text><text x="250" y="195">D-7</text><text x="352.86" y="195">D-3</text>
+        </g>
+        <text x="430" y="195" text-anchor="middle" font-size="10" class="song" style="fill:#7a2020">시험</text>
+      </svg>
+    </div>
+    <div class="figcap">예시 일정 · 단계는 조금씩 겹친다. 시작일은 ‘나의 한계’에 맞춰 당기거나 늦춘다.</div>
+
+    <div class="box crim">
+      <span class="tag">IVRAMENTVM</span>
+      <div class="seal">
+        <svg viewBox="0 0 60 60" aria-hidden="true">
+          <circle cx="30" cy="30" r="27" fill="#9c2f2f"/>
+          <circle cx="30" cy="30" r="22.5" fill="none" stroke="#f3e7cc" stroke-width="1"/>
+          <circle cx="30" cy="30" r="20" fill="none" stroke="#f3e7cc" stroke-width=".5" stroke-dasharray="1.5 2"/>
+          <g style="color:#f3e7cc"><use href="#i-hourglass" x="18" y="18" width="24" height="24"/></g>
+        </svg>
+        <div class="txt">나는 나의 한계를 안다.<br>그래서 이번 시험은 D-<span class="bl">&nbsp;</span> 부터 시작한다.<br><span style="font-size:8.6pt;color:#6b5a45">서명</span> <span class="bl" style="min-width:30mm">&nbsp;</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="folio">· 12 ·</div>
+</section>
+
+<!-- ======================= 13. WORKSHEET ======================= -->
+<section class="page">
+  <div class="frame"></div>
+  <svg class="corner tl"><use href="#orn-corner"/></svg><svg class="corner tr"><use href="#orn-corner"/></svg>
+  <svg class="corner bl"><use href="#orn-corner"/></svg><svg class="corner br"><use href="#orn-corner"/></svg>
+  <div class="runhead"><span class="lat">LIBER I</span> · 몰입과 분산</div>
+  <div class="content">
+    <div class="chap-label"><span class="lat">APPENDIX I</span> · 부록</div>
+    <h2 class="chap">나의 시험 설계표</h2>
+    <svg class="divider"><use href="#orn-div"/></svg>
+    <p class="center" style="font-size:8.8pt">이번 학기 과목을 적고, 분산의 세 조건을 채운 뒤 시작일을 정한다.</p>
+
+    <table class="sheet">
+      <thead><tr>
+        <th style="width:22%">과목</th>
+        <th style="width:17%">시험 유형<small>객 · 단 · 서</small></th>
+        <th style="width:23%">교수 성향<small>학점 · 출제 스타일</small></th>
+        <th style="width:19%">필요 시간<small>내 한계 기준</small></th>
+        <th style="width:19%">시작일<small>D-?</small></th>
+      </tr></thead>
+      <tbody>
+        <tr><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td></td><td></td><td></td><td></td><td></td></tr>
+      </tbody>
+    </table>
+
+    <div class="box" style="margin-top:4.6mm">
+      <span class="tag">MENSVRA</span>
+      <h4>나의 한계 측정</h4>
+      <div class="fill">
+        하루에 집중해서 공부할 수 있는 시간 <span class="bl"></span> 시간<br>
+        펜을 들고 몰입에 들어가기까지 <span class="bl"></span> 분<br>
+        한 과목 단권화에 걸리는 시간 <span class="bl"></span> 시간<br>
+        스트레스가 쌓였다는 나만의 신호 <span class="bl w"></span><br>
+        그 신호가 오면 나는 <span class="bl w"></span> 한다.
+      </div>
+    </div>
+  </div>
+  <div class="folio">· 13 ·</div>
+</section>
+
+<!-- ======================= 14. CHECKLIST + EPILOGUE ======================= -->
+<section class="page">
+  <div class="frame"></div>
+  <svg class="corner tl"><use href="#orn-corner"/></svg><svg class="corner tr"><use href="#orn-corner"/></svg>
+  <svg class="corner bl"><use href="#orn-corner"/></svg><svg class="corner br"><use href="#orn-corner"/></svg>
+  <div class="runhead"><span class="lat">LIBER I</span> · 몰입과 분산</div>
+  <div class="content">
+    <div class="chap-label"><span class="lat">APPENDIX II</span> · 부록</div>
+    <h2 class="chap">주문 점검표</h2>
+    <svg class="divider"><use href="#orn-div"/></svg>
+    <ul class="checks">
+      <li><span class="bx"></span><span class="st">I</span><span>시험 범위를 한 권의 노트로 단권화했다.</span></li>
+      <li><span class="bx"></span><span class="st">II</span><span>단권화 노트를 머리 싸매지 않고 여러 번 가볍게 읽었다.</span></li>
+      <li><span class="bx"></span><span class="st">II</span><span>외울 부분마다 나만의 암기법을 만들었다.</span></li>
+      <li><span class="bx"></span><span class="st">III</span><span>펜을 들고 외우며 몰입 구간에 들어갔다.</span></li>
+      <li><span class="bx"></span><span class="st">IV</span><span>AI로 난이도별 기출을 2~4회분 만들어 풀었다.</span></li>
+      <li><span class="bx"></span><span class="st">IV</span><span>‘착각 구역’과 ‘모르는 것’을 노트에 보강했다.</span></li>
+      <li><span class="bx"></span><span class="st">V</span><span>과목별 교수 성향과 시험 유형에 맞춰 시간을 나눴다.</span></li>
+      <li><span class="bx"></span><span class="st">VI</span><span>내 한계에 맞춰 시작일을 정했고, 실제로 지켰다.</span></li>
+    </ul>
+
+    <div class="box" style="margin-top:4.4mm">
+      <span class="tag">EPILOGVS</span>
+      <h4>맺음말</h4>
+      <p style="margin-bottom:1.4mm">공부법은 내가 준비하는 시험에 따라 천차만별이다. 그러나 본질은 비슷하다. <b>구조를 먼저 보고, 스트레스는 줄이고, 몰입으로 밀어붙이고, 기출로 확인하고, 여러 과목에 고루 나눈다.</b></p>
+      <p style="margin-bottom:0">여기까지가 「몰입과 분산」의 큰 가닥이다.</p>
+    </div>
+
+    <div style="margin-top:4.2mm;text-align:center">
+      <div style="font-family:'Cinzel',serif;font-weight:700;font-size:6.6pt;letter-spacing:.32em;color:#8a6a2c">LIBER II · IN PRAEPARATIONE</div>
+      <div style="font-family:'Song Myung',serif;font-size:13pt;margin-top:.6mm">다음 권 예고 — 「유형별 공략편」</div>
+      <div class="small">객관식, 단답형, 서술형… 시험마다 다른 싸움법을 연구 중이다.</div>
+    </div>
+  </div>
+  <div class="folio">· 14 ·</div>
+</section>
+
+<!-- ======================= 15. BACK COVER ======================= -->
+<section class="page cover">
+  <div class="frame"></div>
+  <svg class="corner tl"><use href="#orn-corner"/></svg><svg class="corner tr"><use href="#orn-corner"/></svg>
+  <svg class="corner bl"><use href="#orn-corner"/></svg><svg class="corner br"><use href="#orn-corner"/></svg>
+  <svg class="back-circle" viewBox="0 0 400 400" aria-hidden="true">
+    <g fill="none" stroke="currentColor">
+      <circle cx="200" cy="200" r="190" stroke-width="1.6"/>
+      <circle cx="200" cy="200" r="180" stroke-width=".6"/>
+      <polygon points="200,30 370,200 200,370 30,200" stroke-width="1"/>
+      <polygon points="79.8,79.8 320.2,79.8 320.2,320.2 79.8,320.2" stroke-width="1"/>
+      <circle cx="200" cy="200" r="120" stroke-width="1"/>
+      <circle cx="200" cy="200" r="98" stroke-width=".5" stroke-dasharray="2 3"/>
+    </g>
+    <g style="color:#e7c97c"><use href="#i-scale" x="150" y="150" width="100" height="100"/></g>
+  </svg>
+  <div class="back-quote">몰입하라.<br>그리고 분산하라.</div>
+  <div class="back-sub">공부법은 시험마다 천차만별이지만, 본질은 비슷하다.<br>구조 먼저, 스트레스는 적게, 흐름은 길게, 확인은 기출로, 시간은 고루.</div>
+  <div class="cover-note" style="bottom:18mm">몰입과 분산 · 제1권 기본 주문편</div>
+</section>
+
+<script>
+  // tick marks for the circles
+  function ticks(id, cx, cy, r1, r2, n) {
+    const g = document.getElementById(id); if (!g) return;
+    for (let i = 0; i < n; i++) {
+      const a = (i / n) * Math.PI * 2;
+      const long = i % 5 === 0;
+      const ri = long ? r1 - 3 : r1;
+      const l = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+      l.setAttribute('x1', (cx + ri * Math.cos(a)).toFixed(2));
+      l.setAttribute('y1', (cy + ri * Math.sin(a)).toFixed(2));
+      l.setAttribute('x2', (cx + r2 * Math.cos(a)).toFixed(2));
+      l.setAttribute('y2', (cy + r2 * Math.sin(a)).toFixed(2));
+      g.appendChild(l);
+    }
+  }
+  ticks('cv-ticks', 200, 200, 147, 153, 90);
+  ticks('ov-ticks', 230, 230, 183, 188, 120);
+</script>
+</body>
+</html>

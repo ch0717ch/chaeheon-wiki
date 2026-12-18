@@ -1,0 +1,12 @@
+{
+  "name": "study-grimoire",
+  "private": true,
+  "type": "module",
+  "scripts": { "build": "node build.mjs" },
+  "dependencies": {
+    "@fontsource/cinzel": "^5.0.0",
+    "@fontsource/gowun-batang": "^5.0.0",
+    "@fontsource/gowun-dodum": "^5.0.0",
+    "@fontsource/song-myung": "^5.0.0"
+  }
+}
